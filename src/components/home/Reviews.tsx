@@ -111,7 +111,7 @@ export default async function Reviews() {
               </p>
             </div>
 
-            <AutoCarousel label="Customer reviews" intervalMs={3500} className="scroll-pl-1 px-1 pb-4">
+            <AutoCarousel label="Customer reviews" intervalMs={3500} loop className="scroll-pl-1 px-1 pb-4">
               {cards.map((c) => (
                 <figure
                   key={c.key}
