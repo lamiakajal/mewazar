@@ -23,7 +23,8 @@ export async function getStaff(): Promise<StaffAccess | null> {
   if (!email) return null;
 
   const provider = (session?.user as { provider?: string } | undefined)?.provider;
-  if (provider === "credentials") return null;
+  // Only Google and GitHub confirm the email address, so staff cannot use a password or Facebook
+  if (provider === "credentials" || provider === "facebook") return null;
 
   try {
     await connectToDatabase();

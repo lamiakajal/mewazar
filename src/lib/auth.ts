@@ -2,6 +2,7 @@ import { NextAuthOptions } from "next-auth";
 import CredentialsProvider from "next-auth/providers/credentials";
 import GoogleProvider from "next-auth/providers/google";
 import GitHubProvider from "next-auth/providers/github";
+import FacebookProvider from "next-auth/providers/facebook";
 import bcrypt from "bcryptjs";
 import { connectToDatabase } from "@/lib/mongodb";
 import User from "@/models/User";
@@ -17,10 +18,13 @@ export const authOptions: NextAuthOptions = {
       clientId: process.env.GOOGLE_CLIENT_ID || "",
       clientSecret: process.env.GOOGLE_CLIENT_SECRET || "",
     }),
-    GitHubProvider({
-      clientId: process.env.GITHUB_CLIENT_ID || "",
-      clientSecret: process.env.GITHUB_CLIENT_SECRET || "",
-    }),
+    // GitHub and Facebook are optional: they only appear when their keys are set
+    ...(process.env.GITHUB_CLIENT_ID
+      ? [GitHubProvider({ clientId: process.env.GITHUB_CLIENT_ID, clientSecret: process.env.GITHUB_CLIENT_SECRET || "" })]
+      : []),
+    ...(process.env.FACEBOOK_CLIENT_ID
+      ? [FacebookProvider({ clientId: process.env.FACEBOOK_CLIENT_ID, clientSecret: process.env.FACEBOOK_CLIENT_SECRET || "" })]
+      : []),
     CredentialsProvider({
       name: "Credentials",
       credentials: {
@@ -78,7 +82,9 @@ export const authOptions: NextAuthOptions = {
     async signIn({ user, account }) {
       if (!user.email) return false;
 
-      if (account?.provider === "google" || account?.provider === "github") {
+      if (account && ["google", "github", "facebook"].includes(account.provider)) {
+        // Google and GitHub confirm the email address; Facebook may not, so it never grants admin
+        const emailIsVerified = account.provider === "google" || account.provider === "github";
         await connectToDatabase();
 
         const userEmail = user.email.toLowerCase();
@@ -90,9 +96,9 @@ export const authOptions: NextAuthOptions = {
             email: userEmail,
             image: user.image || "",
             provider: account.provider,
-            role: isAdminEmail(userEmail) ? "admin" : "customer",
+            role: emailIsVerified && isAdminEmail(userEmail) ? "admin" : "customer",
           });
-        } else if (isAdminEmail(userEmail) && existingUser.role !== "admin") {
+        } else if (emailIsVerified && isAdminEmail(userEmail) && existingUser.role !== "admin") {
           // Google and GitHub verify the email address, so promotion is safe here.
           existingUser.role = "admin";
           await existingUser.save();

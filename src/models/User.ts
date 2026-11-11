@@ -8,7 +8,7 @@ export interface IUser extends Document {
   role: "customer" | "moderator" | "admin";
   /** What a moderator may do (see lib/permissions.ts). Admins can do everything. */
   permissions?: string[];
-  provider: "credentials" | "google" | "github";
+  provider: "credentials" | "google" | "github" | "facebook";
   phone?: string;
   resetTokenHash?: string;
   resetTokenExpires?: Date;
@@ -63,7 +63,7 @@ const UserSchema = new Schema<IUser>(
     },
     provider: {
       type: String,
-      enum: ["credentials", "google", "github"],
+      enum: ["credentials", "google", "github", "facebook"],
       default: "credentials",
     },
     phone: {
