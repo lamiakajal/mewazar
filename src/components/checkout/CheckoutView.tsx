@@ -134,6 +134,34 @@ export default function CheckoutView({ payments, shipping, rewards, orders }: Ch
     orderNotes: "",
   });
 
+  // Signed-in customers: fill the form once from their saved default address (or profile)
+  const [prefilled, setPrefilled] = useState(false);
+  useEffect(() => {
+    if (authStatus !== "authenticated" || prefilled) return;
+    let cancelled = false;
+    fetch("/api/account")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (cancelled || !data?.account) return;
+        const a = data.account as { name: string; email: string; phone: string; addresses: { fullName: string; phone: string; address: string; city: string; postalCode: string; isDefault: boolean }[] };
+        const saved = a.addresses.find((x) => x.isDefault) ?? a.addresses[0];
+        setFormData((f) => ({
+          ...f,
+          fullName: f.fullName || saved?.fullName || a.name,
+          phone: f.phone || saved?.phone || a.phone,
+          email: f.email || a.email,
+          address: f.address || saved?.address || "",
+          city: saved && !f.address ? saved.city : f.city,
+          postalCode: f.postalCode || saved?.postalCode || "",
+        }));
+        setPrefilled(true);
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [authStatus, prefilled]);
+
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [orderPlaced, setOrderPlaced] = useState(false);
   const [generatedOrderId, setGeneratedOrderId] = useState("");
