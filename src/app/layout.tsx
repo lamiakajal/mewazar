@@ -12,6 +12,7 @@ import CartToast from "@/components/cart/CartToast";
 import WhatsAppButton from "@/components/common/WhatsAppButton";
 import AuthProvider from "@/components/common/AuthProvider";
 import Loader from "@/components/ui/Loader";
+import StructuredData from "@/components/common/StructuredData";
 import ScrollProgress from "@/components/ui/ScrollProgress";
 import BackToTop from "@/components/ui/BackToTop";
 import { CartProvider } from "@/context/CartContext";
@@ -64,6 +65,11 @@ export async function generateMetadata(): Promise<Metadata> {
       locale: "en_PK",
     },
     twitter: { card: "summary_large_image" },
+    robots: { index: true, follow: true },
+    // Add GOOGLE_SITE_VERIFICATION (from Google Search Console) to prove you own the site
+    verification: process.env.GOOGLE_SITE_VERIFICATION
+      ? { google: process.env.GOOGLE_SITE_VERIFICATION }
+      : undefined,
   };
 }
 
@@ -112,6 +118,7 @@ export default async function RootLayout({
           slogan={BRAND.slogan}
           logoUrl={settings.brand.logoUrl}
         />
+        <StructuredData settings={settings} />
         <ScrollProgress />
         <AuthProvider>
           <SettingsProvider value={toPublicSettings(settings, saleCount)}>

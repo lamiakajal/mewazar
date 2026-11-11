@@ -92,6 +92,10 @@ npm start            # run the production build
 - [ ] Privacy policy and terms reviewed
 - [ ] Old test accounts and test orders removed in MongoDB Atlas if needed
 
+## 13. Make the shop searchable on Google
+After the site is live, follow [docs/SEO-GUIDE.md](docs/SEO-GUIDE.md): verify the site in Google Search Console
+(`GOOGLE_SITE_VERIFICATION`), submit `/sitemap.xml` and request indexing of the home page.
+
 ## Troubleshooting
 - **"Please define the MONGODB_URI"**: `.env.local` is missing or the dev server was not restarted after editing it.
 - **Google says redirect_uri_mismatch**: the callback URL in Google must match exactly, including `http`/`https`.

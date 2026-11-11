@@ -1,4 +1,5 @@
 import React from "react";
+import { BRAND } from "@/data/brand";
 import { notFound } from "next/navigation";
 import { Metadata } from "next";
 import ProductDetailView from "@/components/product/ProductDetailView";
@@ -8,6 +9,9 @@ import ProductReviews from "@/components/product/ProductReviews";
 
 // Re-read the catalog at most once a minute (admin edits also revalidate on save)
 export const revalidate = 60;
+
+/** Photos that can be shown outside the site (illustrations like "art:..." cannot). */
+const realPhotos = (images: string[]) => images.filter((src) => src.startsWith("/") || src.startsWith("https://"));
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -29,10 +33,15 @@ export async function generateMetadata({
   return {
     title: product.name,
     description: product.description,
+    // One address per product, so Google does not treat variations as duplicates
+    alternates: { canonical: `/product/${product.slug}` },
     openGraph: {
+      type: "website",
       title: product.name,
       description: product.description,
-      images: product.images[0]?.startsWith("http") ? [product.images[0]] : undefined,
+      url: `/product/${product.slug}`,
+      // Real photos make the share card; illustrations fall back to the site image
+      images: realPhotos(product.images).slice(0, 1),
     },
   };
 }
@@ -67,7 +76,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
     name: product.name,
     description: product.description,
     category: product.category,
-    image: product.images.filter((src) => src.startsWith("http")),
+    image: realPhotos(product.images).map((src) => (src.startsWith("/") ? `${BRAND.siteUrl}${src}` : src)),
     ...(product.reviewsCount > 0
       ? {
           aggregateRating: {
