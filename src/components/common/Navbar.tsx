@@ -365,6 +365,14 @@ export default function Navbar() {
                         {(session?.user as { role?: string } | undefined)?.role === "moderator" ? "Staff panel" : "Admin panel"}
                       </Link>
                     )}
+                    <Link
+                      href="/account"
+                      onClick={closeAll}
+                      className="flex items-center gap-2.5 px-4 py-2.5 text-sm font-medium text-stone-700 transition hover:bg-stone-50"
+                    >
+                      <UserIcon className="h-4 w-4 text-gold-600" />
+                      My account
+                    </Link>
                     {rewards.enabled && (
                       <Link
                         href="/rewards"
@@ -563,6 +571,13 @@ export default function Navbar() {
 
               {isAuthed ? (
                 <>
+                  <Link
+                    href="/account"
+                    onClick={closeAll}
+                    className="flex items-center gap-2 rounded-xl px-3 py-2.5 text-sm font-semibold text-stone-700 hover:bg-stone-50"
+                  >
+                    <UserIcon className="h-4 w-4 text-gold-600" /> My account
+                  </Link>
                   {rewards.enabled && (
                     <Link
                       href="/rewards"
