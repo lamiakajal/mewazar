@@ -1,7 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import ProductImage from "@/components/ui/ProductImage";
+import GiftBoxOpening from "@/components/ui/GiftBoxOpening";
 import FloatingHexes from "@/components/ui/FloatingHexes";
 import { getSettings } from "@/lib/settings";
 import { formatPrice } from "@/lib/format";
@@ -55,23 +55,11 @@ export default async function PromoBanner() {
               Shop gift boxes
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </Link>
-            <Link
-              href="/shop?cat=sale"
-              className="inline-flex items-center rounded-full border-2 border-white/30 px-7 py-[0.8rem] text-sm font-bold text-white transition hover:border-glow-400 hover:text-glow-300"
-            >
-              See all sale items
-            </Link>
           </div>
         </div>
 
-        <div className="relative mx-auto aspect-[5/4] w-full max-w-md">
-          <div className="animate-float-slow absolute inset-0 overflow-hidden rounded-[2rem] border-4 border-white/20 shadow-2xl">
-            <ProductImage
-              src="art:gift-boxes:gift"
-              alt="Mewazar gift box"
-              sizes="(max-width: 1024px) 90vw, 450px"
-            />
-          </div>
+        <div className="relative mx-auto aspect-[10/9] w-full max-w-md">
+          <GiftBoxOpening className="h-full w-full" />
         </div>
       </div>
     </section>
