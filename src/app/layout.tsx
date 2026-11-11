@@ -12,6 +12,7 @@ import CartToast from "@/components/cart/CartToast";
 import WhatsAppButton from "@/components/common/WhatsAppButton";
 import AuthProvider from "@/components/common/AuthProvider";
 import Loader from "@/components/ui/Loader";
+import StructuredData from "@/components/common/StructuredData";
 import ScrollProgress from "@/components/ui/ScrollProgress";
 import BackToTop from "@/components/ui/BackToTop";
 import { CartProvider } from "@/context/CartContext";
@@ -112,6 +113,7 @@ export default async function RootLayout({
           slogan={BRAND.slogan}
           logoUrl={settings.brand.logoUrl}
         />
+        <StructuredData settings={settings} />
         <ScrollProgress />
         <AuthProvider>
           <SettingsProvider value={toPublicSettings(settings, saleCount)}>
