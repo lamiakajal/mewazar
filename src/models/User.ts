@@ -10,6 +10,18 @@ export interface IUser extends Document {
   permissions?: string[];
   provider: "credentials" | "google" | "github" | "facebook";
   phone?: string;
+  gender?: "male" | "female" | "other" | "";
+  dateOfBirth?: Date;
+  /** Saved delivery addresses (up to 5); one can be the default. */
+  addresses?: {
+    label: string;
+    fullName: string;
+    phone: string;
+    address: string;
+    city: string;
+    postalCode?: string;
+    isDefault: boolean;
+  }[];
   resetTokenHash?: string;
   resetTokenExpires?: Date;
   coinBalance: number;
@@ -65,6 +77,22 @@ const UserSchema = new Schema<IUser>(
       type: String,
       enum: ["credentials", "google", "github", "facebook"],
       default: "credentials",
+    },
+    gender: { type: String, enum: ["male", "female", "other", ""], default: "" },
+    dateOfBirth: { type: Date },
+    addresses: {
+      type: [
+        {
+          label: { type: String, default: "Home", maxlength: 30 },
+          fullName: { type: String, required: true, maxlength: 100 },
+          phone: { type: String, required: true, maxlength: 20 },
+          address: { type: String, required: true, maxlength: 300 },
+          city: { type: String, required: true, maxlength: 60 },
+          postalCode: { type: String, default: "", maxlength: 12 },
+          isDefault: { type: Boolean, default: false },
+        },
+      ],
+      default: [],
     },
     phone: {
       type: String,
