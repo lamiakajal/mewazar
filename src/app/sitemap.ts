@@ -18,10 +18,17 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     lastModified: now,
   }));
 
-  const products = allProducts.map((p) => ({
-    url: `${base}/product/${p.slug}`,
-    lastModified: now,
-  }));
+  const products = allProducts.map((p) => {
+    // Product photos help the page show up in Google image search
+    const photos = p.images
+      .filter((src) => src.startsWith("/") || src.startsWith("https://"))
+      .map((src) => (src.startsWith("/") ? `${base}${src}` : src));
+    return {
+      url: `${base}/product/${p.slug}`,
+      lastModified: now,
+      ...(photos.length ? { images: photos } : {}),
+    };
+  });
 
   return [...pages, ...categories, ...products];
 }
