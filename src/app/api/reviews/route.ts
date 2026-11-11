@@ -6,6 +6,7 @@ import { clientIp, rateLimit, tooManyRequests } from "@/lib/rate-limit";
 import ProductModel from "@/models/Product";
 import ReviewModel from "@/models/Review";
 import Order from "@/models/Order";
+import { UPLOADED_IMAGE } from "@/lib/image-validate";
 
 /** Customers submit a review; it appears after the shop owner approves it. */
 export async function POST(req: Request) {
@@ -32,12 +33,21 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "Please choose 1 to 5 stars" }, { status: 400 });
   }
 
+  // Photos can only be added by signed-in customers (it keeps uploads accountable)
+  const session = await getServerSession(authOptions);
+  const images: string[] = (Array.isArray(body.images) ? body.images : [])
+    .map(String)
+    .filter((src: string) => UPLOADED_IMAGE.test(src))
+    .slice(0, 3);
+  if (images.length > 0 && !session?.user) {
+    return NextResponse.json({ error: "Please sign in to add photos to your review" }, { status: 401 });
+  }
+
   await connectToDatabase();
   const product = await ProductModel.findOne({ id: productId }).lean();
   if (!product) return NextResponse.json({ error: "Product not found" }, { status: 404 });
 
   // "Verified buyer" when the signed-in customer has a non-cancelled order with this product
-  const session = await getServerSession(authOptions);
   const email = session?.user?.email?.toLowerCase();
   const verifiedBuyer = email
     ? !!(await Order.exists({
@@ -56,6 +66,7 @@ export async function POST(req: Request) {
     rating,
     comment,
     verifiedBuyer,
+    images,
     status: "pending",
   });
 

@@ -11,6 +11,7 @@ export interface PublicReview {
   rating: number;
   comment: string;
   verifiedBuyer: boolean;
+  images: string[];
   createdAt: string;
 }
 
@@ -23,6 +24,7 @@ type ReviewDoc = {
   rating: number;
   comment: string;
   verifiedBuyer?: boolean;
+  images?: string[];
   createdAt: Date;
 };
 
@@ -35,6 +37,7 @@ const toPublic = (r: ReviewDoc): PublicReview => ({
   rating: r.rating,
   comment: r.comment,
   verifiedBuyer: !!r.verifiedBuyer,
+  images: r.images ?? [],
   createdAt: new Date(r.createdAt).toISOString(),
 });
 
