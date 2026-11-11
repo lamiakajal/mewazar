@@ -90,10 +90,12 @@ export default function HeroBanner({ home }: { home: HomeContent }) {
             </Link>
           </div>
 
-          <ul className="mt-9 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-sm font-semibold text-stone-600 lg:justify-start">
+          <ul className="mt-9 flex flex-wrap items-center justify-center gap-3 text-sm font-bold text-stone-700 lg:justify-start">
             {PERKS.map(({ icon: Icon, text }) => (
-              <li key={text} className="flex items-center gap-2">
-                <Icon className="h-4 w-4 text-gold-600" />
+              <li key={text} className="flex items-center gap-2 rounded-full border border-gold-300/70 bg-surface/70 py-1.5 pl-1.5 pr-4 shadow-xs backdrop-blur">
+                <span className="grid h-7 w-7 place-items-center rounded-full bg-gold-100 text-gold-700">
+                  <Icon className="h-4 w-4" />
+                </span>
                 {text}
               </li>
             ))}
