@@ -3,6 +3,7 @@ import mongoose from "mongoose";
 import { revalidatePath } from "next/cache";
 import { getStaffWith } from "@/lib/admin";
 import { logAction } from "@/lib/audit";
+import { deleteUnusedUploads } from "@/lib/image-cleanup";
 import { connectToDatabase } from "@/lib/mongodb";
 import { recomputeProductRating } from "@/lib/reviews";
 import ReviewModel from "@/models/Review";
@@ -46,6 +47,8 @@ export async function DELETE(_req: Request, { params }: Ctx) {
   if (blocked) return blocked;
 
   const review = await ReviewModel.findByIdAndDelete(id);
+  // Photos of a deleted review are removed from the database too
+  if (review) await deleteUnusedUploads(review.images ?? [], []);
   await logAction("review.delete", review ? review.productName : id);
   if (review) await recomputeProductRating(review.productId);
   revalidatePath("/", "layout");
