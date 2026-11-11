@@ -4,6 +4,7 @@ import React, { useEffect, useRef, useState, useSyncExternalStore } from "react"
 import Link from "next/link";
 import { Check, Heart, ShoppingBag, Star } from "lucide-react";
 import ProductImage from "@/components/ui/ProductImage";
+import AskOnWhatsApp from "@/components/product/AskOnWhatsApp";
 import { useCart } from "@/context/CartContext";
 import { useWishlist } from "@/context/WishlistContext";
 import { useSettings } from "@/context/SettingsContext";
@@ -110,6 +111,10 @@ export default function ProductCard({ product, priority = false }: ProductCardPr
             }`}
           />
         </button>
+
+        <div className="absolute right-3 top-14">
+          <AskOnWhatsApp productName={product.name} slug={product.slug} pack={variant.weight} variant="icon" />
+        </div>
 
         {outOfStock && (
           <div className="absolute inset-0 grid place-items-center bg-stone-900/50 text-sm font-bold text-white">
