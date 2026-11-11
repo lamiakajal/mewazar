@@ -25,6 +25,7 @@ import ThemeToggle from "@/components/ui/ThemeToggle";
 import { useCart } from "@/context/CartContext";
 import { useWishlist } from "@/context/WishlistContext";
 import { useSettings } from "@/context/SettingsContext";
+import { queueToast } from "@/context/ToastContext";
 import { whatsappLink } from "@/data/brand";
 import { formatPrice } from "@/lib/format";
 
@@ -386,6 +387,7 @@ export default function Navbar() {
                       type="button"
                       onClick={() => {
                         closeAll();
+                        queueToast({ type: "info", title: "Signed out", message: "See you again soon." });
                         signOut({ callbackUrl: "/" });
                       }}
                       className="flex w-full items-center gap-2.5 px-4 py-2.5 text-left text-sm font-medium text-rose-600 transition hover:bg-rose-50 cursor-pointer"
@@ -581,7 +583,8 @@ export default function Navbar() {
                     type="button"
                     onClick={() => {
                       closeAll();
-                      signOut({ callbackUrl: "/" });
+                      queueToast({ type: "info", title: "Signed out", message: "See you again soon." });
+                        signOut({ callbackUrl: "/" });
                     }}
                     className="flex w-full items-center gap-2 rounded-xl px-3 py-2.5 text-left text-sm font-semibold text-rose-600 hover:bg-rose-50 cursor-pointer"
                   >

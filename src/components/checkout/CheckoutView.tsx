@@ -3,6 +3,7 @@
 import React, { useEffect, useState, useSyncExternalStore } from "react";
 import { useSession } from "next-auth/react";
 import Confetti from "@/components/ui/Confetti";
+import { useToast } from "@/context/ToastContext";
 import type { RewardSettings } from "@/lib/settings-types";
 import ProductImage from "@/components/ui/ProductImage";
 import Link from "next/link";
@@ -55,6 +56,7 @@ const PAKISTAN_CITIES = [
 const emptySubscribe = () => () => {};
 
 export default function CheckoutView({ payments, shipping, rewards, orders }: CheckoutViewProps) {
+  const toast = useToast();
   const { cart, subtotal, clearCart } = useCart();
 
   // Avoid hydration mismatch by syncing client mount state
@@ -149,6 +151,7 @@ export default function CheckoutView({ payments, shipping, rewards, orders }: Ch
   const handleCopy = (text: string) => {
     navigator.clipboard?.writeText(text).catch(() => {});
     setCopiedText(text);
+    toast.info("Copied", text);
     setTimeout(() => setCopiedText(""), 2000);
   };
 
@@ -192,6 +195,7 @@ export default function CheckoutView({ payments, shipping, rewards, orders }: Ch
       }
       setAppliedVoucher(data.voucher as Voucher);
       setVoucherInput("");
+      toast.success("Coupon applied", `${(data.voucher as Voucher).code} is saving you money.`);
     } catch {
       setVoucherError("Could not check the coupon. Please try again.");
     }
@@ -199,6 +203,7 @@ export default function CheckoutView({ payments, shipping, rewards, orders }: Ch
 
   const handleRemoveVoucher = () => {
     setAppliedVoucher(null);
+    toast.info("Coupon removed");
     setVoucherError("");
   };
 

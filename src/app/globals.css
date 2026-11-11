@@ -284,6 +284,17 @@ html {
   from { transform: translateX(-120%) skewX(-20deg); }
   to { transform: translateX(260%) skewX(-20deg); }
 }
+@keyframes toast-in {
+  from { opacity: 0; transform: translateX(24px) scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes toast-bar {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(0); }
+}
+.toast-in { animation: toast-in 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.toast-bar { animation-name: toast-bar; animation-timing-function: linear; animation-fill-mode: forwards; }
+
 .animate-page-in { animation: page-in 0.45s ease-out both; }
 .animate-word-in { animation: word-in 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
 .animate-wiggle { animation: wiggle 0.7s ease-in-out; }
