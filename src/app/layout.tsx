@@ -8,7 +8,6 @@ import "./globals.css";
 import Navbar from "@/components/common/Navbar";
 import Footer from "@/components/common/Footer";
 import CartDrawer from "@/components/cart/CartDrawer";
-import CartToast from "@/components/cart/CartToast";
 import WhatsAppButton from "@/components/common/WhatsAppButton";
 import AuthProvider from "@/components/common/AuthProvider";
 import Loader from "@/components/ui/Loader";
@@ -16,6 +15,8 @@ import StructuredData from "@/components/common/StructuredData";
 import ScrollProgress from "@/components/ui/ScrollProgress";
 import BackToTop from "@/components/ui/BackToTop";
 import { CartProvider } from "@/context/CartContext";
+import { ToastProvider } from "@/context/ToastContext";
+import AuthToastWatcher from "@/components/common/AuthToastWatcher";
 import { WishlistProvider } from "@/context/WishlistContext";
 import { SettingsProvider } from "@/context/SettingsContext";
 import { getSettings, toPublicSettings } from "@/lib/settings";
@@ -122,6 +123,7 @@ export default async function RootLayout({
         <ScrollProgress />
         <AuthProvider>
           <SettingsProvider value={toPublicSettings(settings, saleCount)}>
+            <ToastProvider>
             <CartProvider>
               <WishlistProvider>
                 <Navbar />
@@ -130,11 +132,12 @@ export default async function RootLayout({
                 </main>
                 <Footer />
                 <CartDrawer />
-                <CartToast />
+                <AuthToastWatcher />
                 <WhatsAppButton />
                 <BackToTop />
               </WishlistProvider>
             </CartProvider>
+            </ToastProvider>
           </SettingsProvider>
         </AuthProvider>
       </body>
