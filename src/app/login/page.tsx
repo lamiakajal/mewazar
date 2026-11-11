@@ -2,11 +2,13 @@
 
 import React, { useState } from "react";
 import { signIn } from "next-auth/react";
+import { useToast } from "@/context/ToastContext";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft, Lock, Mail, User, ShieldCheck } from "lucide-react";
 
 export default function LoginPage() {
+  const toast = useToast();
   const router = useRouter();
   const [isRegister, setIsRegister] = useState(false);
   const [name, setName] = useState("");
@@ -53,6 +55,7 @@ export default function LoginPage() {
         if (signInRes?.error) {
           throw new Error(signInRes.error);
         }
+        toast.success("Account created", "Welcome! You are signed in.");
         router.push("/");
         router.refresh();
       } else {
@@ -66,6 +69,7 @@ export default function LoginPage() {
         if (res?.error) {
           throw new Error(res.error);
         }
+        toast.success("Welcome back!", "You are signed in.");
         router.push("/");
         router.refresh();
       }
