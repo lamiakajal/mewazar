@@ -65,6 +65,11 @@ export async function generateMetadata(): Promise<Metadata> {
       locale: "en_PK",
     },
     twitter: { card: "summary_large_image" },
+    robots: { index: true, follow: true },
+    // Add GOOGLE_SITE_VERIFICATION (from Google Search Console) to prove you own the site
+    verification: process.env.GOOGLE_SITE_VERIFICATION
+      ? { google: process.env.GOOGLE_SITE_VERIFICATION }
+      : undefined,
   };
 }
 
