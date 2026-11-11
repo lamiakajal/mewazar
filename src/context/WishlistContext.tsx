@@ -7,7 +7,9 @@ import React, {
   useEffect,
   useSyncExternalStore,
 } from "react";
+import { useRouter } from "next/navigation";
 import { Product } from "@/types";
+import { useToast } from "@/context/ToastContext";
 
 interface WishlistContextType {
   wishlist: Product[];
@@ -28,6 +30,8 @@ export const WishlistProvider = ({
 }: {
   children: React.ReactNode;
 }) => {
+  const toast = useToast();
+  const router = useRouter();
   const isClient = useSyncExternalStore(
     emptySubscribe,
     () => true,
@@ -59,16 +63,20 @@ export const WishlistProvider = ({
   }, [wishlist, isClient]);
 
   const addToWishlist = (product: Product) => {
-    setWishlist((prev) => {
-      if (!prev.some((item) => item.id === product.id)) {
-        return [...prev, product];
-      }
-      return prev;
+    if (wishlist.some((item) => item.id === product.id)) return;
+    setWishlist((prev) =>
+      prev.some((item) => item.id === product.id) ? prev : [...prev, product],
+    );
+    toast.success("Saved to your wishlist", product.name, {
+      label: "View wishlist",
+      onClick: () => router.push("/wishlist"),
     });
   };
 
   const removeFromWishlist = (productId: string) => {
+    const removed = wishlist.find((item) => item.id === productId);
     setWishlist((prev) => prev.filter((item) => item.id !== productId));
+    if (removed) toast.info("Removed from your wishlist", removed.name);
   };
 
   const isInWishlist = (productId: string) => {
