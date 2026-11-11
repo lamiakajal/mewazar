@@ -20,6 +20,10 @@ dried-seedless-turkish-apricots, golden-raw-flaxseeds-alsi, medjool-luxury-dates
 organic-raw-white-sesame-seeds-til, royal-black-raisins-munakka, sidr-beri-honey-premium, sundried-afghan-green-raisins,
 mabroom-premium-dates, raw-honeycomb-with-pure-mountain-nectar.
 
+## Original artwork
+*Ramadan Energy Mega Combo* uses an illustration drawn for this project (`design/ramadan-energy-mega-combo.svg`), so it
+has no copyright or brand problem. The same can be done for other products.
+
 ## Left out on purpose
 - *Hunza Mountain Green Tea*: the supplied image is another seller's advert with their phone number and social
   handles, so customers could contact the wrong business. The product shows the built-in illustration instead.
