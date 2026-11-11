@@ -3,30 +3,10 @@
 import React, { useRef, useState } from "react";
 import { ImagePlus, Link2, Star, Trash2, Upload } from "lucide-react";
 import ProductImage from "@/components/ui/ProductImage";
+import { compressImage } from "@/lib/compress-image";
 
 const MAX_IMAGES = 8;
 const MAX_SIDE = 1200;
-
-/** Shrinks a photo in the browser (max 1200px, WebP/JPEG) so uploads stay small and fast. */
-async function compress(file: File): Promise<Blob> {
-  const bitmap = await createImageBitmap(file);
-  const scale = Math.min(1, MAX_SIDE / Math.max(bitmap.width, bitmap.height));
-  const canvas = document.createElement("canvas");
-  canvas.width = Math.round(bitmap.width * scale);
-  canvas.height = Math.round(bitmap.height * scale);
-  const ctx = canvas.getContext("2d");
-  if (!ctx) throw new Error("Your browser could not process this image");
-  ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
-  bitmap.close();
-
-  const toBlob = (type: string) =>
-    new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, type, 0.85));
-  const webp = await toBlob("image/webp");
-  if (webp && webp.type === "image/webp") return webp;
-  const jpeg = await toBlob("image/jpeg");
-  if (!jpeg) throw new Error("Could not convert this image");
-  return jpeg;
-}
 
 interface ImageManagerProps {
   images: string[];
@@ -51,7 +31,7 @@ export default function ImageManager({ images, onChange, fallbackSlug }: ImageMa
     try {
       for (const file of Array.from(files).slice(0, room)) {
         if (!file.type.startsWith("image/")) throw new Error(`${file.name} is not an image`);
-        const blob = await compress(file);
+        const blob = await compressImage(file, MAX_SIDE);
         const body = new FormData();
         body.append("file", blob, "upload");
         const res = await fetch("/api/admin/upload", { method: "POST", body });

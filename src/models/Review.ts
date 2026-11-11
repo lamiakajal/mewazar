@@ -10,6 +10,8 @@ export interface IReview {
   comment: string;
   status: "pending" | "approved";
   verifiedBuyer: boolean;
+  /** Photos added by the reviewer (up to 3), stored as /api/images/<id>. */
+  images: string[];
   createdAt: Date;
 }
 
@@ -24,6 +26,7 @@ const ReviewSchema = new Schema<IReview>(
     comment: { type: String, required: true, trim: true, maxlength: 1000 },
     status: { type: String, enum: ["pending", "approved"], default: "pending", index: true },
     verifiedBuyer: { type: Boolean, default: false },
+    images: { type: [String], default: [] },
   },
   { timestamps: true },
 );

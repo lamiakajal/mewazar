@@ -13,6 +13,7 @@ export interface AdminReview {
   comment: string;
   status: "pending" | "approved";
   verifiedBuyer: boolean;
+  images?: string[];
   createdAt: string;
 }
 
@@ -63,6 +64,18 @@ export default function ReviewsManager({ reviews }: { reviews: AdminReview[] }) 
             <span className="ml-auto text-xs text-stone-500">{r.productName}</span>
           </div>
           <p className="mt-3 text-sm text-stone-700">{r.comment}</p>
+          {r.images && r.images.length > 0 && (
+            <ul className="mt-3 flex flex-wrap gap-2">
+              {r.images.map((src) => (
+                <li key={src}>
+                  <a href={src} target="_blank" rel="noopener noreferrer" aria-label="Open photo">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={src} alt="Customer photo" loading="lazy" className="h-20 w-20 rounded-xl border border-stone-200 object-cover" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
           <p className="mt-2 text-xs font-semibold text-stone-500">
             {r.name}
             {r.city ? `, ${r.city}` : ""} &middot; <span suppressHydrationWarning>{new Date(r.createdAt).toLocaleDateString("en-PK")}</span>
