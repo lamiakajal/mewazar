@@ -39,7 +39,14 @@ Set `NEXTAUTH_URL=http://localhost:3000` and `NEXT_PUBLIC_SITE_URL=http://localh
    - `https://YOUR-DOMAIN/api/auth/callback/google` (add after you deploy)
 4. Copy the Client ID and Client secret into `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`.
 
-## 5. GitHub sign-in (optional)
+## 5. Facebook and GitHub sign-in (both optional)
+The login page shows **Continue with Google** by default. To add Facebook, create an app at
+https://developers.facebook.com (product: Facebook Login), set the valid redirect URI to
+`https://YOUR-DOMAIN/api/auth/callback/facebook`, then add `FACEBOOK_CLIENT_ID`, `FACEBOOK_CLIENT_SECRET` and
+`NEXT_PUBLIC_FACEBOOK_LOGIN=true`. Staff (admin and moderators) must still sign in with Google or GitHub.
+Signing in with a phone number or a WhatsApp code needs an SMS or WhatsApp provider and is not included.
+
+### GitHub (optional)
 GitHub > Settings > Developer settings > OAuth Apps > New. Callback URL:
 `http://localhost:3000/api/auth/callback/github` (add the live one later). Put the ID and secret in `GITHUB_CLIENT_ID` and `GITHUB_CLIENT_SECRET`.
 If you skip it, remove the GitHub button or leave it unused.
