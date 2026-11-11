@@ -6,16 +6,10 @@ import React, {
   useContext,
   useEffect,
   useMemo,
-  useRef,
   useState,
 } from "react";
 import { CartItem } from "@/types";
-
-interface ToastData {
-  message: string;
-  itemName: string;
-  weight: string;
-}
+import { useToast } from "@/context/ToastContext";
 
 interface CartContextType {
   cart: CartItem[];
@@ -27,8 +21,6 @@ interface CartContextType {
   setIsCartOpen: (open: boolean) => void;
   totalItems: number;
   subtotal: number;
-  toast: ToastData | null;
-  clearToast: () => void;
 }
 
 const STORAGE_KEY = "mewazar_cart";
@@ -59,8 +51,7 @@ function loadCart(): CartItem[] {
 export function CartProvider({ children }: { children: React.ReactNode }) {
   const [cart, setCart] = useState<CartItem[]>(loadCart);
   const [isCartOpen, setIsCartOpen] = useState(false);
-  const [toast, setToast] = useState<ToastData | null>(null);
-  const toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const toast = useToast();
 
   // Persist the cart on every change
   useEffect(() => {
@@ -70,18 +61,6 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       // Storage may be unavailable (private mode); the cart still works in memory.
     }
   }, [cart]);
-
-  // Clear any pending toast timer on unmount
-  useEffect(() => {
-    return () => {
-      if (toastTimer.current) clearTimeout(toastTimer.current);
-    };
-  }, []);
-
-  const clearToast = useCallback(() => {
-    if (toastTimer.current) clearTimeout(toastTimer.current);
-    setToast(null);
-  }, []);
 
   const addToCart = useCallback(
     (item: Omit<CartItem, "id"> & { id?: string }) => {
@@ -106,20 +85,22 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
         ];
       });
 
-      setToast({
-        message: "Added to your basket",
-        itemName: item.name,
-        weight: item.weight,
+      toast.success("Added to your basket", `${item.name} (${item.weight})`, {
+        label: "View cart",
+        onClick: () => setIsCartOpen(true),
       });
-      if (toastTimer.current) clearTimeout(toastTimer.current);
-      toastTimer.current = setTimeout(() => setToast(null), 3500);
     },
-    [],
+    [toast],
   );
 
-  const removeFromCart = useCallback((id: string) => {
-    setCart((prev) => prev.filter((item) => item.id !== id));
-  }, []);
+  const removeFromCart = useCallback(
+    (id: string) => {
+      const removed = cart.find((item) => item.id === id);
+      setCart((prev) => prev.filter((item) => item.id !== id));
+      if (removed) toast.info("Removed from your basket", `${removed.name} (${removed.weight})`);
+    },
+    [cart, toast],
+  );
 
   const updateQuantity = useCallback((id: string, delta: number) => {
     setCart((prev) =>
@@ -158,8 +139,6 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       setIsCartOpen,
       totalItems,
       subtotal,
-      toast,
-      clearToast,
     }),
     [
       cart,
@@ -170,8 +149,6 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       isCartOpen,
       totalItems,
       subtotal,
-      toast,
-      clearToast,
     ],
   );
 
