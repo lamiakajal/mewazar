@@ -19,6 +19,7 @@ import {
 import { Product } from "@/types";
 import ProductImage from "@/components/ui/ProductImage";
 import ProductCard from "@/components/product/ProductCard";
+import AskOnWhatsApp from "@/components/product/AskOnWhatsApp";
 import { useCart } from "@/context/CartContext";
 import { useWishlist } from "@/context/WishlistContext";
 import { categoryByName } from "@/data/categories";
@@ -350,6 +351,8 @@ export default function ProductDetailView({
                   <span>Buy now</span>
                 </button>
               </div>
+
+              <AskOnWhatsApp productName={product.name} slug={product.slug} pack={activeVariant.weight} />
 
               {/* Guarantees Badges */}
               <div className="grid grid-cols-3 gap-3 pt-4 border-t border-stone-100 text-center">
