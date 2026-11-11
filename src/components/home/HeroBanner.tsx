@@ -19,14 +19,15 @@ interface Cell {
   floatDuration: number;
 }
 
+// Real product photos in the honeycomb (best-looking ones); ProductImage falls back to an illustration if a file is missing
 const CELLS: Cell[] = [
-  { left: 16.667, top: 0, kind: "art", src: "art:honey:honey", delay: 0.1, floatDuration: 7 },
-  { left: 50, top: 0, kind: "art", src: "art:dates:date", delay: 0.2, floatDuration: 8 },
-  { left: 0, top: 30, kind: "art", src: "art:nuts:almond", delay: 0.3, floatDuration: 9 },
+  { left: 16.667, top: 0, kind: "art", src: "/products/organic-acacia-white-flower-honey.webp", delay: 0.1, floatDuration: 7 },
+  { left: 50, top: 0, kind: "art", src: "/products/kaghzi-badam-soft-shell-almonds.webp", delay: 0.2, floatDuration: 8 },
+  { left: 0, top: 30, kind: "art", src: "/products/whole-roasted-cashews-kaju.webp", delay: 0.3, floatDuration: 9 },
   { left: 33.333, top: 30, kind: "logo", delay: 0.4, floatDuration: 6 },
-  { left: 66.667, top: 30, kind: "art", src: "art:dry-fruits:walnut", delay: 0.5, floatDuration: 8 },
-  { left: 16.667, top: 60, kind: "art", src: "art:tea:leaf", delay: 0.6, floatDuration: 7.5 },
-  { left: 50, top: 60, kind: "art", src: "art:gift-boxes:gift", delay: 0.7, floatDuration: 9 },
+  { left: 66.667, top: 30, kind: "art", src: "/products/kandahar-dried-organic-figs-anjeer.webp", delay: 0.5, floatDuration: 8 },
+  { left: 16.667, top: 60, kind: "art", src: "/products/kashmiri-kahwa-tea.webp", delay: 0.6, floatDuration: 7.5 },
+  { left: 50, top: 60, kind: "art", src: "/products/imperial-saffron-nut-treasure-box.webp", delay: 0.7, floatDuration: 9 },
 ];
 
 const PERKS = [
