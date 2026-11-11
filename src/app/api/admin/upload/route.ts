@@ -2,16 +2,9 @@ import { NextResponse } from "next/server";
 import { getStaffWith } from "@/lib/admin";
 import { connectToDatabase } from "@/lib/mongodb";
 import ImageAsset from "@/models/ImageAsset";
+import { sniffImage } from "@/lib/image-validate";
 
 const MAX_BYTES = 3 * 1024 * 1024; // the admin form shrinks photos to about 1200px first
-
-/** Identifies the real file type from its first bytes (never trust the filename or MIME). */
-function sniff(buf: Buffer): string | null {
-  if (buf.length > 12 && buf[0] === 0xff && buf[1] === 0xd8 && buf[2] === 0xff) return "image/jpeg";
-  if (buf.length > 8 && buf.subarray(0, 8).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]))) return "image/png";
-  if (buf.length > 12 && buf.subarray(0, 4).toString() === "RIFF" && buf.subarray(8, 12).toString() === "WEBP") return "image/webp";
-  return null;
-}
 
 export async function POST(req: Request) {
   if (!(await getStaffWith(["products", "content"]))) {
@@ -28,7 +21,7 @@ export async function POST(req: Request) {
   }
 
   const buffer = Buffer.from(await file.arrayBuffer());
-  const contentType = sniff(buffer);
+  const contentType = sniffImage(buffer);
   if (!contentType) {
     return NextResponse.json({ error: "Only JPG, PNG or WebP images are allowed" }, { status: 400 });
   }
