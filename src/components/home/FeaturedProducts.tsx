@@ -60,7 +60,7 @@ export default function FeaturedProducts({ bestSellers, newArrivals }: FeaturedP
               Just arrived
             </h2>
             <p className="hidden text-sm font-semibold text-stone-500 sm:block">
-              Moves on its own. Hover to pause.
+              Keeps moving. Swipe or use the arrows.
             </p>
           </div>
         </div>
@@ -69,6 +69,8 @@ export default function FeaturedProducts({ bestSellers, newArrivals }: FeaturedP
         <AutoCarousel
           label="New arrivals"
           intervalMs={2200}
+          loop
+          pauseOnHover={false}
           className="scroll-pl-4 px-4 pb-6 sm:scroll-pl-6 sm:px-6 lg:scroll-pl-[max(2rem,calc((100vw-80rem)/2+2rem))] lg:px-[max(2rem,calc((100vw-80rem)/2+2rem))]"
         >
           {newArrivals.map((product) => (
