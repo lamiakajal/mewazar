@@ -14,6 +14,11 @@ Open **yourwebsite.com/admin** and sign in with the Google account that is liste
 
 To cancel an order choose **cancelled**. Stock and coins go back automatically.
 
+### Cancellations and refunds
+- Customers can cancel their own order from **My orders** or **Track your order**. While it is only *placed*, it is cancelled at once; while *processing*, you get a red **cancellation request** on the order and decide yourself.
+- If a prepaid (wallet or bank) order is cancelled, the order shows a **Refund** box with the account the customer gave. Send the money from your own app, type the refund's transaction ID in the note, and press **Mark refund as sent**. The payment status becomes *refunded* and the customer sees that the refund was sent.
+- You and the customer are both emailed when an order is cancelled.
+
 ### Answer people
 - **Messages:** messages from the Contact page, with reply buttons.
 - **Reviews:** press **Approve and publish** to show a review in the store.

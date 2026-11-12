@@ -15,6 +15,9 @@ export interface AdminOrder {
   paymentMethod: string;
   paymentStatus: "pending" | "verified" | "failed" | "refunded";
   adminNote?: string;
+  cancelRequestedAt?: string;
+  cancelReason?: string;
+  refund?: { status: "none" | "requested" | "processed"; method?: string; account?: string; note?: string };
   isGuest?: boolean;
   paymentGateway?: string;
   transactionId?: string;
@@ -75,6 +78,7 @@ function OrderCard({ order, couriers, onSaved }: { order: AdminOrder; couriers: 
   const [courier, setCourier] = useState(order.courier ?? "");
   const [trackingId, setTrackingId] = useState(order.trackingId ?? "");
   const [adminNote, setAdminNote] = useState(order.adminNote ?? "");
+  const [refundNote, setRefundNote] = useState(order.refund?.note ?? "");
   const [notify, setNotify] = useState(true);
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState("");
@@ -87,14 +91,14 @@ function OrderCard({ order, couriers, onSaved }: { order: AdminOrder; couriers: 
     trackingId !== (order.trackingId ?? "") ||
     adminNote !== (order.adminNote ?? "");
 
-  const save = async () => {
+  const save = async (extra: Record<string, unknown> = {}) => {
     setSaving(true);
     setMessage("");
     try {
       const res = await fetch(`/api/admin/orders/${order._id}`, {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ orderStatus, paymentStatus, courier, trackingId, adminNote, notify }),
+        body: JSON.stringify({ orderStatus, paymentStatus, courier, trackingId, adminNote, notify, ...extra }),
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data.error || "Could not update the order");
@@ -264,6 +268,34 @@ function OrderCard({ order, couriers, onSaved }: { order: AdminOrder; couriers: 
               <textarea value={adminNote} onChange={(e) => setAdminNote(e.target.value)} rows={2} maxLength={500} className={`${inputClass} mt-1`} />
             </label>
 
+            {order.cancelRequestedAt && order.orderStatus !== "cancelled" && (
+              <div className="rounded-xl border border-rose-300 bg-rose-50 p-3 text-xs text-rose-800">
+                <p className="font-bold">The customer asked to cancel this order</p>
+                <p className="mt-1">Reason: {order.cancelReason || "not given"}. Set the order status to cancelled to agree, or contact the customer on WhatsApp.</p>
+              </div>
+            )}
+
+            {order.refund && order.refund.status !== "none" && (
+              <div className="space-y-2 rounded-xl border border-gold-300 bg-gold-50 p-3 text-xs text-stone-700">
+                <p className="font-bold text-gold-900">Refund {order.refund.status === "processed" ? "sent" : "waiting"}</p>
+                {order.refund.account ? (
+                  <p>
+                    Send to: <strong>{order.refund.method}</strong> {order.refund.account}
+                  </p>
+                ) : (
+                  <p>The customer has not given a refund account yet. Ask them on WhatsApp.</p>
+                )}
+                {order.refund.status !== "processed" && (
+                  <>
+                    <input value={refundNote} onChange={(e) => setRefundNote(e.target.value)} maxLength={300} placeholder="Note (for example the transaction ID of the refund)" className={inputClass} />
+                    <button type="button" disabled={saving} onClick={() => save({ refundStatus: "processed", refundNote })} className="rounded-full bg-primary px-4 py-2 text-xs font-bold text-white hover:bg-primary-hover disabled:opacity-50 cursor-pointer">
+                      Mark refund as sent
+                    </button>
+                  </>
+                )}
+              </div>
+            )}
+
             {locked && (
               <p className="text-xs font-semibold text-rose-600">
                 Cancelled orders cannot be reopened. Stock was returned to the shelf.
@@ -278,7 +310,7 @@ function OrderCard({ order, couriers, onSaved }: { order: AdminOrder; couriers: 
             <div className="flex items-center gap-3">
               <button
                 type="button"
-                onClick={save}
+                onClick={() => save()}
                 disabled={saving || !dirty}
                 className="rounded-full bg-primary px-6 py-2.5 text-sm font-bold text-white transition hover:bg-primary-hover disabled:opacity-50 cursor-pointer"
               >

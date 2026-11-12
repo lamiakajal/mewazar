@@ -8,6 +8,7 @@ import { sendStatusEmail } from "@/lib/email";
 import { getSettings } from "@/lib/settings";
 import { trackingLink } from "@/lib/tracking";
 import { creditCoinsForDelivery, reverseCoinsForCancellation } from "@/lib/rewards";
+import { needsRefund } from "@/lib/order-cancel";
 import Order from "@/models/Order";
 import ProductModel from "@/models/Product";
 
@@ -58,6 +59,20 @@ export async function PATCH(req: Request, { params }: Ctx) {
   if (typeof body.courier === "string") order.courier = body.courier.trim().slice(0, 60);
   if (typeof body.adminNote === "string") order.adminNote = body.adminNote.trim().slice(0, 500);
 
+  // Refunds: the shop marks money as sent (or still waiting) and can add a note
+  if (body.refundStatus === "requested" || body.refundStatus === "processed") {
+    const refund = order.refund ?? { status: "none" };
+    refund.status = body.refundStatus;
+    if (body.refundStatus === "processed") {
+      refund.processedAt = new Date();
+      order.paymentStatus = "refunded";
+    } else {
+      refund.requestedAt = refund.requestedAt ?? new Date();
+    }
+    if (typeof body.refundNote === "string") refund.note = body.refundNote.trim().slice(0, 300);
+    order.refund = refund;
+  }
+
   // Cancelling returns the reserved stock to the shelf (only once)
   if (order.orderStatus === "cancelled" && !order.stockRestored && (await catalogIsInDatabase())) {
     for (const item of order.items) {
@@ -76,6 +91,11 @@ export async function PATCH(req: Request, { params }: Ctx) {
     } else if (order.orderStatus === "cancelled") {
       await reverseCoinsForCancellation(order);
     }
+  }
+
+  // Cancelling a paid order starts a refund so it is never forgotten
+  if (order.orderStatus === "cancelled" && previousStatus !== "cancelled" && needsRefund(order) && (order.refund?.status ?? "none") === "none") {
+    order.refund = { ...(order.refund ?? {}), status: "requested", requestedAt: new Date() };
   }
 
   await order.save();

@@ -37,6 +37,17 @@ export interface IOrder extends Document {
   coinsCredited?: boolean;
   coinsRefunded?: boolean;
   stockRestored?: boolean;
+  /** Set when the customer asked to cancel an order that is already being packed. */
+  cancelRequestedAt?: Date;
+  cancelReason?: string;
+  refund?: {
+    status: "none" | "requested" | "processed";
+    method?: string;
+    account?: string;
+    note?: string;
+    requestedAt?: Date;
+    processedAt?: Date;
+  };
   subtotal: number;
   discount: number;
   deliveryFee: number;
@@ -125,6 +136,17 @@ const OrderSchema = new Schema<IOrder>(
     adminNote: { type: String, default: "" },
     // Guards against restocking the same cancelled order twice
     stockRestored: { type: Boolean, default: false },
+    cancelRequestedAt: { type: Date },
+    cancelReason: { type: String, default: "", maxlength: 300 },
+    // Where the shop must send money back after a cancelled prepaid order
+    refund: {
+      status: { type: String, enum: ["none", "requested", "processed"], default: "none" },
+      method: { type: String, default: "", maxlength: 40 },
+      account: { type: String, default: "", maxlength: 80 },
+      note: { type: String, default: "", maxlength: 300 },
+      requestedAt: { type: Date },
+      processedAt: { type: Date },
+    },
     subtotal: { type: Number, required: true },
     discount: { type: Number, default: 0 },
     deliveryFee: { type: Number, default: 0 },
