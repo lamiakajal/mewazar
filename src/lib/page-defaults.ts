@@ -78,7 +78,10 @@ If your order arrives damaged, leaking, stale or different from what you ordered
 - Requests made after {{returnDays}} days from delivery.
 
 ## Cancelling an order
-You can cancel before the parcel is dispatched. Message us as soon as possible with your order number.`,
+- While your order is **placed**, open **My orders** (or the **Track your order** page) and press **Cancel this order**. It is cancelled at once.
+- While it is being **packed**, you can send a cancellation request and we will confirm it.
+- Once it has been **dispatched** it can no longer be cancelled; please see the returns section above.
+- If you paid by wallet or bank transfer, tell us where to send the money and we will refund it after cancelling. Cash on Delivery orders have nothing to refund.`,
   },
   privacy: {
     title: "Privacy policy",
