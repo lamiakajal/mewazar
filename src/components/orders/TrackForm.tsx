@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import OrderProgress from "@/components/orders/OrderProgress";
+import CancelOrder from "@/components/orders/CancelOrder";
 import { formatPrice } from "@/lib/format";
 
 interface TrackedOrder {
@@ -9,6 +10,9 @@ interface TrackedOrder {
   createdAt: string;
   orderStatus: string;
   paymentStatus: string;
+  paymentMethod: string;
+  cancelRequested: boolean;
+  refundStatus: "none" | "requested" | "processed";
   totalAmount: number;
   courier?: string;
   trackingId?: string;
@@ -68,6 +72,24 @@ export default function TrackForm() {
           </div>
           <OrderProgress status={order.orderStatus} courier={order.courier} trackingId={order.trackingId} trackingUrl={order.trackingUrl} />
           <p className="text-xs text-stone-500">Payment: {order.paymentStatus}</p>
+          <CancelOrder
+            orderNumber={order.orderNumber}
+            orderStatus={order.orderStatus}
+            paymentMethod={order.paymentMethod}
+            paymentStatus={order.paymentStatus}
+            cancelRequested={order.cancelRequested}
+            refundStatus={order.refundStatus}
+            phone={phone}
+            onDone={(result) =>
+              setOrder((o) =>
+                o
+                  ? result.status === "cancelled"
+                    ? { ...o, orderStatus: "cancelled", refundStatus: o.paymentMethod !== "cod" && o.paymentStatus !== "failed" ? "requested" : o.refundStatus }
+                    : { ...o, cancelRequested: true }
+                  : o,
+              )
+            }
+          />
         </div>
       )}
     </div>
