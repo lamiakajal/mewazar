@@ -115,6 +115,8 @@ cp .env.example .env.local     # then fill in the values
 npm run dev                    # http://localhost:3000
 ```
 
+New to the code, or handing it to another developer or AI assistant? Start with [PROJECT-GUIDE.md](PROJECT-GUIDE.md).
+
 The full walkthrough (MongoDB Atlas, Google sign-in, Resend, first-time admin setup) is in
 [SETUP-GUIDE.md](SETUP-GUIDE.md). The shop owner's manual is in [docs/ADMIN-GUIDE.md](docs/ADMIN-GUIDE.md).
 
