@@ -2,6 +2,7 @@
 
 import ProductImage from "@/components/ui/ProductImage";
 import OrderProgress from "@/components/orders/OrderProgress";
+import CancelOrder from "@/components/orders/CancelOrder";
 import { trackingLink } from "@/lib/tracking";
 import type { CourierOption } from "@/lib/settings-types";
 
@@ -35,6 +36,9 @@ interface OrderRecord {
   courier?: string;
   trackingId?: string;
   paymentMethod: string;
+  paymentStatus: string;
+  cancelRequestedAt?: string;
+  refund?: { status: "none" | "requested" | "processed" };
   totalAmount: number;
   items: OrderItem[];
 }
@@ -164,6 +168,26 @@ export default function OrdersPage() {
                   courier={order.courier}
                   trackingId={order.trackingId}
                   trackingUrl={trackingLink(couriers, order.courier, order.trackingId)}
+                />
+
+                <CancelOrder
+                  orderNumber={order.orderNumber}
+                  orderStatus={order.orderStatus}
+                  paymentMethod={order.paymentMethod}
+                  paymentStatus={order.paymentStatus}
+                  cancelRequested={!!order.cancelRequestedAt}
+                  refundStatus={order.refund?.status}
+                  onDone={(result) =>
+                    setOrders((prev) =>
+                      prev.map((o) =>
+                        o._id === order._id
+                          ? result.status === "cancelled"
+                            ? { ...o, orderStatus: "cancelled", refund: o.paymentMethod !== "cod" && o.paymentStatus !== "failed" ? { status: "requested" } : o.refund }
+                            : { ...o, cancelRequestedAt: new Date().toISOString() }
+                          : o,
+                      ),
+                    )
+                  }
                 />
 
                 {/* Items in this Order */}
