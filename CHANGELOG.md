@@ -3,6 +3,23 @@
 All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com) and the project uses [Semantic Versioning](https://semver.org).
 
+## [1.2.0] - 2026-11-12
+
+### Added
+- My account page: profile photo, name, phone, gender, date of birth, saved addresses and password change; checkout is prefilled from the default address
+- Order cancellation for customers (immediate while placed, a request while being packed) and a refund tracker for the shop
+- Toast notifications across the shop
+- Reviews with up to three photos, rating summary on product pages, and photo moderation
+- Ask on WhatsApp button on product pages and cards
+- Endless looping carousels, real product photos in the hero, an animated opening gift box
+- Google-first login with optional Facebook and GitHub
+- SEO: default share image, Organization and WebSite structured data, product photos in share cards and sitemap, Search Console verification, SEO guide
+- Original illustration for the Ramadan Energy Mega Combo
+
+### Changed
+- The promo banner no longer has a "See all sale items" button
+- The home page "Just arrived" row and testimonials never rewind
+
 ## [1.1.0] - 2026-11-11
 
 ### Added
