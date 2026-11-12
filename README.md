@@ -72,8 +72,15 @@ and has a light and a dark theme.
 - Provider-agnostic online payment layer (callbacks, webhook, safe order updates): add a gateway by writing one adapter file, see [docs/PAYMENT-GATEWAY-GUIDE.md](docs/PAYMENT-GATEWAY-GUIDE.md)
 - Product photos for the starter catalog, with the best-looking ones first (see [docs/PRODUCT-PHOTOS.md](docs/PRODUCT-PHOTOS.md))
 
+### Account, cancellations and reviews
+- **My account:** customers edit their name, photo, phone, gender, date of birth, saved addresses and password; checkout fills itself from the default address
+- **Cancel and refund:** customers cancel from My orders or Track your order; the shop sees cancellation requests and marks refunds as sent
+- **Reviews with photos**, a rating summary on every product, and an **Ask on WhatsApp** button on products
+- **Toast notifications** for cart, wishlist, sign in or out, coupons, reviews and account changes
+- **SEO:** share image, structured data, product photos in the sitemap, Search Console verification ([docs/SEO-GUIDE.md](docs/SEO-GUIDE.md))
+
 ### Customer accounts
-Google, GitHub or email sign-in, email confirmation, password reset, order history and reward coins.
+Google (and optional Facebook or GitHub) or email sign-in, email confirmation, password reset, order history and reward coins.
 
 ## Tech stack
 | Layer | Technology |
