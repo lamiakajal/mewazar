@@ -159,7 +159,7 @@ export default function ProductEditor({ id, initial }: { id?: string; initial?: 
         <div className="flex items-center justify-between">
           <div>
             <h2 className="font-display text-lg font-bold text-stone-900">Pack sizes, prices and stock</h2>
-            <p className="text-xs text-stone-500">To run a sale, type the old (higher) price in "Old price". It shows crossed out with a % badge. Clear it to end the sale.</p>
+            <p className="text-xs text-stone-500">To run a sale, type the old (higher) price in &quot;Old price&quot;. It shows crossed out with a % badge. Clear it to end the sale.</p>
           </div>
           <button
             type="button"
