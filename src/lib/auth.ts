@@ -95,7 +95,7 @@ export const authOptions: NextAuthOptions = {
             name: user.name || "Customer",
             email: userEmail,
             image: user.image || "",
-            provider: account.provider,
+            provider: account.provider as "google" | "github" | "facebook",
             role: emailIsVerified && isAdminEmail(userEmail) ? "admin" : "customer",
           });
         } else if (emailIsVerified && isAdminEmail(userEmail) && existingUser.role !== "admin") {
