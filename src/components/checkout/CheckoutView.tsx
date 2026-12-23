@@ -190,7 +190,7 @@ export default function CheckoutView({ payments, shipping, rewards, orders }: Ch
       /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
 
     if (isMobile && activePaymentMethod.appScheme) {
-      window.location.href = activePaymentMethod.appScheme;
+      window.location.assign(activePaymentMethod.appScheme);
       setTimeout(() => {
         if (activePaymentMethod.webFallbackUrl) {
           window.open(activePaymentMethod.webFallbackUrl, "_blank");
