@@ -17,6 +17,9 @@ export interface Product {
   /** Remote image URLs, or "art:<kind>" to use a built-in illustration. */
   images: string[];
   description: string;
+  /** Optional Urdu text entered in the admin. */
+  nameUr?: string;
+  descriptionUr?: string;
   rating: number;
   reviewsCount: number;
   variants: ProductVariant[];
