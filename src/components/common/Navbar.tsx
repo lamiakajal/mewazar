@@ -226,7 +226,7 @@ export default function Navbar() {
         style={{ background: "var(--header-bg)" }}
       >
         <div
-          className={`mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 transition-all duration-300 sm:px-6 lg:px-8 ${
+          className={`mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 transition-all duration-300 min-[400px]:gap-4 min-[400px]:px-4 sm:px-6 lg:px-8 ${
             scrolled ? "h-16" : "h-20"
           }`}
         >
@@ -310,8 +310,10 @@ export default function Navbar() {
               <Search className="h-5 w-5" />
             </button>
 
-            <LanguageSwitcher />
-            <ThemeToggle />
+            <span className="hidden items-center gap-1 sm:flex">
+              <LanguageSwitcher />
+              <ThemeToggle />
+            </span>
 
             <Link
               href="/wishlist"
@@ -527,6 +529,11 @@ export default function Navbar() {
               >
                 <X className="h-6 w-6" />
               </button>
+            </div>
+
+            <div className="flex items-center gap-2 border-b border-stone-200 px-5 py-3 sm:hidden">
+              <LanguageSwitcher alwaysShowLabel />
+              <ThemeToggle />
             </div>
 
             <div className="flex-1 overflow-y-auto px-5 py-4">
