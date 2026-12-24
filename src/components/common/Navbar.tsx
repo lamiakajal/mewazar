@@ -22,6 +22,9 @@ import {
 } from "lucide-react";
 import Logo from "@/components/ui/Logo";
 import ThemeToggle from "@/components/ui/ThemeToggle";
+import LanguageSwitcher from "@/components/ui/LanguageSwitcher";
+import { useLocale } from "@/i18n/useLocale";
+import type { MessageKey } from "@/i18n/messages";
 import { useCart } from "@/context/CartContext";
 import { useWishlist } from "@/context/WishlistContext";
 import { useSettings } from "@/context/SettingsContext";
@@ -48,7 +51,21 @@ const BASE_LINKS = [
   { name: "Contact", href: "/contact" },
 ];
 
+// Nav labels that have a translation; any other name (e.g. a custom link) is shown as-is
+const NAV_LABEL_KEYS: Record<string, MessageKey> = {
+  Home: "nav.home",
+  Shop: "nav.shop",
+  "Gift Boxes": "nav.giftBoxes",
+  Combos: "nav.combos",
+  Sale: "nav.sale",
+  About: "nav.about",
+  Contact: "nav.contact",
+  Hot: "nav.hot",
+};
+
 export default function Navbar() {
+  const { t } = useLocale();
+  const label = (name: string) => (NAV_LABEL_KEYS[name] ? t(NAV_LABEL_KEYS[name]) : name);
   const router = useRouter();
   const pathname = usePathname();
   const { data: session, status } = useSession();
@@ -229,13 +246,13 @@ export default function Navbar() {
                       : "text-stone-600 hover:text-heading"
                   }`}
                 >
-                  <span>{link.name}</span>
+                  <span>{label(link.name)}</span>
                   {link.mega && (
                     <ChevronDown className="h-3.5 w-3.5 transition-transform group-hover:rotate-180 group-focus-within:rotate-180" />
                   )}
                   {link.badge && (
                     <span className="rounded-full bg-rose-500 px-1.5 py-0.5 text-[10px] font-bold leading-none text-white">
-                      {link.badge}
+                      {label(link.badge)}
                     </span>
                   )}
                   <span
@@ -293,6 +310,7 @@ export default function Navbar() {
               <Search className="h-5 w-5" />
             </button>
 
+            <LanguageSwitcher />
             <ThemeToggle />
 
             <Link
@@ -522,10 +540,10 @@ export default function Navbar() {
                         isActive(link.href) ? "bg-gold-100 text-gold-800" : "text-stone-800 hover:bg-stone-50"
                       }`}
                     >
-                      <span>{link.name}</span>
+                      <span>{label(link.name)}</span>
                       {link.badge && (
                         <span className="rounded-full bg-rose-500 px-2 py-0.5 text-[10px] font-bold text-white">
-                          {link.badge}
+                          {label(link.badge)}
                         </span>
                       )}
                     </Link>
