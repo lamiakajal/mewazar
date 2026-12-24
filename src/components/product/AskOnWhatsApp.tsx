@@ -39,7 +39,7 @@ export default function AskOnWhatsApp({ productName, slug, pack, variant = "full
         rel="noopener noreferrer"
         aria-label={`Ask about ${productName} on WhatsApp`}
         title="Ask about this product on WhatsApp"
-        className="grid h-9 w-9 place-items-center rounded-full bg-surface/90 text-[#25D366] shadow-xs backdrop-blur transition hover:scale-110 hover:bg-[#25D366] hover:text-white active:scale-90"
+        className="grid h-9 w-9 place-items-center rounded-full bg-surface/90 text-[#25D366] shadow-xs backdrop-blur transition hover:scale-110 hover:bg-[#25D366] hover:text-[#0b2e13] active:scale-90"
       >
         <WhatsAppIcon className="h-[18px] w-[18px]" />
       </a>
@@ -51,7 +51,7 @@ export default function AskOnWhatsApp({ productName, slug, pack, variant = "full
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className="flex items-center justify-center gap-2.5 rounded-xl border border-[#25D366]/40 bg-[#25D366]/10 px-4 py-3 text-sm font-bold text-[#128C7E] transition hover:bg-[#25D366] hover:text-white"
+      className="flex items-center justify-center gap-2.5 rounded-xl border border-[#25D366]/40 bg-[#25D366]/10 px-4 py-3 text-sm font-bold text-[#0b6b5f] dark:text-[#4ade80] transition hover:bg-[#25D366] hover:text-[#0b2e13]"
     >
       <WhatsAppIcon />
       Ask about this product on WhatsApp
