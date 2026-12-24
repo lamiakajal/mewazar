@@ -11,6 +11,8 @@ import { useSettings } from "@/context/SettingsContext";
 import { categoryByName } from "@/data/categories";
 import { formatPrice } from "@/lib/format";
 import { Product } from "@/types";
+import { useLocale } from "@/i18n/useLocale";
+import { productText } from "@/i18n/localize";
 
 interface ProductCardProps {
   product: Product;
@@ -21,6 +23,8 @@ interface ProductCardProps {
 const emptySubscribe = () => () => {};
 
 export default function ProductCard({ product, priority = false }: ProductCardProps) {
+  const { locale } = useLocale();
+  const shown = productText(product, locale);
   const [variantIndex, setVariantIndex] = useState(0);
   const [isAdded, setIsAdded] = useState(false);
   const addedTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -138,7 +142,7 @@ export default function ProductCard({ product, priority = false }: ProductCardPr
 
         <Link href={`/product/${product.slug}`} className="block">
           <h3 className="line-clamp-2 min-h-[2.8rem] font-display text-[1.05rem] font-bold leading-snug text-stone-900 transition-colors group-hover:text-heading">
-            {product.name}
+            {shown.name}
           </h3>
         </Link>
 

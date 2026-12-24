@@ -17,6 +17,8 @@ import {
   Heart,
 } from "lucide-react";
 import { Product } from "@/types";
+import { useLocale } from "@/i18n/useLocale";
+import { productText } from "@/i18n/localize";
 import ProductImage from "@/components/ui/ProductImage";
 import ProductCard from "@/components/product/ProductCard";
 import AskOnWhatsApp from "@/components/product/AskOnWhatsApp";
@@ -35,6 +37,8 @@ export default function ProductDetailView({
   product,
   relatedProducts,
 }: ProductDetailViewProps) {
+  const { locale } = useLocale();
+  const shown = productText(product, locale);
   const router = useRouter();
   const { addToCart } = useCart();
 
@@ -119,7 +123,7 @@ export default function ProductDetailView({
             Shop
           </Link>
           <ChevronRight className="w-3.5 h-3.5 text-stone-400" />
-          <span className="text-stone-800 line-clamp-1">{product.name}</span>
+          <span className="text-stone-800 line-clamp-1">{shown.name}</span>
         </nav>
 
         {/* Product Hero Details Grid */}
@@ -219,7 +223,7 @@ export default function ProductDetailView({
 
               {/* Product Title */}
               <h1 className="text-2xl sm:text-3xl font-display font-bold text-stone-900 leading-tight">
-                {product.name}
+                {shown.name}
               </h1>
 
               {/* Price Tag */}
@@ -244,7 +248,7 @@ export default function ProductDetailView({
 
               {/* Description */}
               <p className="text-sm text-stone-600 leading-relaxed">
-                {product.description}
+                {shown.description}
               </p>
 
               {/* Variant / Weight Selector */}
