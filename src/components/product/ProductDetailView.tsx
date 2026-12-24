@@ -78,6 +78,19 @@ export default function ProductDetailView({
   };
 
   // Add item with current variant & quantity to cart
+  // Mobile sticky bar: appears only once the real Add to Cart buttons have scrolled out of view
+  const actionsRef = useRef<HTMLDivElement>(null);
+  const [showSticky, setShowSticky] = useState(false);
+  useEffect(() => {
+    const el = actionsRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    const io = new IntersectionObserver(([entry]) => {
+      setShowSticky(!entry.isIntersecting && entry.boundingClientRect.top < 0);
+    });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
   const handleAddToCart = () => {
     addToCart({
       productId: product.id,
@@ -320,7 +333,7 @@ export default function ProductDetailView({
             </div>
 
             {/* Actions: Add to Cart & Buy Now */}
-            <div className="space-y-3 pt-4 border-t border-stone-100">
+            <div ref={actionsRef} className="space-y-3 pt-4 border-t border-stone-100">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <button
                   type="button"
@@ -411,6 +424,31 @@ export default function ProductDetailView({
           </div>
         )}
       </div>
+      {showSticky && (
+        <div
+          data-sticky-atc
+          className="fixed inset-x-0 bottom-0 z-30 border-t border-stone-200 bg-surface/95 px-4 pt-3 shadow-lift backdrop-blur lg:hidden"
+          style={{ paddingBottom: "max(0.75rem, env(safe-area-inset-bottom))" }}
+        >
+          <div className="mx-auto flex max-w-xl items-center gap-3">
+            <div className="min-w-0 flex-1">
+              <p className="truncate text-sm font-bold text-stone-900">{product.name}</p>
+              <p className="text-sm text-stone-700">
+                {activeVariant.weight} &middot; <span className="font-bold text-heading">{formatPrice(activeVariant.price)}</span>
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={handleAddToCart}
+              disabled={outOfStock}
+              className="flex h-12 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-xl bg-gold-500 px-5 text-sm font-bold text-gold-ink transition hover:bg-gold-400 disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              {isAdded ? <Check className="h-4 w-4" aria-hidden="true" /> : <ShoppingBag className="h-4 w-4" aria-hidden="true" />}
+              <span>{outOfStock ? "Out of stock" : isAdded ? "Added" : "Add to Cart"}</span>
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
