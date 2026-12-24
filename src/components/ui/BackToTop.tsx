@@ -19,7 +19,7 @@ export default function BackToTop() {
       onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
       aria-label="Back to top"
       tabIndex={visible ? 0 : -1}
-      data-float="top" className={`site-chrome fixed bottom-24 right-6 z-40 grid h-11 w-11 place-items-center rounded-full bg-primary text-white shadow-lift transition-all duration-300 hover:-translate-y-1 hover:bg-primary-hover cursor-pointer ${
+      data-float="top" className={`site-chrome fixed bottom-24 end-6 z-40 grid h-11 w-11 place-items-center rounded-full bg-primary text-white shadow-lift transition-all duration-300 hover:-translate-y-1 hover:bg-primary-hover cursor-pointer ${
         visible ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-4 opacity-0"
       }`}
     >
