@@ -1,5 +1,6 @@
 import { connectToDatabase } from "@/lib/mongodb";
 import ProductModel from "@/models/Product";
+import ReviewModel from "@/models/Review";
 import { allProducts as starterProducts } from "@/data/products";
 import type { Product, ProductCategory } from "@/types";
 
@@ -45,18 +46,44 @@ function toProduct(doc: ProductDoc): Product {
   };
 }
 
+type ReviewStat = { _id: string; avg: number; count: number };
+
+/**
+ * Star rating and review count shown anywhere in the shop come only from approved customer
+ * reviews, so the number next to the stars always matches the reviews a visitor can read.
+ * (The old hand-typed rating/count fields are ignored.)
+ */
+async function withRealRatings(products: Product[], hasDb: boolean): Promise<Product[]> {
+  const stats = new Map<string, { rating: number; count: number }>();
+  if (hasDb) {
+    try {
+      const rows = await ReviewModel.aggregate<ReviewStat>([
+        { $match: { status: "approved" } },
+        { $group: { _id: "$productId", avg: { $avg: "$rating" }, count: { $sum: 1 } } },
+      ]);
+      for (const r of rows) stats.set(r._id, { rating: Math.round(r.avg * 10) / 10, count: r.count });
+    } catch (error) {
+      console.error("Could not load review stats:", error);
+    }
+  }
+  return products.map((p) => {
+    const st = stats.get(p.id);
+    return { ...p, rating: st?.rating ?? 0, reviewsCount: st?.count ?? 0 };
+  });
+}
+
 /** Returns the active catalog from MongoDB, or the starter catalog as a fallback. */
 export async function getAllProducts(): Promise<Product[]> {
-  if (!process.env.MONGODB_URI) return starterProducts;
+  if (!process.env.MONGODB_URI) return withRealRatings(starterProducts, false);
   try {
     await connectToDatabase();
     const docs = await ProductModel.find({ active: { $ne: false } })
       .sort({ sortOrder: 1, createdAt: 1 })
       .lean<ProductDoc[]>();
-    return docs.length ? docs.map(toProduct) : starterProducts;
+    return docs.length ? withRealRatings(docs.map(toProduct), true) : withRealRatings(starterProducts, false);
   } catch (error) {
     console.error("Catalog fallback (database unavailable):", error);
-    return starterProducts;
+    return withRealRatings(starterProducts, false);
   }
 }
 
