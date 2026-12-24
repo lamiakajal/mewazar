@@ -172,7 +172,7 @@ docs/           architecture, admin guide, guides, readme-assets
 
 ## Admin panel
 After the first deploy, sign in with an admin account, open **/admin/products** and import the starter catalog, then fill in
-**Settings** and **Content**. Every admin API route checks the signed-in user's role on the server. See [docs/ADMIN-GUIDE.md](docs/ADMIN-GUIDE.md).
+**Settings** and **Content**. Admin API routes check the signed-in user's role on the server; see [docs/ADMIN-GUIDE.md](docs/ADMIN-GUIDE.md).
 
 ## Security and privacy
 - Server-side pricing, stock, coupon and coin checks; atomic updates; hashed passwords and tokens; role checks on every admin request; validated uploads; rate limiting; secure headers. See [SECURITY.md](SECURITY.md).
