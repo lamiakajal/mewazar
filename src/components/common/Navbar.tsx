@@ -22,6 +22,7 @@ import {
 } from "lucide-react";
 import Logo from "@/components/ui/Logo";
 import ThemeToggle from "@/components/ui/ThemeToggle";
+import ProductImage from "@/components/ui/ProductImage";
 import { useCart } from "@/context/CartContext";
 import { useWishlist } from "@/context/WishlistContext";
 import { useSettings } from "@/context/SettingsContext";
@@ -34,7 +35,9 @@ interface Suggestion {
   slug: string;
   name: string;
   category: string;
+  image: string;
   price: number;
+  inStock: boolean;
 }
 
 const emptySubscribe = () => () => {};
@@ -80,6 +83,7 @@ export default function Navbar() {
 
   // Live search suggestions (debounced request to /api/search)
   const [suggestions, setSuggestions] = useState<Suggestion[]>([]);
+  const [answeredFor, setAnsweredFor] = useState("");
   useEffect(() => {
     const q = query.trim();
     if (q.length < 2) return;
@@ -89,6 +93,7 @@ export default function Navbar() {
         const res = await fetch(`/api/search?q=${encodeURIComponent(q)}`, { signal: controller.signal });
         const data = await res.json();
         setSuggestions(data.results ?? []);
+        setAnsweredFor(q);
       } catch {
         // Aborted or offline: keep the previous suggestions
       }
@@ -459,9 +464,17 @@ export default function Navbar() {
                         onClick={closeAll}
                         className="flex items-center justify-between gap-3 px-4 py-3 transition hover:bg-stone-50"
                       >
-                        <span className="min-w-0">
-                          <span className="block truncate text-sm font-bold text-stone-800">{p.name}</span>
-                          <span className="text-xs text-stone-500">{p.category}</span>
+                        <span className="flex min-w-0 items-center gap-3">
+                          <span className="relative h-11 w-11 shrink-0 overflow-hidden rounded-lg bg-stone-100">
+                            <ProductImage src={p.image} alt="" sizes="44px" />
+                          </span>
+                          <span className="min-w-0">
+                            <span className="block truncate text-sm font-bold text-stone-800">{p.name}</span>
+                            <span className="text-sm text-stone-600">
+                              {p.category}
+                              {!p.inStock && " · Out of stock"}
+                            </span>
+                          </span>
                         </span>
                         <span className="shrink-0 text-sm font-bold text-heading">
                           From {formatPrice(p.price)}
@@ -470,6 +483,10 @@ export default function Navbar() {
                     </li>
                   ))}
                 </ul>
+              ) : query.trim().length >= 2 && answeredFor === query.trim() ? (
+                <p role="status" className="mt-3 rounded-2xl border border-stone-200 bg-surface px-4 py-4 text-sm text-stone-700">
+                  No products found for &ldquo;{query.trim()}&rdquo;. Try another word or browse a category.
+                </p>
               ) : (
                 <div className="mt-3 flex flex-wrap gap-2">
                   {CATEGORIES.slice(0, 7).map((cat) => (
