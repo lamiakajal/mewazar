@@ -90,7 +90,7 @@ export default function ChatAssistant() {
           type="button"
           onClick={() => setOpen(true)}
           aria-label={t("chat.open")}
-          className="site-chrome fixed bottom-6 start-6 z-40 flex h-12 cursor-pointer items-center gap-2 rounded-full bg-primary px-4 text-sm font-bold text-white shadow-lift transition hover:bg-primary-hover"
+          data-float="primary" className="site-chrome fixed bottom-6 start-6 z-40 flex h-12 cursor-pointer items-center gap-2 rounded-full bg-primary px-4 text-sm font-bold text-white shadow-lift transition hover:bg-primary-hover"
         >
           <MessageCircle className="h-5 w-5" aria-hidden="true" />
           <span className="hidden sm:inline">{t("chat.open")}</span>
