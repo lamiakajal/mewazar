@@ -9,6 +9,8 @@ export interface ProductInput {
   slug: string;
   category: string;
   description: string;
+  nameUr: string;
+  descriptionUr: string;
   images: string[];
   rating: number;
   reviewsCount: number;
@@ -88,6 +90,8 @@ export function parseProductInput(
       slug,
       category,
       description: String(b.description ?? "").trim().slice(0, 3000),
+      nameUr: String(b.nameUr ?? "").trim().slice(0, 140),
+      descriptionUr: String(b.descriptionUr ?? "").trim().slice(0, 3000),
       images: images.length ? images : [`art:${CATEGORIES.find((c) => c.name === category)?.slug}:honey`],
       rating: Math.min(5, Math.max(0, num(b.rating, 4.5))),
       reviewsCount: Math.max(0, Math.floor(num(b.reviewsCount, 0))),

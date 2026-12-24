@@ -7,6 +7,9 @@ export interface IProduct {
   category: string;
   images: string[];
   description: string;
+  /** Optional Urdu text, shown when a visitor picks Urdu. Empty means "show English". */
+  nameUr?: string;
+  descriptionUr?: string;
   rating: number;
   reviewsCount: number;
   variants: { weight: string; price: number; comparePrice?: number; stock: number }[];
@@ -34,6 +37,8 @@ const ProductSchema = new Schema<IProduct>(
     category: { type: String, required: true },
     images: { type: [String], default: [] },
     description: { type: String, default: "" },
+    nameUr: { type: String, default: "", trim: true },
+    descriptionUr: { type: String, default: "" },
     rating: { type: Number, default: 4.5, min: 0, max: 5 },
     reviewsCount: { type: Number, default: 0, min: 0 },
     variants: { type: [VariantSchema], validate: (v: unknown[]) => v.length > 0 },

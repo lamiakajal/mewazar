@@ -18,6 +18,8 @@ type ProductDoc = {
   category: string;
   images: string[];
   description: string;
+  nameUr?: string;
+  descriptionUr?: string;
   rating: number;
   reviewsCount: number;
   variants: { weight: string; price: number; comparePrice?: number; stock: number }[];
@@ -33,6 +35,8 @@ function toProduct(doc: ProductDoc): Product {
     category: doc.category as ProductCategory,
     images: doc.images?.length ? doc.images : ["art:honey:honey"],
     description: doc.description,
+    ...(doc.nameUr ? { nameUr: doc.nameUr } : {}),
+    ...(doc.descriptionUr ? { descriptionUr: doc.descriptionUr } : {}),
     rating: doc.rating,
     reviewsCount: doc.reviewsCount,
     variants: doc.variants.map((v) => ({
