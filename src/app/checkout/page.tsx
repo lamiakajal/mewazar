@@ -18,13 +18,17 @@ export default async function CheckoutPage() {
   const settings = await getSettings();
 
   return (
-    <CheckoutView
+    <>
+      {/* Marker: on phones the floating chat/WhatsApp buttons are hidden here so they never cover form fields or payment options */}
+      <span data-checkout hidden />
+      <CheckoutView
       payments={settings.payments
         .filter((p) => p.isActive)
         .map((p) => ({ ...p, gateway: getGateway(p.gateway)?.isConfigured() ? p.gateway : undefined }))}
       shipping={{ fee: settings.shipping.fee, freeThreshold: settings.shipping.freeThreshold }}
       rewards={settings.rewards}
       orders={settings.orders}
-    />
+      />
+    </>
   );
 }

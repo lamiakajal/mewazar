@@ -428,3 +428,8 @@ html.no-loader .site-loader { display: none; }
   body:has([data-sticky-atc]) [data-float="primary"] { bottom: 5.5rem !important; }
   body:has([data-sticky-atc]) [data-float="top"] { bottom: 9.5rem !important; }
 }
+
+/* Checkout on phones: keep floating buttons off the form and payment controls */
+@media (max-width: 639px) {
+  body:has([data-checkout]) [data-float] { display: none !important; }
+}
