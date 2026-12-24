@@ -434,3 +434,20 @@ html.no-loader .site-loader { display: none; }
 @media (max-width: 639px) {
   body:has([data-checkout]) [data-float] { display: none !important; }
 }
+/* ------------------------------------------------------------------
+   Urdu / RTL
+   <html lang="ur" dir="rtl"> is set before first paint by the inline script in layout.tsx.
+------------------------------------------------------------------- */
+html[lang="ur"] body {
+  font-family: var(--font-urdu);
+  line-height: 1.9; /* Nastaliq/Naskh need more vertical room than Latin text */
+}
+html[lang="ur"] h1, html[lang="ur"] h2, html[lang="ur"] h3, html[lang="ur"] h4 {
+  font-family: var(--font-urdu);
+  letter-spacing: 0; /* tracking breaks Arabic-script letter joining */
+}
+html[lang="ur"] .uppercase { text-transform: none; letter-spacing: 0; }
+/* Prices, SKUs and product codes stay left-to-right so they read correctly inside Urdu text */
+[dir="rtl"] .price, [dir="rtl"] [data-ltr] { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+/* Directional icons flip with the reading direction */
+[dir="rtl"] .rtl-flip { transform: scaleX(-1); }
