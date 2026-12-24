@@ -89,24 +89,24 @@
 }
 
 .dark {
-  --canvas: #150c16;
-  --surface: #1f1421;
+  --canvas: #1c1120;
+  --surface: #2a1a2e;
   --primary: #8c3f7e;
   --primary-hover: #a04c90;
-  --heading: #f2d9ee;
-  --header-bg: rgb(21 12 22 / 0.85);
+  --heading: #f6e9dc;
+  --header-bg: rgb(28 17 32 / 0.85);
   color-scheme: dark;
 
-  --color-stone-50: #1b121c;
-  --color-stone-100: #241a26;
-  --color-stone-200: #33283a;
-  --color-stone-300: #4a3d52;
-  --color-stone-400: #7c6f84;
-  --color-stone-500: #a094a6;
-  --color-stone-600: #bfb4c4;
-  --color-stone-700: #d6cdda;
-  --color-stone-800: #e9e3ec;
-  --color-stone-900: #f6f2f7;
+  --color-stone-50: #241629;
+  --color-stone-100: #33243a;
+  --color-stone-200: #44354a;
+  --color-stone-300: #5a4863;
+  --color-stone-400: #9a8da1;
+  --color-stone-500: #a99cb0;
+  --color-stone-600: #bcb0b8;
+  --color-stone-700: #d3c8cb;
+  --color-stone-800: #e8dfdb;
+  --color-stone-900: #f4ece4;
   --color-stone-950: #ffffff;
 
   --color-gold-50: #2e2108;

@@ -620,7 +620,7 @@ export default function Navbar() {
                 href={whatsappLink(undefined, contact.whatsapp)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-center gap-2 rounded-xl bg-[#25D366] py-3 text-sm font-bold text-white"
+                className="flex items-center justify-center gap-2 rounded-xl bg-[#25D366] py-3 text-sm font-bold text-[#0b2e13]"
               >
                 Order on WhatsApp <ArrowRight className="h-4 w-4" />
               </a>

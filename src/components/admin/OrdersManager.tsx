@@ -164,7 +164,7 @@ function OrderCard({ order, couriers, onSaved }: { order: AdminOrder; couriers: 
                 href={`https://wa.me/${waDigits(a.phone)}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-[#25D366] px-3.5 py-1.5 text-xs font-bold text-white"
+                className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-[#25D366] px-3.5 py-1.5 text-sm font-bold text-[#0b2e13]"
               >
                 <MessageCircle className="h-3.5 w-3.5" /> WhatsApp customer
               </a>
@@ -172,7 +172,7 @@ function OrderCard({ order, couriers, onSaved }: { order: AdminOrder; couriers: 
                 href={`https://wa.me/${waDigits(a.phone)}?text=${encodeURIComponent(statusMessage(order, courier, trackingId))}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="ml-2 mt-2 inline-flex items-center gap-1.5 rounded-full border border-[#25D366] px-3.5 py-1.5 text-xs font-bold text-[#128C7E]"
+                className="ml-2 mt-2 inline-flex items-center gap-1.5 rounded-full border border-[#25D366] px-3.5 py-1.5 text-xs font-bold text-[#0b6b5f] dark:text-[#4ade80]"
               >
                 Send status update on WhatsApp
               </a>
