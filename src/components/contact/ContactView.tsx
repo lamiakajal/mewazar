@@ -102,13 +102,13 @@ export default function ContactView() {
             {/* WhatsApp Quick Chat Card */}
             <div className="bg-primary text-white rounded-3xl p-6 sm:p-8 space-y-5 shadow-lg relative overflow-hidden">
               <div className="space-y-2">
-                <span className="text-[10px] font-bold uppercase tracking-wider bg-leaf-700/60 px-3 py-1 rounded-full text-leaf-200 inline-block">
+                <span className="text-xs font-bold uppercase tracking-wider bg-white/15 px-3 py-1 rounded-full text-white inline-block">
                   Instant Support
                 </span>
                 <h2 className="text-lg sm:text-xl font-display font-bold pt-1">
                   Connect on WhatsApp
                 </h2>
-                <p className="text-xs text-leaf-100/80 leading-relaxed">
+                <p className="text-sm text-white/90 leading-relaxed">
                   Fastest response for order status, bank transfer receipts, and harvest consultations.
                 </p>
               </div>
@@ -117,7 +117,7 @@ export default function ContactView() {
                 href={whatsappLink("Hello Mewazar Team, I have an inquiry regarding your products.", contact.whatsapp)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full py-3.5 bg-[#25D366] hover:brightness-110 text-white font-bold rounded-xl text-xs uppercase tracking-wider transition-colors flex items-center justify-center gap-2 shadow-md cursor-pointer"
+                className="w-full py-3.5 bg-[#25D366] hover:brightness-110 text-[#0b2e13] font-bold rounded-xl text-sm uppercase tracking-wider transition-colors flex items-center justify-center gap-2 shadow-md cursor-pointer"
               >
                 <MessageSquare className="w-4 h-4" />
                 <span>Chat with Specialist</span>
