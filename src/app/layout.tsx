@@ -9,6 +9,7 @@ import Navbar from "@/components/common/Navbar";
 import Footer from "@/components/common/Footer";
 import CartDrawer from "@/components/cart/CartDrawer";
 import WhatsAppButton from "@/components/common/WhatsAppButton";
+import ChatAssistant from "@/components/common/ChatAssistant";
 import AuthProvider from "@/components/common/AuthProvider";
 import Loader from "@/components/ui/Loader";
 import StructuredData from "@/components/common/StructuredData";
@@ -134,6 +135,7 @@ export default async function RootLayout({
                 <CartDrawer />
                 <AuthToastWatcher />
                 <WhatsAppButton />
+                <ChatAssistant />
                 <BackToTop />
               </WishlistProvider>
             </CartProvider>
