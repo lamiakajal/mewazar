@@ -89,7 +89,7 @@ export default function ImageManager({ images, onChange, fallbackSlug }: ImageMa
                     type="button"
                     onClick={() => makeMain(i)}
                     aria-label="Make main image"
-                    className="grid h-8 w-8 place-items-center rounded-full bg-white/90 text-stone-700 hover:text-gold-700 cursor-pointer"
+                    className="grid h-8 w-8 place-items-center rounded-full bg-white/90 text-[#473f47] hover:text-gold-700 cursor-pointer"
                   >
                     <Star className="h-4 w-4" />
                   </button>
@@ -98,7 +98,7 @@ export default function ImageManager({ images, onChange, fallbackSlug }: ImageMa
                   type="button"
                   onClick={() => onChange(images.filter((_, j) => j !== i))}
                   aria-label="Remove image"
-                  className="grid h-8 w-8 place-items-center rounded-full bg-white/90 text-stone-700 hover:text-rose-600 cursor-pointer"
+                  className="grid h-8 w-8 place-items-center rounded-full bg-white/90 text-[#473f47] hover:text-rose-600 cursor-pointer"
                 >
                   <Trash2 className="h-4 w-4" />
                 </button>
