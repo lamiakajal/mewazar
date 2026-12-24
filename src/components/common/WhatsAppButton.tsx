@@ -13,6 +13,7 @@ export default function WhatsAppButton() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Order on WhatsApp"
+      data-float="primary"
       className="site-chrome group fixed bottom-6 right-6 z-40 flex items-center gap-2 rounded-full bg-[#25D366] p-3.5 text-[#0b2e13] shadow-lift transition-transform duration-300 hover:scale-105 animate-pulse-ring"
     >
       <span className="max-w-0 overflow-hidden whitespace-nowrap pl-0 text-sm font-bold transition-all duration-300 group-hover:max-w-40 group-hover:pl-1 group-focus-visible:max-w-40 group-focus-visible:pl-1">
