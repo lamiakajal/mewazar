@@ -1,34 +1,10 @@
 import React from "react";
 import Link from "next/link";
 import { ArrowRight, Leaf, ShieldCheck, Star, Truck } from "lucide-react";
-import { LogoMark } from "@/components/ui/Logo";
-import ProductImage from "@/components/ui/ProductImage";
+import HeroMosaic, { type HeroSlide } from "@/components/home/HeroMosaic";
 import RotatingWords from "@/components/ui/RotatingWords";
 import FloatingHexes from "@/components/ui/FloatingHexes";
 import type { HomeContent } from "@/lib/settings-types";
-
-// Honeycomb mosaic. Cells are positioned on a 3-column pointy-top hex grid:
-// each cell is 33.333% wide and 40% tall, rows are offset by 30% of the height.
-interface Cell {
-  left: number;
-  top: number;
-  kind: "photo" | "art" | "logo";
-  src?: string;
-  alt?: string;
-  delay: number;
-  floatDuration: number;
-}
-
-// Real product photos in the honeycomb (best-looking ones); ProductImage falls back to an illustration if a file is missing
-const CELLS: Cell[] = [
-  { left: 16.667, top: 0, kind: "art", src: "/products/organic-acacia-white-flower-honey.webp", delay: 0.1, floatDuration: 7 },
-  { left: 50, top: 0, kind: "art", src: "/products/kaghzi-badam-soft-shell-almonds.webp", delay: 0.2, floatDuration: 8 },
-  { left: 0, top: 30, kind: "art", src: "/products/whole-roasted-cashews-kaju.webp", delay: 0.3, floatDuration: 9 },
-  { left: 33.333, top: 30, kind: "logo", delay: 0.4, floatDuration: 6 },
-  { left: 66.667, top: 30, kind: "art", src: "/products/kandahar-dried-organic-figs-anjeer.webp", delay: 0.5, floatDuration: 8 },
-  { left: 16.667, top: 60, kind: "art", src: "/products/kashmiri-kahwa-tea.webp", delay: 0.6, floatDuration: 7.5 },
-  { left: 50, top: 60, kind: "art", src: "/products/imperial-saffron-nut-treasure-box.webp", delay: 0.7, floatDuration: 9 },
-];
 
 const PERKS = [
   { icon: Leaf, text: "Raw and unheated" },
@@ -36,7 +12,7 @@ const PERKS = [
   { icon: ShieldCheck, text: "7-day freshness promise" },
 ];
 
-export default function HeroBanner({ home }: { home: HomeContent }) {
+export default function HeroBanner({ home, slides }: { home: HomeContent; slides: HeroSlide[] }) {
   // The highlighted word gets the moving colour effect
   const at = home.heroHighlight ? home.heroTitle.indexOf(home.heroHighlight) : -1;
   const before = at >= 0 ? home.heroTitle.slice(0, at) : home.heroTitle;
@@ -102,45 +78,8 @@ export default function HeroBanner({ home }: { home: HomeContent }) {
           </ul>
         </div>
 
-        {/* Honeycomb mosaic */}
-        <div className="lg:col-span-6">
-          <div
-            className="relative mx-auto w-full max-w-[34rem]"
-            style={{ aspectRatio: "1 / 0.962" }}
-            aria-hidden="true"
-          >
-            {CELLS.map((cell, i) => (
-              <div
-                key={i}
-                className="absolute"
-                style={{ left: `${cell.left}%`, top: `${cell.top}%`, width: "33.333%", height: "40%" }}
-              >
-                <div
-                  className="animate-float h-full w-full"
-                  style={{ animationDuration: `${cell.floatDuration}s`, animationDelay: `${i * 0.35}s` }}
-                >
-                  <div
-                    className="animate-hex-rise hex relative h-full w-full scale-[0.96] bg-stone-200"
-                    style={{ animationDelay: `${cell.delay}s` }}
-                  >
-                    {cell.kind === "logo" ? (
-                      <div className="grid h-full w-full place-items-center bg-linear-to-br from-gold-300 to-gold-500">
-                        <LogoMark className="h-[62%] w-[62%] drop-shadow" />
-                      </div>
-                    ) : (
-                      <ProductImage
-                        src={cell.src as string}
-                        alt={cell.alt ?? ""}
-                        sizes="(max-width: 1024px) 40vw, 200px"
-                        priority={i < 3}
-                      />
-                    )}
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
+        {/* Honeycomb mosaic: rotating real catalog photos */}
+        <HeroMosaic slides={slides} />
       </div>
     </section>
   );

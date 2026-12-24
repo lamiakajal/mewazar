@@ -388,6 +388,7 @@ html {
 .animate-float-slow { animation: float-y 9s ease-in-out infinite; }
 .animate-hex-rise { animation: hex-rise 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
 .animate-fade-up { animation: fade-up 0.6s ease-out both; }
+.hero-slide-in { animation: fade-in 0.9s ease-in-out both; }
 .animate-fade-in { animation: fade-in 0.25s ease-out both; }
 .animate-slide-in-right { animation: slide-in-right 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
 .animate-pop { animation: pop 0.35s ease-out both; }
