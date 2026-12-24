@@ -13,6 +13,8 @@ export interface ProductFormData {
   slug: string;
   category: string;
   description: string;
+  nameUr: string;
+  descriptionUr: string;
   images: string[];
   rating: number;
   reviewsCount: number;
@@ -27,6 +29,8 @@ const EMPTY: ProductFormData = {
   slug: "",
   category: "",
   description: "",
+  nameUr: "",
+  descriptionUr: "",
   images: [],
   rating: 4.5,
   reviewsCount: 0,
@@ -151,6 +155,15 @@ export default function ProductEditor({ id, initial }: { id?: string; initial?: 
               onChange={(e) => set("description", e.target.value)}
               className={inputClass}
             />
+          </Field>
+        </div>
+        <div className="sm:col-span-2 space-y-4 rounded-xl border border-dashed border-stone-300 p-4">
+          <p className="text-sm text-stone-600">Urdu text (optional). Shown only when a visitor chooses Urdu. Leave empty to show the English text.</p>
+          <Field label="Name (Urdu)">
+            <input dir="rtl" lang="ur" value={form.nameUr} onChange={(e) => set("nameUr", e.target.value)} className={inputClass} />
+          </Field>
+          <Field label="Description (Urdu)">
+            <textarea dir="rtl" lang="ur" rows={4} value={form.descriptionUr} onChange={(e) => set("descriptionUr", e.target.value)} className={inputClass} />
           </Field>
         </div>
       </section>

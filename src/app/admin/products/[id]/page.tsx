@@ -22,6 +22,8 @@ export default async function EditProductPage({ params }: { params: Promise<{ id
           slug: product.slug,
           category: product.category,
           description: product.description,
+          nameUr: product.nameUr ?? "",
+          descriptionUr: product.descriptionUr ?? "",
           images: product.images,
           rating: product.rating,
           reviewsCount: product.reviewsCount,
