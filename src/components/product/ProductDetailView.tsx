@@ -185,24 +185,28 @@ export default function ProductDetailView({
             <div className="space-y-4">
               {/* Reviews & Stock Status */}
               <div className="flex items-center justify-between">
-                <div className="flex items-center gap-1.5 text-gold-500 text-sm font-bold">
-                  <div className="flex">
-                    {[...Array(5)].map((_, i) => (
-                      <Star
-                        key={i}
-                        className={`w-4 h-4 ${
-                          i < Math.floor(product.rating)
-                            ? "fill-current"
-                            : "text-stone-300 fill-stone-300"
-                        }`}
-                      />
-                    ))}
+                {product.reviewsCount > 0 ? (
+                  <div className="flex items-center gap-1.5 text-gold-500 text-sm font-bold">
+                    <div className="flex">
+                      {[...Array(5)].map((_, i) => (
+                        <Star
+                          key={i}
+                          className={`w-4 h-4 ${
+                            i < Math.floor(product.rating)
+                              ? "fill-current"
+                              : "text-stone-300 fill-stone-300"
+                          }`}
+                        />
+                      ))}
+                    </div>
+                    <span>{product.rating}</span>
+                    <span className="text-stone-400 font-normal">
+                      ({product.reviewsCount} {product.reviewsCount === 1 ? "review" : "reviews"})
+                    </span>
                   </div>
-                  <span>{product.rating}</span>
-                  <span className="text-stone-400 font-normal">
-                    ({product.reviewsCount} reviews)
-                  </span>
-                </div>
+                ) : (
+                  <span className="text-sm text-stone-600">No reviews yet</span>
+                )}
 
                 {outOfStock ? (
                   <span className="text-xs font-bold text-rose-600 bg-rose-100 px-2.5 py-1 rounded-full">

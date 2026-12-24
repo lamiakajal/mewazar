@@ -233,14 +233,7 @@ export default function ProductEditor({ id, initial }: { id?: string; initial?: 
           onChange={(images) => set("images", images)}
           fallbackSlug={categorySlug}
         />
-        <div className="grid gap-5 sm:grid-cols-2">
-          <Field label="Rating (0 to 5)">
-            <input type="number" min={0} max={5} step={0.1} value={form.rating} onChange={(e) => set("rating", Number(e.target.value))} className={inputClass} />
-          </Field>
-          <Field label="Number of reviews">
-            <input type="number" min={0} step={1} value={form.reviewsCount} onChange={(e) => set("reviewsCount", Number(e.target.value))} className={inputClass} />
-          </Field>
-        </div>
+        <p className="text-sm text-stone-600">Star rating and review count are calculated from approved customer reviews. They cannot be typed in.</p>
       </section>
 
       {error && (

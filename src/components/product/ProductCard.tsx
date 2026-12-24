@@ -126,9 +126,13 @@ export default function ProductCard({ product, priority = false }: ProductCardPr
       {/* Details */}
       <div className="flex flex-1 flex-col gap-3 p-5">
         <div className="flex items-center gap-1.5 text-xs">
-          <Star className="h-3.5 w-3.5 fill-gold-500 text-gold-500" />
-          <span className="font-bold text-stone-800">{product.rating.toFixed(1)}</span>
-          <span className="text-stone-400">({product.reviewsCount})</span>
+          {product.reviewsCount > 0 && (
+            <>
+              <Star className="h-3.5 w-3.5 fill-gold-500 text-gold-500" />
+              <span className="font-bold text-stone-800">{product.rating.toFixed(1)}</span>
+              <span className="text-stone-600">({product.reviewsCount})</span>
+            </>
+          )}
           {lowStock && (
             <span className="ml-auto rounded-full bg-rose-100 px-2 py-0.5 text-[10px] font-bold text-rose-600">
               Only {variant.stock} left
