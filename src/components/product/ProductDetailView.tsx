@@ -381,19 +381,19 @@ export default function ProductDetailView({
               <div className="grid grid-cols-3 gap-3 pt-4 border-t border-stone-100 text-center">
                 <div className="flex flex-col items-center gap-1.5 p-2 bg-stone-50 rounded-xl">
                   <ShieldCheck className="w-4 h-4 text-heading" />
-                  <span className="text-[10px] font-bold text-stone-700">
+                  <span className="text-xs font-bold text-stone-700">
                     100% Organic & Raw
                   </span>
                 </div>
                 <div className="flex flex-col items-center gap-1.5 p-2 bg-stone-50 rounded-xl">
                   <Truck className="w-4 h-4 text-heading" />
-                  <span className="text-[10px] font-bold text-stone-700">
+                  <span className="text-xs font-bold text-stone-700">
                     <Tr>Nationwide Fast COD</Tr>
                   </span>
                 </div>
                 <div className="flex flex-col items-center gap-1.5 p-2 bg-stone-50 rounded-xl">
                   <RotateCcw className="w-4 h-4 text-heading" />
-                  <span className="text-[10px] font-bold text-stone-700">
+                  <span className="text-xs font-bold text-stone-700">
                     7 Days Easy Return
                   </span>
                 </div>

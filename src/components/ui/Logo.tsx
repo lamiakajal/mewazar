@@ -90,7 +90,7 @@ export default function Logo({
         </span>
         {showTagline && (
           <span
-            className={`mt-1 text-[10px] font-semibold tracking-wide ${
+            className={`mt-1 text-xs font-semibold tracking-wide ${
               inverted ? "text-white/60" : "text-stone-500"
             }`}
           >

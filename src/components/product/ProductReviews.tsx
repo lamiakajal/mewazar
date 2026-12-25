@@ -144,7 +144,7 @@ export default function ProductReviews({ productId, reviews, canReview }: { prod
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <Stars value={r.rating} />
                   {r.verifiedBuyer && (
-                    <span className="flex items-center gap-1 rounded-md bg-leaf-100 px-2 py-1 text-[11px] font-bold text-leaf-700">
+                    <span className="flex items-center gap-1 rounded-md bg-leaf-100 px-2 py-1 text-xs font-bold text-leaf-700">
                       <CheckCircle2 className="h-3 w-3" /> <Tr>Verified buyer</Tr>
                     </span>
                   )}

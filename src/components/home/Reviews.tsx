@@ -142,7 +142,7 @@ export default async function Reviews() {
                       </p>
                     </div>
                     {c.verified && (
-                      <span className="flex shrink-0 items-center gap-1 rounded-md bg-leaf-100 px-2 py-1 text-[11px] font-bold text-leaf-700">
+                      <span className="flex shrink-0 items-center gap-1 rounded-md bg-leaf-100 px-2 py-1 text-xs font-bold text-leaf-700">
                         <CheckCircle2 className="h-3 w-3" />
                         <Tr>Verified</Tr>
                       </span>

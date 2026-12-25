@@ -89,16 +89,16 @@ export default function ProductCard({ product, priority = false }: ProductCardPr
         </Link>
 
         <div className="pointer-events-none absolute start-3 top-3 flex flex-col items-start gap-1.5">
-          <span className="rounded-full bg-surface/90 px-2.5 py-1 text-[11px] font-bold text-heading shadow-xs backdrop-blur">
+          <span className="rounded-full bg-surface/90 px-2.5 py-1 text-xs font-bold text-heading shadow-xs backdrop-blur">
             <Tr>{product.category}</Tr>
           </span>
           {onSale && (
-            <span className="rounded-full bg-rose-500 px-2.5 py-1 text-[11px] font-bold text-white">
+            <span className="rounded-full bg-rose-500 px-2.5 py-1 text-xs font-bold text-white">
               -{percentOff}%
             </span>
           )}
           {product.isNew && (
-            <span className="rounded-full bg-leaf-500 px-2.5 py-1 text-[11px] font-bold text-white">
+            <span className="rounded-full bg-leaf-500 px-2.5 py-1 text-xs font-bold text-white">
               <Tr>New</Tr>
             </span>
           )}
@@ -140,7 +140,7 @@ export default function ProductCard({ product, priority = false }: ProductCardPr
             </>
           )}
           {lowStock && (
-            <span className="ms-auto rounded-full bg-rose-100 px-2 py-0.5 text-[10px] font-bold text-rose-600">
+            <span className="ms-auto rounded-full bg-rose-100 px-2 py-0.5 text-xs font-bold text-rose-600">
               Only {variant.stock} left
             </span>
           )}

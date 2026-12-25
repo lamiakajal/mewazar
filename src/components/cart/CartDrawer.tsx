@@ -123,7 +123,7 @@ export default function CartDrawer() {
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0">
                       <h3 className="truncate text-sm font-bold text-stone-800">{item.name}</h3>
-                      <span className="mt-1 inline-block rounded-md bg-gold-100 px-2 py-0.5 text-[11px] font-semibold text-gold-800">
+                      <span className="mt-1 inline-block rounded-md bg-gold-100 px-2 py-0.5 text-xs font-semibold text-gold-800">
                         {item.weight}
                       </span>
                     </div>

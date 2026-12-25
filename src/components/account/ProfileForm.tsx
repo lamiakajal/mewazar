@@ -14,7 +14,7 @@ function Field({ label, children, hint }: { label: string; children: React.React
     <label className="block">
       <span className="mb-1.5 block text-xs font-bold text-stone-700">{label}</span>
       {children}
-      {hint && <span className="mt-1 block text-[11px] text-stone-500">{hint}</span>}
+      {hint && <span className="mt-1 block text-xs text-stone-500">{hint}</span>}
     </label>
   );
 }
@@ -129,7 +129,7 @@ export default function ProfileForm({ account, onSaved }: { account: AccountData
               <span className="truncate">{account.email}</span>
             </div>
           </Field>
-          <p className="mt-1 text-[11px] text-stone-500">
+          <p className="mt-1 text-xs text-stone-500">
             Your email is your sign-in identity{account.provider !== "credentials" ? ` (linked to ${account.provider})` : ""}, so it cannot be edited here. To use a different email, contact us and we will help.
           </p>
         </div>

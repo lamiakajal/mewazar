@@ -158,7 +158,7 @@ export default function LoginPage() {
 
         <div className="relative flex items-center justify-center">
           <div className="border-t border-stone-200 w-full" />
-          <span className="bg-surface px-3 text-[11px] font-bold uppercase tracking-wider text-stone-400 absolute">
+          <span className="bg-surface px-3 text-xs font-bold uppercase tracking-wider text-stone-400 absolute">
             <Tr>Or with email</Tr>
           </span>
         </div>
@@ -167,7 +167,7 @@ export default function LoginPage() {
         <form onSubmit={handleSubmit} className="space-y-4">
           {isRegister && (
             <div className="space-y-1">
-              <label className="text-[11px] font-bold uppercase tracking-wider text-stone-600">
+              <label className="text-xs font-bold uppercase tracking-wider text-stone-600">
                 <Tr>Full Name</Tr>
               </label>
               <div className="relative">
@@ -185,7 +185,7 @@ export default function LoginPage() {
           )}
 
           <div className="space-y-1">
-            <label className="text-[11px] font-bold uppercase tracking-wider text-stone-600">
+            <label className="text-xs font-bold uppercase tracking-wider text-stone-600">
               <Tr>Email Address</Tr>
             </label>
             <div className="relative">
@@ -202,7 +202,7 @@ export default function LoginPage() {
           </div>
 
           <div className="space-y-1">
-            <label className="text-[11px] font-bold uppercase tracking-wider text-stone-600">
+            <label className="text-xs font-bold uppercase tracking-wider text-stone-600">
               <Tr>Password</Tr>
             </label>
             <div className="relative">
@@ -269,7 +269,7 @@ export default function LoginPage() {
           </button>
         </div>
 
-        <div className="flex items-center justify-center gap-1.5 text-[11px] text-stone-400 pt-2 border-t border-stone-100">
+        <div className="flex items-center justify-center gap-1.5 text-xs text-stone-400 pt-2 border-t border-stone-100">
           <ShieldCheck className="w-3.5 h-3.5 text-leaf-600" />
           <span>Secure Hybrid Checkout & Saved Profile</span>
         </div>

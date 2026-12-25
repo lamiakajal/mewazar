@@ -664,14 +664,14 @@ export default function CheckoutView({ payments, shipping, rewards, orders }: Ch
                               </div>
 
                               {method.discountPercent > 0 && (
-                                <span className="inline-flex items-center gap-1 text-[10px] font-bold text-leaf-800 bg-leaf-100 px-2 py-0.5 rounded-full animate-pulse">
+                                <span className="inline-flex items-center gap-1 text-xs font-bold text-leaf-800 bg-leaf-100 px-2 py-0.5 rounded-full animate-pulse">
                                   <Sparkles className="w-3 h-3" />
                                   {method.discountPercent}% OFF
                                 </span>
                               )}
                             </div>
 
-                            <p className="text-[11px] text-stone-500 mt-1">
+                            <p className="text-xs text-stone-500 mt-1">
                               {method.subtitle}
                             </p>
                           </div>
@@ -710,7 +710,7 @@ export default function CheckoutView({ payments, shipping, rewards, orders }: Ch
                                   </button>
                                   {copiedText ===
                                     method.accountDetails.accountNumber && (
-                                    <span className="text-[10px] text-leaf-600 font-bold">
+                                    <span className="text-xs text-leaf-600 font-bold">
                                       <Tr>Copied!</Tr>
                                     </span>
                                   )}
@@ -724,7 +724,7 @@ export default function CheckoutView({ payments, shipping, rewards, orders }: Ch
                                   </p>
                                 )}
                                 {method.accountDetails.iban && (
-                                  <p className="text-[11px]">
+                                  <p className="text-xs">
                                     IBAN:{" "}
                                     <strong>
                                       {method.accountDetails.iban}
@@ -744,7 +744,7 @@ export default function CheckoutView({ payments, shipping, rewards, orders }: Ch
                                       className="w-full h-full object-contain"
                                     />
                                   </div>
-                                  <span className="text-[9px] font-bold text-stone-500 mt-1 flex items-center gap-1">
+                                  <span className="text-xs font-bold text-stone-500 mt-1 flex items-center gap-1">
                                     <QrCode className="w-3 h-3 text-heading" />{" "}
                                     Scan to Pay
                                   </span>
@@ -767,12 +767,12 @@ export default function CheckoutView({ payments, shipping, rewards, orders }: Ch
 
                             {/* Transaction ID / Ref input */}
                             {method.gateway ? (
-                              <p className="rounded-xl bg-gold-50 px-3 py-2 text-[11px] font-semibold text-gold-900">
+                              <p className="rounded-xl bg-gold-50 px-3 py-2 text-xs font-semibold text-gold-900">
                                 After you press Confirm Order you will be taken to the secure {method.name} payment page.
                               </p>
                             ) : (
                             <div className="pt-2">
-                              <label className="block text-[11px] font-bold text-stone-700 mb-1">
+                              <label className="block text-xs font-bold text-stone-700 mb-1">
                                 1. Send the amount to the account above. 2. Enter the Transaction ID you received (required):
                               </label>
                               <input
@@ -823,7 +823,7 @@ export default function CheckoutView({ payments, shipping, rewards, orders }: Ch
                       <p className="text-xs font-bold text-stone-800 truncate">
                         {item.name}
                       </p>
-                      <p className="text-[11px] text-stone-500">
+                      <p className="text-xs text-stone-500">
                         {item.weight} &times; {item.quantity}
                       </p>
                     </div>
@@ -841,7 +841,7 @@ export default function CheckoutView({ payments, shipping, rewards, orders }: Ch
                     <Tag className="w-3.5 h-3.5 text-gold-600" />
                     <span><Tr>Apply Voucher Code</Tr></span>
                   </span>
-                  <span className="text-[10px] text-stone-400 font-normal">
+                  <span className="text-xs text-stone-400 font-normal">
                     <Tr>Try: MEWA10 or WELCOME</Tr>
                   </span>
                 </label>
@@ -851,7 +851,7 @@ export default function CheckoutView({ payments, shipping, rewards, orders }: Ch
                     <div className="flex items-center gap-2 text-leaf-800 font-bold">
                       <Check className="w-4 h-4" />
                       <span>Code: {appliedVoucher.code}</span>
-                      <span className="text-[11px] font-medium text-leaf-600">
+                      <span className="text-xs font-medium text-leaf-600">
                         (
                         {appliedVoucher.type === "percent"
                           ? `${appliedVoucher.discount}% OFF`
@@ -886,7 +886,7 @@ export default function CheckoutView({ payments, shipping, rewards, orders }: Ch
                 )}
 
                 {voucherError && (
-                  <p className="text-[11px] text-red-500 font-medium">
+                  <p className="text-xs text-red-500 font-medium">
                     <Tr>{voucherError}</Tr>
                   </p>
                 )}
@@ -904,7 +904,7 @@ export default function CheckoutView({ payments, shipping, rewards, orders }: Ch
                         <p className="text-xs font-bold text-stone-800">
                           <Tr>Redeem reward coins</Tr>
                         </p>
-                        <p className="text-[10px] text-stone-500">
+                        <p className="text-xs text-stone-500">
                           <Tr>Balance:</Tr> <strong>{coinBalance} coins</strong>{" "}
                           (up to {rewards.maxRedeemPercent}% of the order can be paid with coins)
                         </p>
@@ -971,7 +971,7 @@ export default function CheckoutView({ payments, shipping, rewards, orders }: Ch
                 </div>
 
                 {subtotal < shipping.freeThreshold && (
-                  <p className="text-[10px] text-gold-700 italic">
+                  <p className="text-xs text-gold-700 italic">
                     Tip: Add Rs. {(shipping.freeThreshold - subtotal).toLocaleString()} more for
                     Free Delivery!
                   </p>
@@ -1021,7 +1021,7 @@ export default function CheckoutView({ payments, shipping, rewards, orders }: Ch
                 )}
               </button>
 
-              <div className="flex items-center justify-center gap-2 text-[11px] text-stone-500 text-center">
+              <div className="flex items-center justify-center gap-2 text-xs text-stone-500 text-center">
                 <CreditCard className="w-3.5 h-3.5 text-stone-400" />
                 <span>100% Secure Checkout Guarantee</span>
               </div>

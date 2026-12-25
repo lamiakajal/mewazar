@@ -258,7 +258,7 @@ export default function Navbar() {
                     <ChevronDown className="h-3.5 w-3.5 transition-transform group-hover:rotate-180 group-focus-within:rotate-180" />
                   )}
                   {link.badge && (
-                    <span className="rounded-full bg-rose-500 px-1.5 py-0.5 text-[10px] font-bold leading-none text-white">
+                    <span className="rounded-full bg-rose-500 px-1.5 py-0.5 text-xs font-bold leading-none text-white">
                       {label(link.badge)}
                     </span>
                   )}
@@ -288,7 +288,7 @@ export default function Navbar() {
                             <span className="block text-sm font-bold text-stone-800 group-hover/item:text-heading">
                               <Tr>{cat.label}</Tr>
                             </span>
-                            <span className="block truncate text-[11px] text-stone-500">
+                            <span className="block truncate text-xs text-stone-500">
                               <Tr>{cat.blurb}</Tr>
                             </span>
                           </span>
@@ -331,7 +331,7 @@ export default function Navbar() {
                 className={`h-5 w-5 transition ${wishlistCount ? "fill-rose-500 text-rose-500" : ""}`}
               />
               {wishlistCount > 0 && (
-                <span className="absolute end-0.5 top-0.5 grid h-4 min-w-4 place-items-center rounded-full bg-rose-500 px-1 text-[10px] font-bold text-white">
+                <span className="absolute end-0.5 top-0.5 grid h-4 min-w-4 place-items-center rounded-full bg-rose-500 px-1 text-xs font-bold text-white">
                   {wishlistCount > 9 ? "9+" : wishlistCount}
                 </span>
               )}
@@ -347,7 +347,7 @@ export default function Navbar() {
               {cartCount > 0 && (
                 <span
                   key={`badge-${cartCount}`}
-                  className="animate-pop absolute end-0.5 top-0.5 grid h-4 min-w-4 place-items-center rounded-full bg-gold-500 px-1 text-[10px] font-bold text-gold-ink"
+                  className="animate-pop absolute end-0.5 top-0.5 grid h-4 min-w-4 place-items-center rounded-full bg-gold-500 px-1 text-xs font-bold text-gold-ink"
                 >
                   {cartCount}
                 </span>
@@ -568,7 +568,7 @@ export default function Navbar() {
                     >
                       <span>{label(link.name)}</span>
                       {link.badge && (
-                        <span className="rounded-full bg-rose-500 px-2 py-0.5 text-[10px] font-bold text-white">
+                        <span className="rounded-full bg-rose-500 px-2 py-0.5 text-xs font-bold text-white">
                           {label(link.badge)}
                         </span>
                       )}

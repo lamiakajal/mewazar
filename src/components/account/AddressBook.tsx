@@ -81,7 +81,7 @@ export default function AddressBook({ account, onSaved }: { account: AccountData
                 {a.label}
               </p>
               {a.isDefault && (
-                <span className="flex items-center gap-1 rounded-full bg-gold-100 px-2 py-0.5 text-[10px] font-bold text-gold-800">
+                <span className="flex items-center gap-1 rounded-full bg-gold-100 px-2 py-0.5 text-xs font-bold text-gold-800">
                   <Star className="h-3 w-3 fill-current" /> <Tr>Default</Tr>
                 </span>
               )}

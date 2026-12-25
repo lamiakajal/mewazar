@@ -181,17 +181,17 @@ export default function ContactView() {
               <div className="pt-4 border-t border-stone-100 grid grid-cols-2 gap-3 text-center">
                 <div className="p-3 bg-stone-50 rounded-xl">
                   <Truck className="w-4 h-4 text-heading mx-auto mb-1" />
-                  <span className="text-[10px] font-bold text-stone-700 block">
+                  <span className="text-xs font-bold text-stone-700 block">
                     <Tr>Nationwide Courier</Tr>
                   </span>
-                  <span className="text-[9px] text-stone-400">2 to 4 Days (TCS/Leopards)</span>
+                  <span className="text-xs text-stone-400">2 to 4 Days (TCS/Leopards)</span>
                 </div>
                 <div className="p-3 bg-stone-50 rounded-xl">
                   <ShieldCheck className="w-4 h-4 text-heading mx-auto mb-1" />
-                  <span className="text-[10px] font-bold text-stone-700 block">
+                  <span className="text-xs font-bold text-stone-700 block">
                     <Tr>Safe Packaging</Tr>
                   </span>
-                  <span className="text-[9px] text-stone-400">Air-tight Glass & Jars</span>
+                  <span className="text-xs text-stone-400">Air-tight Glass & Jars</span>
                 </div>
               </div>
 
@@ -217,7 +217,7 @@ export default function ContactView() {
                   <CheckCircle2 className="w-5 h-5 text-leaf-600 shrink-0" />
                   <div>
                     <p className="font-bold"><Tr>Message Sent Successfully!</Tr></p>
-                    <p className="text-[11px] text-leaf-700">
+                    <p className="text-xs text-leaf-700">
                       <Tr>Thank you for reaching out. We will get back to your WhatsApp or email shortly.</Tr>
                     </p>
                   </div>

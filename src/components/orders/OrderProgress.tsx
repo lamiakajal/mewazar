@@ -48,7 +48,7 @@ export default function OrderProgress({ status, courier, trackingId, trackingUrl
               >
                 {done ? <Check className="h-4 w-4" /> : i + 1}
               </span>
-              <span className={`mt-1.5 text-[11px] font-semibold ${done ? "text-stone-800" : "text-stone-400"}`}>
+              <span className={`mt-1.5 text-xs font-semibold ${done ? "text-stone-800" : "text-stone-400"}`}>
                 {step.label}
               </span>
             </li>

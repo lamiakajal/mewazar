@@ -159,7 +159,7 @@ export default function WishlistView() {
                         <Trash2 className="w-4 h-4" />
                       </button>
 
-                      <span className="absolute bottom-3 start-3 bg-primary/90 text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider backdrop-blur-xs">
+                      <span className="absolute bottom-3 start-3 bg-primary/90 text-white text-xs font-bold px-2.5 py-1 rounded-full uppercase tracking-wider backdrop-blur-xs">
                         {product.category || "Organic"}
                       </span>
                     </div>

@@ -137,7 +137,7 @@ export default function OrdersPage() {
                 {/* Order Top Bar */}
                 <div className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-100 pb-3">
                   <div>
-                    <span className="text-[11px] uppercase tracking-wider text-stone-400 font-bold block">
+                    <span className="text-xs uppercase tracking-wider text-stone-400 font-bold block">
                       <Tr>Order ID</Tr>
                     </span>
                     <span className="text-sm font-extrabold text-heading">
@@ -154,7 +154,7 @@ export default function OrdersPage() {
                         day: "numeric",
                       })}
                     </span>
-                    <span className="capitalize px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-gold-50 text-gold-800 border border-gold-200">
+                    <span className="capitalize px-2.5 py-0.5 rounded-full text-xs font-bold bg-gold-50 text-gold-800 border border-gold-200">
                       {order.orderStatus}
                     </span>
                   </div>
@@ -202,7 +202,7 @@ export default function OrdersPage() {
                           <h4 className="text-xs font-bold text-stone-800 line-clamp-1">
                             {item.name}
                           </h4>
-                          <p className="text-[11px] text-stone-500">
+                          <p className="text-xs text-stone-500">
                             Weight: {item.weight} &times; {item.quantity}
                           </p>
                         </div>
