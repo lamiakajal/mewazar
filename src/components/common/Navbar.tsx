@@ -258,7 +258,7 @@ export default function Navbar() {
                     <ChevronDown className="h-3.5 w-3.5 transition-transform group-hover:rotate-180 group-focus-within:rotate-180" />
                   )}
                   {link.badge && (
-                    <span className="rounded-full bg-rose-500 px-1.5 py-0.5 text-xs font-bold leading-none text-white">
+                    <span className="rounded-full bg-rose-600 px-1.5 py-0.5 text-xs font-bold leading-none text-white">
                       {label(link.badge)}
                     </span>
                   )}
@@ -331,7 +331,7 @@ export default function Navbar() {
                 className={`h-5 w-5 transition ${wishlistCount ? "fill-rose-500 text-rose-500" : ""}`}
               />
               {wishlistCount > 0 && (
-                <span className="absolute end-0.5 top-0.5 grid h-4 min-w-4 place-items-center rounded-full bg-rose-500 px-1 text-xs font-bold text-white">
+                <span className="absolute end-0.5 top-0.5 grid h-4 min-w-4 place-items-center rounded-full bg-rose-600 px-1 text-xs font-bold text-white">
                   {wishlistCount > 9 ? "9+" : wishlistCount}
                 </span>
               )}
@@ -459,13 +459,13 @@ export default function Navbar() {
           <div className="animate-fade-in border-t border-stone-200/70 bg-surface/95 px-4 py-4 sm:px-6">
             <form onSubmit={submitSearch} className="mx-auto max-w-3xl" role="search">
               <div className="relative">
-                <Search className="pointer-events-none absolute start-4 top-1/2 h-5 w-5 -translate-y-1/2 text-stone-400" />
+                <Search className="pointer-events-none absolute start-4 top-1/2 h-5 w-5 -translate-y-1/2 text-stone-500" />
                 <input
                   type="search"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder={tr("Search honey, almonds, dates, saffron, ghee...")}
-                  className="w-full rounded-2xl border border-stone-300 bg-stone-50 py-3.5 ps-12 pe-28 text-sm text-stone-800 placeholder:text-stone-400 focus:border-gold-500 focus:outline-none focus:ring-2 focus:ring-gold-500/40"
+                  className="w-full rounded-2xl border border-stone-300 bg-stone-50 py-3.5 ps-12 pe-28 text-sm text-stone-800 placeholder:text-stone-500 focus:border-gold-500 focus:outline-none focus:ring-2 focus:ring-gold-500/40"
                   autoFocus
                   aria-label={tr("Search products")}
                 />
@@ -568,7 +568,7 @@ export default function Navbar() {
                     >
                       <span>{label(link.name)}</span>
                       {link.badge && (
-                        <span className="rounded-full bg-rose-500 px-2 py-0.5 text-xs font-bold text-white">
+                        <span className="rounded-full bg-rose-600 px-2 py-0.5 text-xs font-bold text-white">
                           {label(link.badge)}
                         </span>
                       )}

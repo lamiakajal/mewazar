@@ -703,7 +703,7 @@ export default function CheckoutView({ payments, shipping, rewards, orders }: Ch
                                         method.accountDetails.accountNumber,
                                       )
                                     }
-                                    className="p-1 text-stone-400 hover:text-stone-700 cursor-pointer"
+                                    className="p-1 text-stone-500 hover:text-stone-700 cursor-pointer"
                                     title={tr("Copy Number")}
                                   >
                                     <Copy className="w-3.5 h-3.5" />
@@ -841,7 +841,7 @@ export default function CheckoutView({ payments, shipping, rewards, orders }: Ch
                     <Tag className="w-3.5 h-3.5 text-gold-600" />
                     <span><Tr>Apply Voucher Code</Tr></span>
                   </span>
-                  <span className="text-xs text-stone-400 font-normal">
+                  <span className="text-xs text-stone-500 font-normal">
                     <Tr>Try: MEWA10 or WELCOME</Tr>
                   </span>
                 </label>
@@ -862,7 +862,7 @@ export default function CheckoutView({ payments, shipping, rewards, orders }: Ch
                     <button
                       type="button"
                       onClick={handleRemoveVoucher}
-                      className="text-stone-400 hover:text-red-500 transition cursor-pointer"
+                      className="text-stone-500 hover:text-red-500 transition cursor-pointer"
                     >
                       <X className="w-4 h-4" />
                     </button>
@@ -1022,7 +1022,7 @@ export default function CheckoutView({ payments, shipping, rewards, orders }: Ch
               </button>
 
               <div className="flex items-center justify-center gap-2 text-xs text-stone-500 text-center">
-                <CreditCard className="w-3.5 h-3.5 text-stone-400" />
+                <CreditCard className="w-3.5 h-3.5 text-stone-500" />
                 <span>100% Secure Checkout Guarantee</span>
               </div>
             </div>

@@ -159,7 +159,7 @@ export default function ChatAssistant() {
                 onChange={(e) => setInput(e.target.value)}
                 maxLength={600}
                 placeholder={t("chat.placeholder")}
-                className="h-11 min-w-0 flex-1 rounded-full border border-stone-300 bg-surface px-4 text-base text-stone-900 placeholder:text-stone-400"
+                className="h-11 min-w-0 flex-1 rounded-full border border-stone-300 bg-surface px-4 text-base text-stone-900 placeholder:text-stone-500"
               />
               <button
                 type="submit"

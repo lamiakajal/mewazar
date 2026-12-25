@@ -133,11 +133,11 @@ export default function ProductDetailView({
           <Link href="/" className="hover:text-gold-700 transition">
             <Tr>Home</Tr>
           </Link>
-          <ChevronRight className="w-3.5 h-3.5 text-stone-400" />
+          <ChevronRight className="w-3.5 h-3.5 text-stone-500" />
           <Link href="/shop" className="hover:text-gold-700 transition">
             <Tr>Shop</Tr>
           </Link>
-          <ChevronRight className="w-3.5 h-3.5 text-stone-400" />
+          <ChevronRight className="w-3.5 h-3.5 text-stone-500" />
           <span className="text-stone-800 line-clamp-1">{shown.name}</span>
         </nav>
 
@@ -219,7 +219,7 @@ export default function ProductDetailView({
                       ))}
                     </div>
                     <span>{product.rating}</span>
-                    <span className="text-stone-400 font-normal">
+                    <span className="text-stone-500 font-normal">
                       ({product.reviewsCount} {product.reviewsCount === 1 ? "review" : "reviews"})
                     </span>
                   </div>
@@ -252,15 +252,15 @@ export default function ProductDetailView({
                 </span>
                 {activeVariant.comparePrice && activeVariant.comparePrice > activeVariant.price && (
                   <>
-                    <s className="text-lg font-semibold text-stone-400">
+                    <s className="text-lg font-semibold text-stone-500">
                       {formatPrice(activeVariant.comparePrice)}
                     </s>
-                    <span className="rounded-full bg-rose-500 px-2.5 py-1 text-xs font-bold text-white">
+                    <span className="rounded-full bg-rose-600 px-2.5 py-1 text-xs font-bold text-white">
                       Save {Math.round((1 - activeVariant.price / activeVariant.comparePrice) * 100)}%
                     </span>
                   </>
                 )}
-                <span className="text-xs text-stone-400 font-medium ms-2">
+                <span className="text-xs text-stone-500 font-medium ms-2">
                   (inclusive of taxes)
                 </span>
               </div>

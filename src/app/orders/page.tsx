@@ -137,7 +137,7 @@ export default function OrdersPage() {
                 {/* Order Top Bar */}
                 <div className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-100 pb-3">
                   <div>
-                    <span className="text-xs uppercase tracking-wider text-stone-400 font-bold block">
+                    <span className="text-xs uppercase tracking-wider text-stone-500 font-bold block">
                       <Tr>Order ID</Tr>
                     </span>
                     <span className="text-sm font-extrabold text-heading">
@@ -147,7 +147,7 @@ export default function OrdersPage() {
 
                   <div className="flex items-center gap-4 text-xs text-stone-500">
                     <span className="inline-flex items-center gap-1.5">
-                      <Calendar className="w-3.5 h-3.5 text-stone-400" />
+                      <Calendar className="w-3.5 h-3.5 text-stone-500" />
                       {new Date(order.createdAt).toLocaleDateString("en-PK", {
                         year: "numeric",
                         month: "short",

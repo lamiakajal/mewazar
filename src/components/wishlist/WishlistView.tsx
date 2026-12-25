@@ -75,7 +75,7 @@ export default function WishlistView() {
           <Link href="/" className="hover:text-gold-700 transition-colors">
             <Tr>Home</Tr>
           </Link>
-          <ChevronRight className="w-3.5 h-3.5 text-stone-400 shrink-0" />
+          <ChevronRight className="w-3.5 h-3.5 text-stone-500 shrink-0" />
           <span className="text-stone-800"><Tr>My Saved Harvest</Tr></span>
         </nav>
 
@@ -154,7 +154,7 @@ export default function WishlistView() {
                         type="button"
                         onClick={() => removeFromWishlist(product.id)}
                         title={tr("Remove from Wishlist")}
-                        className="absolute top-3 end-3 p-2 rounded-full bg-surface/90 text-stone-400 hover:text-red-500 hover:bg-surface shadow-xs transition cursor-pointer"
+                        className="absolute top-3 end-3 p-2 rounded-full bg-surface/90 text-stone-500 hover:text-red-500 hover:bg-surface shadow-xs transition cursor-pointer"
                       >
                         <Trash2 className="w-4 h-4" />
                       </button>
@@ -179,7 +179,7 @@ export default function WishlistView() {
                         <span className="text-lg font-display font-extrabold text-heading">
                           Rs. {Number(defaultVariant.price).toLocaleString()}
                         </span>
-                        <span className="text-xs font-semibold text-stone-400">
+                        <span className="text-xs font-semibold text-stone-500">
                           {defaultVariant.weight}
                         </span>
                       </div>

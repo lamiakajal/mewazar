@@ -80,7 +80,7 @@ function CourierRow({
             <input value={courier.trackingUrl} onChange={(e) => onChange({ trackingUrl: e.target.value })} className={`${inputClass} font-mono text-xs`} placeholder="Not set up yet" />
           </Field>
         </div>
-        <button type="button" onClick={onRemove} aria-label="Remove courier" className="mb-1 rounded-lg p-2.5 text-stone-400 hover:bg-rose-50 hover:text-rose-600 cursor-pointer">
+        <button type="button" onClick={onRemove} aria-label="Remove courier" className="mb-1 rounded-lg p-2.5 text-stone-500 hover:bg-rose-50 hover:text-rose-600 cursor-pointer">
           <Trash2 className="h-4 w-4" />
         </button>
       </div>
@@ -347,7 +347,7 @@ export default function SettingsEditor({
               <Field label="Last valid day">
                 <input type="date" value={v.expiresAt ?? ""} onChange={(e) => setVoucher(i, { expiresAt: e.target.value })} className={inputClass} />
               </Field>
-              <button type="button" onClick={() => setS((p) => ({ ...p, vouchers: p.vouchers.filter((_, j) => j !== i) }))} aria-label="Remove coupon" className="mb-1 rounded-lg p-2.5 text-stone-400 hover:bg-rose-50 hover:text-rose-600 cursor-pointer">
+              <button type="button" onClick={() => setS((p) => ({ ...p, vouchers: p.vouchers.filter((_, j) => j !== i) }))} aria-label="Remove coupon" className="mb-1 rounded-lg p-2.5 text-stone-500 hover:bg-rose-50 hover:text-rose-600 cursor-pointer">
                 <Trash2 className="h-4 w-4" />
               </button>
               <div className="col-span-2 flex flex-wrap gap-5 sm:col-span-6">

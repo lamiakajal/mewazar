@@ -176,7 +176,7 @@ export default function ShopCatalog({ products: allProducts }: { products: Produ
             </label>
 
             <label className="flex items-center gap-2 text-sm text-stone-600">
-              <ArrowUpDown className="h-4 w-4 text-stone-400" />
+              <ArrowUpDown className="h-4 w-4 text-stone-500" />
               <span className="sr-only sm:not-sr-only"><Tr>Sort</Tr></span>
               <select
                 value={sortBy}
@@ -195,7 +195,7 @@ export default function ShopCatalog({ products: allProducts }: { products: Produ
         {/* Results */}
         {filtered.length === 0 ? (
           <div className="rounded-3xl border border-dashed border-stone-300 bg-surface px-6 py-16 text-center">
-            <PackageSearch className="mx-auto h-12 w-12 text-stone-400" />
+            <PackageSearch className="mx-auto h-12 w-12 text-stone-500" />
             <h2 className="mt-4 font-display text-xl font-bold text-stone-800">
               <Tr>No products match these filters</Tr>
             </h2>

@@ -93,7 +93,7 @@ export default function ProductCard({ product, priority = false }: ProductCardPr
             <Tr>{product.category}</Tr>
           </span>
           {onSale && (
-            <span className="rounded-full bg-rose-500 px-2.5 py-1 text-xs font-bold text-white">
+            <span className="rounded-full bg-rose-600 px-2.5 py-1 text-xs font-bold text-white">
               -{percentOff}%
             </span>
           )}
@@ -174,7 +174,7 @@ export default function ProductCard({ product, priority = false }: ProductCardPr
           <p className="text-xl font-extrabold tracking-tight text-stone-900">
             {formatPrice(variant.price)}
             {onSale && (
-              <s className="ms-2 text-sm font-semibold text-stone-400">
+              <s className="ms-2 text-sm font-semibold text-stone-500">
                 {formatPrice(variant.comparePrice as number)}
               </s>
             )}

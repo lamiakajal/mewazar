@@ -79,7 +79,7 @@ export default function ContactView() {
           <Link href="/" className="hover:text-gold-700 transition-colors">
             <Tr>Home</Tr>
           </Link>
-          <ChevronRight className="w-3.5 h-3.5 text-stone-400 shrink-0" />
+          <ChevronRight className="w-3.5 h-3.5 text-stone-500 shrink-0" />
           <span className="text-stone-800">Contact & Support</span>
         </nav>
 
@@ -184,14 +184,14 @@ export default function ContactView() {
                   <span className="text-xs font-bold text-stone-700 block">
                     <Tr>Nationwide Courier</Tr>
                   </span>
-                  <span className="text-xs text-stone-400">2 to 4 Days (TCS/Leopards)</span>
+                  <span className="text-xs text-stone-500">2 to 4 Days (TCS/Leopards)</span>
                 </div>
                 <div className="p-3 bg-stone-50 rounded-xl">
                   <ShieldCheck className="w-4 h-4 text-heading mx-auto mb-1" />
                   <span className="text-xs font-bold text-stone-700 block">
                     <Tr>Safe Packaging</Tr>
                   </span>
-                  <span className="text-xs text-stone-400">Air-tight Glass & Jars</span>
+                  <span className="text-xs text-stone-500">Air-tight Glass & Jars</span>
                 </div>
               </div>
 

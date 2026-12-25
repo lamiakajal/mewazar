@@ -77,7 +77,7 @@ function ToastCard({ toast, onClose }: { toast: ToastItem; onClose: () => void }
           )}
         </div>
       </div>
-      <button type="button" onClick={onClose} aria-label="Dismiss" className="absolute end-2 top-2 rounded-md p-1 text-stone-400 transition hover:text-stone-700 cursor-pointer">
+      <button type="button" onClick={onClose} aria-label="Dismiss" className="absolute end-2 top-2 rounded-md p-1 text-stone-500 transition hover:text-stone-700 cursor-pointer">
         <X className="h-4 w-4" />
       </button>
       <span className={`toast-bar absolute inset-x-0 bottom-0 h-1 origin-left ${s.bar}`} style={{ animationDuration: `${DURATION[toast.type]}ms` }} aria-hidden="true" />

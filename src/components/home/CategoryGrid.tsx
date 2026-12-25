@@ -85,7 +85,7 @@ export default function CategoryGrid({ products, categories }: { products: Produ
                     )}
                   </div>
                   {cat.badge && (
-                    <span className="absolute end-2.5 top-2.5 rounded-full bg-rose-500 px-2 py-0.5 text-xs font-bold text-white">
+                    <span className="absolute end-2.5 top-2.5 rounded-full bg-rose-600 px-2 py-0.5 text-xs font-bold text-white">
                       {cat.badge}
                     </span>
                   )}

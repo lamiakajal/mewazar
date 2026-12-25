@@ -134,7 +134,7 @@ export default function ImageManager({ images, onChange, fallbackSlug, alts = {}
                   onChange={(e) => onAltsChange({ ...alts, [src]: e.target.value.slice(0, 140) })}
                   aria-label={`Alt text for image ${i + 1}`}
                   placeholder="Describe this photo"
-                  className="w-full rounded-lg border border-stone-300 bg-surface px-2.5 py-2 text-sm text-stone-800 placeholder:text-stone-400"
+                  className="w-full rounded-lg border border-stone-300 bg-surface px-2.5 py-2 text-sm text-stone-800 placeholder:text-stone-500"
                 />
               )}
             </li>
@@ -142,7 +142,7 @@ export default function ImageManager({ images, onChange, fallbackSlug, alts = {}
         </ul>
       ) : (
         <div className="grid place-items-center rounded-xl border border-dashed border-stone-300 bg-stone-50 px-4 py-8 text-center text-sm text-stone-500">
-          <ImagePlus className="mb-2 h-8 w-8 text-stone-400" />
+          <ImagePlus className="mb-2 h-8 w-8 text-stone-500" />
           No images yet. The store will show an illustration until you add one.
         </div>
       )}
@@ -168,7 +168,7 @@ export default function ImageManager({ images, onChange, fallbackSlug, alts = {}
 
         <div className="flex flex-1 gap-2">
           <div className="relative flex-1">
-            <Link2 className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-stone-400" />
+            <Link2 className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-stone-500" />
             <input
               value={linkInput}
               onChange={(e) => setLinkInput(e.target.value)}

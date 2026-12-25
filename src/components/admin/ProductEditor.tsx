@@ -237,7 +237,7 @@ export default function ProductEditor({ id, initial }: { id?: string; initial?: 
               onClick={() => set("variants", form.variants.filter((_, j) => j !== i))}
               disabled={form.variants.length === 1}
               aria-label="Remove size"
-              className="mb-1 rounded-lg p-2.5 text-stone-400 transition hover:bg-rose-50 hover:text-rose-600 disabled:opacity-30 cursor-pointer"
+              className="mb-1 rounded-lg p-2.5 text-stone-500 transition hover:bg-rose-50 hover:text-rose-600 disabled:opacity-30 cursor-pointer"
             >
               <Trash2 className="h-4 w-4" />
             </button>

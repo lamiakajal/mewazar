@@ -125,7 +125,7 @@ export default function ProfileForm({ account, onSaved }: { account: AccountData
         <div className="sm:col-span-2">
           <Field label="Email">
             <div className="flex items-center gap-2 rounded-xl border border-stone-200 bg-stone-100 px-3.5 py-2.5 text-sm text-stone-600">
-              <Lock className="h-4 w-4 shrink-0 text-stone-400" />
+              <Lock className="h-4 w-4 shrink-0 text-stone-500" />
               <span className="truncate">{account.email}</span>
             </div>
           </Field>

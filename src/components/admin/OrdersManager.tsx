@@ -145,7 +145,7 @@ function OrderCard({ order, couriers, onSaved }: { order: AdminOrder; couriers: 
           {order.paymentMethod} &middot; {order.paymentStatus}
         </span>
         <span className="font-extrabold text-stone-900">{formatPrice(order.totalAmount)}</span>
-        <ChevronDown className={`h-4 w-4 text-stone-400 transition-transform ${open ? "rotate-180" : ""}`} />
+        <ChevronDown className={`h-4 w-4 text-stone-500 transition-transform ${open ? "rotate-180" : ""}`} />
       </button>
 
       {open && (

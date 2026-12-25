@@ -72,7 +72,7 @@ export default function MessagesManager({ messages }: { messages: AdminMessage[]
             <button type="button" disabled={busy === m._id} onClick={() => call(m._id, "PATCH", !m.read)} className="rounded-full border border-stone-300 px-3.5 py-1.5 text-xs font-bold text-stone-700 hover:border-gold-500 disabled:opacity-50 cursor-pointer">
               {m.read ? "Mark as new" : "Mark as read"}
             </button>
-            <button type="button" disabled={busy === m._id} onClick={() => call(m._id, "DELETE")} aria-label="Delete message" className="ml-auto rounded-full p-2 text-stone-400 hover:bg-rose-50 hover:text-rose-600 disabled:opacity-50 cursor-pointer">
+            <button type="button" disabled={busy === m._id} onClick={() => call(m._id, "DELETE")} aria-label="Delete message" className="ml-auto rounded-full p-2 text-stone-500 hover:bg-rose-50 hover:text-rose-600 disabled:opacity-50 cursor-pointer">
               <Trash2 className="h-4 w-4" />
             </button>
           </div>

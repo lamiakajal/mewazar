@@ -46,7 +46,7 @@ export default function ProductsTable({ rows, categories }: { rows: ProductRow[]
       <div className="flex flex-wrap items-center gap-3">
         <label className="relative min-w-52 flex-1">
           <span className="sr-only">Search products</span>
-          <Search className="pointer-events-none absolute left-3 top-3.5 h-4 w-4 text-stone-400" aria-hidden="true" />
+          <Search className="pointer-events-none absolute left-3 top-3.5 h-4 w-4 text-stone-500" aria-hidden="true" />
           <input
             type="search"
             value={query}

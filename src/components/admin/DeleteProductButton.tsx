@@ -31,7 +31,7 @@ export default function DeleteProductButton({ id, name }: { id: string; name: st
       onClick={remove}
       disabled={busy}
       aria-label={`Delete ${name}`}
-      className="rounded-lg p-2 text-stone-400 transition hover:bg-rose-50 hover:text-rose-600 disabled:opacity-50 cursor-pointer"
+      className="rounded-lg p-2 text-stone-500 transition hover:bg-rose-50 hover:text-rose-600 disabled:opacity-50 cursor-pointer"
     >
       <Trash2 className="h-4 w-4" />
     </button>

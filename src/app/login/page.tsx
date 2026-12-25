@@ -158,7 +158,7 @@ export default function LoginPage() {
 
         <div className="relative flex items-center justify-center">
           <div className="border-t border-stone-200 w-full" />
-          <span className="bg-surface px-3 text-xs font-bold uppercase tracking-wider text-stone-400 absolute">
+          <span className="bg-surface px-3 text-xs font-bold uppercase tracking-wider text-stone-500 absolute">
             <Tr>Or with email</Tr>
           </span>
         </div>
@@ -179,7 +179,7 @@ export default function LoginPage() {
                   onChange={(e) => setName(e.target.value)}
                   className="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-2.5 text-xs ps-10 focus:outline-none focus:ring-2 focus:ring-gold-500 text-stone-800"
                 />
-                <User className="w-4 h-4 text-stone-400 absolute start-3 top-3" />
+                <User className="w-4 h-4 text-stone-500 absolute start-3 top-3" />
               </div>
             </div>
           )}
@@ -197,7 +197,7 @@ export default function LoginPage() {
                 onChange={(e) => setEmail(e.target.value)}
                 className="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-2.5 text-xs ps-10 focus:outline-none focus:ring-2 focus:ring-gold-500 text-stone-800"
               />
-              <Mail className="w-4 h-4 text-stone-400 absolute start-3 top-3" />
+              <Mail className="w-4 h-4 text-stone-500 absolute start-3 top-3" />
             </div>
           </div>
 
@@ -214,7 +214,7 @@ export default function LoginPage() {
                 onChange={(e) => setPassword(e.target.value)}
                 className="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-2.5 text-xs ps-10 focus:outline-none focus:ring-2 focus:ring-gold-500 text-stone-800"
               />
-              <Lock className="w-4 h-4 text-stone-400 absolute start-3 top-3" />
+              <Lock className="w-4 h-4 text-stone-500 absolute start-3 top-3" />
             </div>
           </div>
           {errorMsg.toLowerCase().includes("confirm your email") && (
@@ -269,7 +269,7 @@ export default function LoginPage() {
           </button>
         </div>
 
-        <div className="flex items-center justify-center gap-1.5 text-xs text-stone-400 pt-2 border-t border-stone-100">
+        <div className="flex items-center justify-center gap-1.5 text-xs text-stone-500 pt-2 border-t border-stone-100">
           <ShieldCheck className="w-3.5 h-3.5 text-leaf-600" />
           <span>Secure Hybrid Checkout & Saved Profile</span>
         </div>

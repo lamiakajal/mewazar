@@ -2,7 +2,7 @@ import React from "react";
 
 const PALETTE = [
   ["#6b2a62", "#f5cb57"],
-  ["#437c27", "#fdedbf"],
+  ["#2f6b2a", "#fdedbf"],
   ["#9a6208", "#fff8e6"],
   ["#4a1942", "#fadf8f"],
   ["#85357a", "#fdedbf"],

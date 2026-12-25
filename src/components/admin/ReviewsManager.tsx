@@ -90,7 +90,7 @@ export default function ReviewsManager({ reviews }: { reviews: AdminReview[] }) 
                 Unpublish
               </button>
             )}
-            <button type="button" disabled={busyId === r._id} onClick={() => act(r._id, "DELETE")} aria-label="Delete review" className="rounded-full p-2 text-stone-400 hover:bg-rose-50 hover:text-rose-600 disabled:opacity-50 cursor-pointer">
+            <button type="button" disabled={busyId === r._id} onClick={() => act(r._id, "DELETE")} aria-label="Delete review" className="rounded-full p-2 text-stone-500 hover:bg-rose-50 hover:text-rose-600 disabled:opacity-50 cursor-pointer">
               <Trash2 className="h-4 w-4" />
             </button>
           </div>

@@ -188,7 +188,7 @@ export default function ContentEditor({ initial }: { initial: Sections }) {
             <div key={i} className="grid gap-2 rounded-xl border border-stone-200 p-3 sm:grid-cols-[1fr_2fr_auto]">
               <input value={f.q} onChange={(e) => setS((p) => ({ ...p, faq: p.faq.map((x, j) => (j === i ? { ...x, q: e.target.value } : x)) }))} className={inputClass} placeholder="Question" maxLength={200} />
               <textarea rows={2} value={f.a} onChange={(e) => setS((p) => ({ ...p, faq: p.faq.map((x, j) => (j === i ? { ...x, a: e.target.value } : x)) }))} className={inputClass} placeholder="Answer" maxLength={1200} />
-              <button type="button" onClick={() => setS((p) => ({ ...p, faq: p.faq.filter((_, j) => j !== i) }))} aria-label="Remove question" className="self-start rounded-lg p-2.5 text-stone-400 hover:bg-rose-50 hover:text-rose-600 cursor-pointer">
+              <button type="button" onClick={() => setS((p) => ({ ...p, faq: p.faq.filter((_, j) => j !== i) }))} aria-label="Remove question" className="self-start rounded-lg p-2.5 text-stone-500 hover:bg-rose-50 hover:text-rose-600 cursor-pointer">
                 <Trash2 className="h-4 w-4" />
               </button>
             </div>
