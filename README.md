@@ -45,7 +45,7 @@ light and a dark theme, and works in English and Urdu (right-to-left).
 
 **Look and language**
 - Light theme and a redesigned dark theme (aubergine surfaces, warm off-white text, gold accents) with contrast-checked token pairs
-- English (default) and Urdu with an automatic `lang`/`dir` switch and a remembered choice; navigation is translated and product name/description can be entered in Urdu from the admin
+- English (default) and Urdu with an automatic `lang`/`dir` switch and a remembered choice; fixed storefront text (navigation, cart, checkout, forms, messages, footer) is translated, layouts mirror for right-to-left, and owner-written content (product text, policies, settings) shows as entered. Product name and description can be entered in Urdu from the admin
 
 **Shopping assistant (optional)**
 - Chat widget backed by Google Gemini, called only from the server at `POST /api/v1/assistant/chat`
@@ -59,7 +59,7 @@ light and a dark theme, and works in English and Urdu (right-to-left).
 | Area | What the owner can do |
 | --- | --- |
 | Dashboard | Orders today, payments to verify, revenue, low stock, reviews and messages waiting |
-| Products | Add, edit, hide, delete; pack sizes, prices, sale price, stock; upload photos or paste links; optional Urdu name and description |
+| Products | Searchable list with category and stock/status filters; add, edit, hide; pack sizes, prices, sale price, stock; upload photos or paste links, reorder them and write alt text; optional Urdu name and description; optional SEO title and description. Products that appear in orders or reviews cannot be deleted, only hidden |
 | Orders | Move through stages, verify or refund payments, courier and tracking ID, notes, invoice, WhatsApp message |
 | Categories, Customers, Reviews, Messages | Manage categories, reward coins, moderate reviews, read the contact inbox |
 | Staff and Activity | Moderators with per-person permissions; see who changed what |
