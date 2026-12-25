@@ -151,7 +151,7 @@ export default function ProductDetailView({
                 priority
                 sizes="(max-width: 1024px) 100vw, 50vw"
               />
-              <span className="absolute top-4 left-4 bg-surface/95 backdrop-blur-xs text-heading text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider shadow-xs">
+              <span className="absolute top-4 start-4 bg-surface/95 backdrop-blur-xs text-heading text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider shadow-xs">
                 {product.category}
               </span>
 
@@ -159,7 +159,7 @@ export default function ProductDetailView({
               <button
                 type="button"
                 onClick={() => toggleWishlist(product)}
-                className="absolute top-4 right-4 p-2.5 bg-surface/90 backdrop-blur-xs rounded-full text-stone-500 hover:text-red-500 hover:bg-surface transition shadow-xs cursor-pointer"
+                className="absolute top-4 end-4 p-2.5 bg-surface/90 backdrop-blur-xs rounded-full text-stone-500 hover:text-red-500 hover:bg-surface transition shadow-xs cursor-pointer"
                 aria-label={isWishlisted ? "Remove from wishlist" : "Save to wishlist"}
                 aria-pressed={isWishlisted}
               >
@@ -258,7 +258,7 @@ export default function ProductDetailView({
                     </span>
                   </>
                 )}
-                <span className="text-xs text-stone-400 font-medium ml-2">
+                <span className="text-xs text-stone-400 font-medium ms-2">
                   (inclusive of taxes)
                 </span>
               </div>

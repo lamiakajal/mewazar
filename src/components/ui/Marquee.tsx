@@ -24,7 +24,7 @@ function Row({
   return (
     <div className="flex overflow-hidden" aria-hidden="true">
       <div
-        className={`flex min-w-max shrink-0 items-center gap-8 pr-8 ${
+        className={`flex min-w-max shrink-0 items-center gap-8 pe-8 ${
           reverse ? "animate-marquee-reverse" : "animate-marquee"
         }`}
       >

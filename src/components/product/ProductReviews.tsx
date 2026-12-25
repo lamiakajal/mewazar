@@ -42,12 +42,12 @@ function Summary({ reviews }: { reviews: PublicReview[] }) {
           const count = reviews.filter((r) => r.rating === star).length;
           return (
             <li key={star} className="flex items-center gap-2 text-xs text-stone-600">
-              <span className="w-3 text-right font-bold">{star}</span>
+              <span className="w-3 text-end font-bold">{star}</span>
               <Star className="h-3 w-3 fill-gold-500 text-gold-500" />
               <span className="h-2 flex-1 overflow-hidden rounded-full bg-stone-200">
                 <span className="block h-full rounded-full bg-gold-500" style={{ width: `${(count / total) * 100}%` }} />
               </span>
-              <span className="w-6 text-right">{count}</span>
+              <span className="w-6 text-end">{count}</span>
             </li>
           );
         })}
@@ -193,7 +193,7 @@ export default function ProductReviews({ productId, reviews, canReview }: { prod
                         <li key={src} className="relative">
                           {/* eslint-disable-next-line @next/next/no-img-element */}
                           <img src={src} alt="Your photo" className="h-16 w-16 rounded-xl border border-stone-200 object-cover" />
-                          <button type="button" onClick={() => setPhotos((prev) => prev.filter((p) => p !== src))} aria-label="Remove photo" className="absolute -right-1.5 -top-1.5 grid h-5 w-5 place-items-center rounded-full bg-stone-800 text-white cursor-pointer">
+                          <button type="button" onClick={() => setPhotos((prev) => prev.filter((p) => p !== src))} aria-label="Remove photo" className="absolute -end-1.5 -top-1.5 grid h-5 w-5 place-items-center rounded-full bg-stone-800 text-white cursor-pointer">
                             <X className="h-3 w-3" />
                           </button>
                         </li>

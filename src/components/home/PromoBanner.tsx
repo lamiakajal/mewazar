@@ -25,7 +25,7 @@ export default async function PromoBanner() {
         <div className="hex-pattern absolute inset-0 opacity-60" aria-hidden="true" />
         <FloatingHexes />
         <div
-          className="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-gold-500/25 blur-3xl"
+          className="absolute -end-24 -top-24 h-72 w-72 rounded-full bg-gold-500/25 blur-3xl"
           aria-hidden="true"
         />
 

@@ -110,7 +110,7 @@ export default function ShopCatalog({ products: allProducts }: { products: Produ
           <p className="mt-2 max-w-2xl text-stone-600">{subheading}</p>
 
           {searchQuery && (
-            <p className="mt-4 inline-flex items-center gap-2 rounded-full bg-gold-100 py-1.5 pl-3.5 pr-2 text-sm font-semibold text-gold-800">
+            <p className="mt-4 inline-flex items-center gap-2 rounded-full bg-gold-100 py-1.5 ps-3.5 pe-2 text-sm font-semibold text-gold-800">
               Results for &ldquo;{searchQuery}&rdquo;
               <Link
                 href={activeCategory ? `/shop?cat=${activeCategory.slug}` : "/shop"}

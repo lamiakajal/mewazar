@@ -36,7 +36,7 @@ export default function OrderProgress({ status, courier, trackingId, trackingUrl
             <li key={step.key} className="relative flex flex-1 flex-col items-center text-center">
               {i > 0 && (
                 <span
-                  className={`absolute right-1/2 top-3.5 h-0.5 w-full ${i <= current ? "bg-leaf-500" : "bg-stone-200"}`}
+                  className={`absolute end-1/2 top-3.5 h-0.5 w-full ${i <= current ? "bg-leaf-500" : "bg-stone-200"}`}
                   aria-hidden="true"
                 />
               )}

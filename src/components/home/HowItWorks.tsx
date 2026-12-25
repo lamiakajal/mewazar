@@ -40,7 +40,7 @@ export default function HowItWorks() {
         <ol className="relative grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
           {/* Dashed connector on large screens */}
           <div
-            className="absolute left-[12%] right-[12%] top-8 hidden border-t-2 border-dashed border-gold-400/60 lg:block"
+            className="absolute start-[12%] end-[12%] top-8 hidden border-t-2 border-dashed border-gold-400/60 lg:block"
             aria-hidden="true"
           />
           {STEPS.map((step, i) => (

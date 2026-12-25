@@ -329,7 +329,7 @@ export default function CheckoutView({ payments, shipping, rewards, orders }: Ch
             </p>
           </div>
 
-          <div className="bg-stone-50 rounded-2xl p-4 text-left space-y-2 text-xs border border-stone-100">
+          <div className="bg-stone-50 rounded-2xl p-4 text-start space-y-2 text-xs border border-stone-100">
             <div className="flex justify-between">
               <span className="text-stone-500 font-medium">Order Number:</span>
               <strong className="text-stone-900">{generatedOrderId}</strong>
@@ -811,7 +811,7 @@ export default function CheckoutView({ payments, shipping, rewards, orders }: Ch
               </div>
 
               {/* Items List */}
-              <div className="space-y-4 max-h-52 overflow-y-auto pr-1">
+              <div className="space-y-4 max-h-52 overflow-y-auto pe-1">
                 {cart.map((item) => (
                   <div key={item.id} className="flex items-center gap-3">
                     <div className="relative w-12 h-12 rounded-xl overflow-hidden bg-stone-100 shrink-0 border border-stone-200">
@@ -919,7 +919,7 @@ export default function CheckoutView({ payments, shipping, rewards, orders }: Ch
                         onChange={(e) => setApplyCoins(e.target.checked)}
                         className="sr-only peer"
                       />
-                      <div className="w-9 h-5 bg-stone-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-white after:border-stone-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary"></div>
+                      <div className="w-9 h-5 bg-stone-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:start-0.5 after:bg-white after:border-stone-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary"></div>
                     </label>
                   </div>
                 </div>

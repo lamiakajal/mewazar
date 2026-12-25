@@ -43,7 +43,7 @@ export default function CartDrawer() {
         className="animate-fade-in absolute inset-0 bg-brand-950/60 backdrop-blur-sm cursor-default"
       />
 
-      <aside className="animate-slide-in-right absolute inset-y-0 right-0 flex w-full max-w-md flex-col bg-surface shadow-2xl">
+      <aside className="animate-slide-in-right absolute inset-y-0 end-0 flex w-full max-w-md flex-col bg-surface shadow-2xl">
         {/* Header */}
         <div className="flex items-center justify-between border-b border-stone-200 px-5 py-4">
           <div className="flex items-center gap-2.5">

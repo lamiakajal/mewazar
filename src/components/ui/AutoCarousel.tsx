@@ -123,10 +123,10 @@ export default function AutoCarousel({ children, intervalMs = 2500, className = 
           ))}
       </div>
 
-      <button type="button" onClick={() => step(-1)} aria-label="Previous" className={`${arrow} left-2`}>
+      <button type="button" onClick={() => step(-1)} aria-label="Previous" className={`${arrow} start-2`}>
         <ChevronLeft className="h-5 w-5" />
       </button>
-      <button type="button" onClick={() => step(1)} aria-label="Next" className={`${arrow} right-2`}>
+      <button type="button" onClick={() => step(1)} aria-label="Next" className={`${arrow} end-2`}>
         <ChevronRight className="h-5 w-5" />
       </button>
     </div>

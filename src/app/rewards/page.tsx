@@ -71,7 +71,7 @@ export default function RewardsPage() {
             </p>
           </div>
 
-          <ul className="mt-6 list-disc space-y-1.5 pl-5 text-sm text-stone-600">
+          <ul className="mt-6 list-disc space-y-1.5 ps-5 text-sm text-stone-600">
             <li>Earn {data.rules.earnPercent}% of what you pay as coins when your order is delivered.</li>
             <li>1 coin = {formatPrice(data.rules.coinValue)}.</li>
             <li>Coins can cover up to {data.rules.maxRedeemPercent}% of an order. Switch them on at checkout.</li>

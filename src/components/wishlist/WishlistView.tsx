@@ -152,12 +152,12 @@ export default function WishlistView() {
                         type="button"
                         onClick={() => removeFromWishlist(product.id)}
                         title="Remove from Wishlist"
-                        className="absolute top-3 right-3 p-2 rounded-full bg-surface/90 text-stone-400 hover:text-red-500 hover:bg-surface shadow-xs transition cursor-pointer"
+                        className="absolute top-3 end-3 p-2 rounded-full bg-surface/90 text-stone-400 hover:text-red-500 hover:bg-surface shadow-xs transition cursor-pointer"
                       >
                         <Trash2 className="w-4 h-4" />
                       </button>
 
-                      <span className="absolute bottom-3 left-3 bg-primary/90 text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider backdrop-blur-xs">
+                      <span className="absolute bottom-3 start-3 bg-primary/90 text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider backdrop-blur-xs">
                         {product.category || "Organic"}
                       </span>
                     </div>

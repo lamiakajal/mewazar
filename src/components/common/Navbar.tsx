@@ -186,7 +186,7 @@ export default function Navbar() {
     <>
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-70 focus:rounded-lg focus:bg-gold-500 focus:px-4 focus:py-2 focus:font-bold focus:text-gold-ink"
+        className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-70 focus:rounded-lg focus:bg-gold-500 focus:px-4 focus:py-2 focus:font-bold focus:text-gold-ink"
       >
         Skip to content
       </a>
@@ -329,7 +329,7 @@ export default function Navbar() {
                 className={`h-5 w-5 transition ${wishlistCount ? "fill-rose-500 text-rose-500" : ""}`}
               />
               {wishlistCount > 0 && (
-                <span className="absolute right-0.5 top-0.5 grid h-4 min-w-4 place-items-center rounded-full bg-rose-500 px-1 text-[10px] font-bold text-white">
+                <span className="absolute end-0.5 top-0.5 grid h-4 min-w-4 place-items-center rounded-full bg-rose-500 px-1 text-[10px] font-bold text-white">
                   {wishlistCount > 9 ? "9+" : wishlistCount}
                 </span>
               )}
@@ -345,7 +345,7 @@ export default function Navbar() {
               {cartCount > 0 && (
                 <span
                   key={`badge-${cartCount}`}
-                  className="animate-pop absolute right-0.5 top-0.5 grid h-4 min-w-4 place-items-center rounded-full bg-gold-500 px-1 text-[10px] font-bold text-gold-ink"
+                  className="animate-pop absolute end-0.5 top-0.5 grid h-4 min-w-4 place-items-center rounded-full bg-gold-500 px-1 text-[10px] font-bold text-gold-ink"
                 >
                   {cartCount}
                 </span>
@@ -353,7 +353,7 @@ export default function Navbar() {
             </button>
 
             {isAuthed ? (
-              <div className="relative ml-1" ref={userMenuRef}>
+              <div className="relative ms-1" ref={userMenuRef}>
                 <button
                   type="button"
                   onClick={() => setUserMenuOpen((v) => !v)}
@@ -375,7 +375,7 @@ export default function Navbar() {
                 </button>
 
                 {userMenuOpen && (
-                  <div className="animate-fade-in absolute right-0 z-50 mt-2 w-56 overflow-hidden rounded-2xl border border-stone-200 bg-surface py-2 shadow-lift">
+                  <div className="animate-fade-in absolute end-0 z-50 mt-2 w-56 overflow-hidden rounded-2xl border border-stone-200 bg-surface py-2 shadow-lift">
                     <div className="border-b border-stone-100 px-4 py-2">
                       <p className="truncate text-sm font-bold text-stone-800">{session?.user?.name}</p>
                       <p className="truncate text-xs text-stone-500">{session?.user?.email}</p>
@@ -423,7 +423,7 @@ export default function Navbar() {
                         queueToast({ type: "info", title: "Signed out", message: "See you again soon." });
                         signOut({ callbackUrl: "/" });
                       }}
-                      className="flex w-full items-center gap-2.5 px-4 py-2.5 text-left text-sm font-medium text-rose-600 transition hover:bg-rose-50 cursor-pointer"
+                      className="flex w-full items-center gap-2.5 px-4 py-2.5 text-start text-sm font-medium text-rose-600 transition hover:bg-rose-50 cursor-pointer"
                     >
                       <LogOut className="h-4 w-4" />
                       Sign out
@@ -434,7 +434,7 @@ export default function Navbar() {
             ) : (
               <Link
                 href="/login"
-                className="ml-1 hidden items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-sm font-bold text-white transition hover:bg-primary-hover sm:inline-flex"
+                className="ms-1 hidden items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-sm font-bold text-white transition hover:bg-primary-hover sm:inline-flex"
               >
                 <UserIcon className="h-4 w-4" />
                 Sign in
@@ -457,19 +457,19 @@ export default function Navbar() {
           <div className="animate-fade-in border-t border-stone-200/70 bg-surface/95 px-4 py-4 sm:px-6">
             <form onSubmit={submitSearch} className="mx-auto max-w-3xl" role="search">
               <div className="relative">
-                <Search className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-stone-400" />
+                <Search className="pointer-events-none absolute start-4 top-1/2 h-5 w-5 -translate-y-1/2 text-stone-400" />
                 <input
                   type="search"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder="Search honey, almonds, dates, saffron, ghee..."
-                  className="w-full rounded-2xl border border-stone-300 bg-stone-50 py-3.5 pl-12 pr-28 text-sm text-stone-800 placeholder:text-stone-400 focus:border-gold-500 focus:outline-none focus:ring-2 focus:ring-gold-500/40"
+                  className="w-full rounded-2xl border border-stone-300 bg-stone-50 py-3.5 ps-12 pe-28 text-sm text-stone-800 placeholder:text-stone-400 focus:border-gold-500 focus:outline-none focus:ring-2 focus:ring-gold-500/40"
                   autoFocus
                   aria-label="Search products"
                 />
                 <button
                   type="submit"
-                  className="absolute right-2 top-1/2 -translate-y-1/2 rounded-xl bg-primary px-4 py-2 text-sm font-bold text-white transition hover:bg-primary-hover cursor-pointer"
+                  className="absolute end-2 top-1/2 -translate-y-1/2 rounded-xl bg-primary px-4 py-2 text-sm font-bold text-white transition hover:bg-primary-hover cursor-pointer"
                 >
                   Search
                 </button>
@@ -535,7 +535,7 @@ export default function Navbar() {
             onClick={() => setMobileOpen(false)}
             className="animate-fade-in absolute inset-0 bg-brand-950/60 backdrop-blur-sm cursor-pointer"
           />
-          <div className="animate-slide-in-right absolute inset-y-0 right-0 flex w-[85%] max-w-sm flex-col bg-surface shadow-2xl">
+          <div className="animate-slide-in-right absolute inset-y-0 end-0 flex w-[85%] max-w-sm flex-col bg-surface shadow-2xl">
             <div className="flex items-center justify-between border-b border-stone-200 px-5 py-4">
               <Logo name={brand.name} logoUrl={brand.logoUrl} showTagline={false} />
               <button
@@ -643,7 +643,7 @@ export default function Navbar() {
                       queueToast({ type: "info", title: "Signed out", message: "See you again soon." });
                         signOut({ callbackUrl: "/" });
                     }}
-                    className="flex w-full items-center gap-2 rounded-xl px-3 py-2.5 text-left text-sm font-semibold text-rose-600 hover:bg-rose-50 cursor-pointer"
+                    className="flex w-full items-center gap-2 rounded-xl px-3 py-2.5 text-start text-sm font-semibold text-rose-600 hover:bg-rose-50 cursor-pointer"
                   >
                     <LogOut className="h-4 w-4" /> Sign out
                   </button>

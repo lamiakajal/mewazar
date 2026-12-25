@@ -86,7 +86,7 @@ export default function ProductCard({ product, priority = false }: ProductCardPr
           />
         </Link>
 
-        <div className="pointer-events-none absolute left-3 top-3 flex flex-col items-start gap-1.5">
+        <div className="pointer-events-none absolute start-3 top-3 flex flex-col items-start gap-1.5">
           <span className="rounded-full bg-surface/90 px-2.5 py-1 text-[11px] font-bold text-heading shadow-xs backdrop-blur">
             {product.category}
           </span>
@@ -107,7 +107,7 @@ export default function ProductCard({ product, priority = false }: ProductCardPr
           onClick={() => toggleWishlist(product)}
           aria-label={isSaved ? "Remove from wishlist" : "Add to wishlist"}
           aria-pressed={isSaved}
-          className="absolute right-3 top-3 grid h-9 w-9 place-items-center rounded-full bg-surface/90 shadow-xs backdrop-blur transition active:scale-90 hover:scale-110 cursor-pointer"
+          className="absolute end-3 top-3 grid h-9 w-9 place-items-center rounded-full bg-surface/90 shadow-xs backdrop-blur transition active:scale-90 hover:scale-110 cursor-pointer"
         >
           <Heart
             className={`h-4 w-4 transition-colors ${
@@ -116,7 +116,7 @@ export default function ProductCard({ product, priority = false }: ProductCardPr
           />
         </button>
 
-        <div className="absolute right-3 top-14">
+        <div className="absolute end-3 top-14">
           <AskOnWhatsApp productName={product.name} slug={product.slug} pack={variant.weight} variant="icon" />
         </div>
 
@@ -138,7 +138,7 @@ export default function ProductCard({ product, priority = false }: ProductCardPr
             </>
           )}
           {lowStock && (
-            <span className="ml-auto rounded-full bg-rose-100 px-2 py-0.5 text-[10px] font-bold text-rose-600">
+            <span className="ms-auto rounded-full bg-rose-100 px-2 py-0.5 text-[10px] font-bold text-rose-600">
               Only {variant.stock} left
             </span>
           )}
@@ -172,7 +172,7 @@ export default function ProductCard({ product, priority = false }: ProductCardPr
           <p className="text-xl font-extrabold tracking-tight text-stone-900">
             {formatPrice(variant.price)}
             {onSale && (
-              <s className="ml-2 text-sm font-semibold text-stone-400">
+              <s className="ms-2 text-sm font-semibold text-stone-400">
                 {formatPrice(variant.comparePrice as number)}
               </s>
             )}

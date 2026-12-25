@@ -150,7 +150,7 @@ export default function HeroMosaic({ slides }: { slides: HeroSlide[] }) {
             onClick={() => setUserPaused((p) => !p)}
             aria-pressed={userPaused}
             aria-label={userPaused ? "Play product slideshow" : "Pause product slideshow"}
-            className="absolute -bottom-2 right-0 grid h-11 w-11 cursor-pointer place-items-center rounded-full border border-stone-200 bg-surface text-stone-700 shadow-soft transition hover:text-gold-700"
+            className="absolute -bottom-2 end-0 grid h-11 w-11 cursor-pointer place-items-center rounded-full border border-stone-200 bg-surface text-stone-700 shadow-soft transition hover:text-gold-700"
           >
             {userPaused ? <Play className="h-4 w-4" aria-hidden="true" /> : <Pause className="h-4 w-4" aria-hidden="true" />}
           </button>

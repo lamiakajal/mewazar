@@ -451,3 +451,13 @@ html[lang="ur"] .uppercase { text-transform: none; letter-spacing: 0; }
 [dir="rtl"] .price, [dir="rtl"] [data-ltr] { direction: ltr; unicode-bidi: isolate; display: inline-block; }
 /* Directional icons flip with the reading direction */
 [dir="rtl"] .rtl-flip { transform: scaleX(-1); }
+
+/* RTL: the mobile drawer enters from the left, and the admin (English only) keeps its own fonts */
+@keyframes slide-in-left {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(0); }
+}
+[dir="rtl"] .animate-slide-in-right { animation-name: slide-in-left; }
+html[lang="ur"] [data-admin-root] { font-family: var(--font-sans); line-height: 1.5; }
+html[lang="ur"] [data-admin-root] :is(h1, h2, h3, h4) { font-family: var(--font-display); }
+html[lang="ur"] [data-admin-root] .uppercase { text-transform: uppercase; letter-spacing: revert; }

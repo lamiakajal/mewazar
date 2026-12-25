@@ -34,7 +34,7 @@ export default function PolicyShell({
       </nav>
       <h1 className="font-display text-4xl font-extrabold tracking-tight text-heading sm:text-5xl">{title}</h1>
       {intro && <p className="mt-3 text-stone-600">{intro}</p>}
-      <div className="mt-10 space-y-10 text-stone-700 [&_h2]:mb-3 [&_h2]:font-display [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:text-stone-900 [&_li]:leading-relaxed [&_p]:leading-relaxed [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-5">
+      <div className="mt-10 space-y-10 text-stone-700 [&_h2]:mb-3 [&_h2]:font-display [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:text-stone-900 [&_li]:leading-relaxed [&_p]:leading-relaxed [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:ps-5">
         {children}
       </div>
     </div>

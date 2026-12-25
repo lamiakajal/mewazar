@@ -174,9 +174,9 @@ export default function LoginPage() {
                   placeholder="e.g. Tariq Mehmood"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  className="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-2.5 text-xs pl-10 focus:outline-none focus:ring-2 focus:ring-gold-500 text-stone-800"
+                  className="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-2.5 text-xs ps-10 focus:outline-none focus:ring-2 focus:ring-gold-500 text-stone-800"
                 />
-                <User className="w-4 h-4 text-stone-400 absolute left-3 top-3" />
+                <User className="w-4 h-4 text-stone-400 absolute start-3 top-3" />
               </div>
             </div>
           )}
@@ -192,9 +192,9 @@ export default function LoginPage() {
                 placeholder="you@domain.com"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-2.5 text-xs pl-10 focus:outline-none focus:ring-2 focus:ring-gold-500 text-stone-800"
+                className="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-2.5 text-xs ps-10 focus:outline-none focus:ring-2 focus:ring-gold-500 text-stone-800"
               />
-              <Mail className="w-4 h-4 text-stone-400 absolute left-3 top-3" />
+              <Mail className="w-4 h-4 text-stone-400 absolute start-3 top-3" />
             </div>
           </div>
 
@@ -209,9 +209,9 @@ export default function LoginPage() {
                 placeholder="At least 6 characters"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-2.5 text-xs pl-10 focus:outline-none focus:ring-2 focus:ring-gold-500 text-stone-800"
+                className="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-2.5 text-xs ps-10 focus:outline-none focus:ring-2 focus:ring-gold-500 text-stone-800"
               />
-              <Lock className="w-4 h-4 text-stone-400 absolute left-3 top-3" />
+              <Lock className="w-4 h-4 text-stone-400 absolute start-3 top-3" />
             </div>
           </div>
           {errorMsg.toLowerCase().includes("confirm your email") && (
@@ -231,7 +231,7 @@ export default function LoginPage() {
             </button>
           )}
           {!isRegister && (
-            <p className="text-right text-xs">
+            <p className="text-end text-xs">
               <Link href="/forgot-password" className="font-bold text-heading underline underline-offset-2">
                 Forgot password?
               </Link>
