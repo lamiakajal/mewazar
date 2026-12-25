@@ -16,8 +16,11 @@ import {
   Truck,
   ShieldCheck,
 } from "lucide-react";
+import Tr from "@/components/ui/Tr";
+import { useLocale } from "@/i18n/useLocale";
 
 export default function ContactView() {
+  const { tr } = useLocale();
   // Form submission and local state management
   const [formData, setFormData] = useState({
     name: "",
@@ -72,9 +75,9 @@ export default function ContactView() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-12">
         
         {/* Breadcrumb Navigation */}
-        <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs font-semibold text-stone-500">
+        <nav aria-label={tr("Breadcrumb")} className="flex items-center gap-2 text-xs font-semibold text-stone-500">
           <Link href="/" className="hover:text-gold-700 transition-colors">
-            Home
+            <Tr>Home</Tr>
           </Link>
           <ChevronRight className="w-3.5 h-3.5 text-stone-400 shrink-0" />
           <span className="text-stone-800">Contact & Support</span>
@@ -89,7 +92,7 @@ export default function ContactView() {
             We&apos;re Here To Assist Your Healthy Journey.
           </h1>
           <p className="text-xs sm:text-sm text-stone-600 leading-relaxed pt-1">
-            Have questions regarding our wild mountain honey, bulk wedding hampers, or nationwide COD delivery? Reach out to our Karachi customer fulfillment team.
+            <Tr>Have questions regarding our wild mountain honey, bulk wedding hampers, or nationwide COD delivery? Reach out to our Karachi customer fulfillment team.</Tr>
           </p>
         </div>
 
@@ -103,13 +106,13 @@ export default function ContactView() {
             <div className="bg-primary text-white rounded-3xl p-6 sm:p-8 space-y-5 shadow-lg relative overflow-hidden">
               <div className="space-y-2">
                 <span className="text-xs font-bold uppercase tracking-wider bg-white/15 px-3 py-1 rounded-full text-white inline-block">
-                  Instant Support
+                  <Tr>Instant Support</Tr>
                 </span>
                 <h2 className="text-lg sm:text-xl font-display font-bold pt-1">
-                  Connect on WhatsApp
+                  <Tr>Connect on WhatsApp</Tr>
                 </h2>
                 <p className="text-sm text-white/90 leading-relaxed">
-                  Fastest response for order status, bank transfer receipts, and harvest consultations.
+                  <Tr>Fastest response for order status, bank transfer receipts, and harvest consultations.</Tr>
                 </p>
               </div>
 
@@ -120,7 +123,7 @@ export default function ContactView() {
                 className="w-full py-3.5 bg-[#25D366] hover:brightness-110 text-[#0b2e13] font-bold rounded-xl text-sm uppercase tracking-wider transition-colors flex items-center justify-center gap-2 shadow-md cursor-pointer"
               >
                 <MessageSquare className="w-4 h-4" />
-                <span>Chat with Specialist</span>
+                <span><Tr>Chat with Specialist</Tr></span>
               </a>
             </div>
 
@@ -136,9 +139,9 @@ export default function ContactView() {
                     <MapPin className="w-4 h-4" />
                   </div>
                   <div>
-                    <h3 className="font-bold text-stone-900">Head Fulfillment Hub</h3>
+                    <h3 className="font-bold text-stone-900"><Tr>Head Fulfillment Hub</Tr></h3>
                     <p className="text-stone-500 mt-0.5 leading-relaxed">
-                      Plot 14-C, Lane 4, Bukhari Commercial Area, Phase 6 DHA, Karachi, Pakistan.
+                      <Tr>Plot 14-C, Lane 4, Bukhari Commercial Area, Phase 6 DHA, Karachi, Pakistan.</Tr>
                     </p>
                   </div>
                 </div>
@@ -148,7 +151,7 @@ export default function ContactView() {
                     <Phone className="w-4 h-4" />
                   </div>
                   <div>
-                    <h3 className="font-bold text-stone-900">Phone Helpline</h3>
+                    <h3 className="font-bold text-stone-900"><Tr>Phone Helpline</Tr></h3>
                     <p className="text-stone-500 mt-0.5">{contact.phone}</p>
                   </div>
                 </div>
@@ -158,7 +161,7 @@ export default function ContactView() {
                     <Mail className="w-4 h-4" />
                   </div>
                   <div>
-                    <h3 className="font-bold text-stone-900">Email Address</h3>
+                    <h3 className="font-bold text-stone-900"><Tr>Email Address</Tr></h3>
                     <p className="text-stone-500 mt-0.5">{contact.supportEmail}{contact.salesEmail !== contact.supportEmail ? ` / ${contact.salesEmail}` : ""}</p>
                   </div>
                 </div>
@@ -168,8 +171,8 @@ export default function ContactView() {
                     <Clock className="w-4 h-4" />
                   </div>
                   <div>
-                    <h3 className="font-bold text-stone-900">Operating Hours</h3>
-                    <p className="text-stone-500 mt-0.5">Monday - Saturday: 9:00 AM - 9:00 PM PKT</p>
+                    <h3 className="font-bold text-stone-900"><Tr>Operating Hours</Tr></h3>
+                    <p className="text-stone-500 mt-0.5"><Tr>Monday - Saturday: 9:00 AM - 9:00 PM PKT</Tr></p>
                   </div>
                 </div>
               </div>
@@ -179,14 +182,14 @@ export default function ContactView() {
                 <div className="p-3 bg-stone-50 rounded-xl">
                   <Truck className="w-4 h-4 text-heading mx-auto mb-1" />
                   <span className="text-[10px] font-bold text-stone-700 block">
-                    Nationwide Courier
+                    <Tr>Nationwide Courier</Tr>
                   </span>
                   <span className="text-[9px] text-stone-400">2 to 4 Days (TCS/Leopards)</span>
                 </div>
                 <div className="p-3 bg-stone-50 rounded-xl">
                   <ShieldCheck className="w-4 h-4 text-heading mx-auto mb-1" />
                   <span className="text-[10px] font-bold text-stone-700 block">
-                    Safe Packaging
+                    <Tr>Safe Packaging</Tr>
                   </span>
                   <span className="text-[9px] text-stone-400">Air-tight Glass & Jars</span>
                 </div>
@@ -202,10 +205,10 @@ export default function ContactView() {
               
               <div>
                 <h2 className="text-xl sm:text-2xl font-display font-bold text-stone-900">
-                  Send Us A Message
+                  <Tr>Send Us A Message</Tr>
                 </h2>
                 <p className="text-xs text-stone-500 mt-1">
-                  Fill in the details below and our customer representative will respond within 2-4 hours.
+                  <Tr>Fill in the details below and our customer representative will respond within 2-4 hours.</Tr>
                 </p>
               </div>
 
@@ -213,9 +216,9 @@ export default function ContactView() {
                 <div className="p-4 bg-leaf-50 border border-leaf-200 rounded-2xl flex items-center gap-3 text-leaf-800 text-xs">
                   <CheckCircle2 className="w-5 h-5 text-leaf-600 shrink-0" />
                   <div>
-                    <p className="font-bold">Message Sent Successfully!</p>
+                    <p className="font-bold"><Tr>Message Sent Successfully!</Tr></p>
                     <p className="text-[11px] text-leaf-700">
-                      Thank you for reaching out. We will get back to your WhatsApp or email shortly.
+                      <Tr>Thank you for reaching out. We will get back to your WhatsApp or email shortly.</Tr>
                     </p>
                   </div>
                 </div>
@@ -225,7 +228,7 @@ export default function ContactView() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label htmlFor="contact-name" className="block text-xs font-bold text-stone-700 mb-1.5">
-                      Your Name <span className="text-red-500">*</span>
+                      <Tr>Your Name</Tr> <span className="text-red-500">*</span>
                     </label>
                     <input
                       id="contact-name"
@@ -241,7 +244,7 @@ export default function ContactView() {
 
                   <div>
                     <label htmlFor="contact-phone" className="block text-xs font-bold text-stone-700 mb-1.5">
-                      Phone / WhatsApp <span className="text-red-500">*</span>
+                      <Tr>Phone / WhatsApp</Tr> <span className="text-red-500">*</span>
                     </label>
                     <input
                       id="contact-phone"
@@ -259,7 +262,7 @@ export default function ContactView() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label htmlFor="contact-email" className="block text-xs font-bold text-stone-700 mb-1.5">
-                      Email Address
+                      <Tr>Email Address</Tr>
                     </label>
                     <input
                       id="contact-email"
@@ -274,7 +277,7 @@ export default function ContactView() {
 
                   <div>
                     <label htmlFor="contact-subject" className="block text-xs font-bold text-stone-700 mb-1.5">
-                      Subject
+                      <Tr>Subject</Tr>
                     </label>
                     <select
                       id="contact-subject"
@@ -283,18 +286,18 @@ export default function ContactView() {
                       onChange={handleChange}
                       className="w-full px-4 py-2.5 bg-stone-50 border border-stone-200 rounded-xl text-xs text-stone-800 focus:outline-none focus:ring-2 focus:ring-primary focus:bg-surface"
                     >
-                      <option value="Order Inquiry">Order Inquiry / Tracking</option>
-                      <option value="Product Authenticity">Honey Purity & Lab Test</option>
-                      <option value="Corporate Hampers">Bulk / Wedding Gift Boxes</option>
-                      <option value="Payment Verification">Online Payment Verification</option>
-                      <option value="Other">Other Query</option>
+                      <option value="Order Inquiry">{tr("Order Inquiry / Tracking")}</option>
+                      <option value="Product Authenticity">{tr("Honey Purity & Lab Test")}</option>
+                      <option value="Corporate Hampers">{tr("Bulk / Wedding Gift Boxes")}</option>
+                      <option value="Payment Verification">{tr("Online Payment Verification")}</option>
+                      <option value="Other">{tr("Other Query")}</option>
                     </select>
                   </div>
                 </div>
 
                 <div>
                   <label htmlFor="contact-message" className="block text-xs font-bold text-stone-700 mb-1.5">
-                    Your Message <span className="text-red-500">*</span>
+                    <Tr>Your Message</Tr> <span className="text-red-500">*</span>
                   </label>
                   <textarea
                     id="contact-message"
@@ -303,7 +306,7 @@ export default function ContactView() {
                     rows={4}
                     value={formData.message}
                     onChange={handleChange}
-                    placeholder="How can we assist you with our organic dry fruits or pure honey?"
+                    placeholder={tr("How can we assist you with our organic dry fruits or pure honey?")}
                     className="w-full px-4 py-2.5 bg-stone-50 border border-stone-200 rounded-xl text-xs text-stone-800 focus:outline-none focus:ring-2 focus:ring-primary focus:bg-surface"
                   />
                 </div>
@@ -316,12 +319,12 @@ export default function ContactView() {
                   {isSubmitting ? (
                     <>
                       <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
-                      <span>Transmitting Inquiry...</span>
+                      <span><Tr>Transmitting Inquiry...</Tr></span>
                     </>
                   ) : (
                     <>
                       <Send className="w-4 h-4" />
-                      <span>Send Direct Inquiry</span>
+                      <span><Tr>Send Direct Inquiry</Tr></span>
                     </>
                   )}
                 </button>

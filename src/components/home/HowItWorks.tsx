@@ -1,5 +1,6 @@
 import React from "react";
 import Reveal from "@/components/ui/Reveal";
+import Tr from "@/components/ui/Tr";
 
 // This content really is a sequence, so numbered steps are appropriate.
 const STEPS = [
@@ -30,10 +31,10 @@ export default function HowItWorks() {
             id="how-heading"
             className="font-display text-3xl font-extrabold tracking-tight text-heading sm:text-5xl"
           >
-            From the mountains to your kitchen
+            <Tr>From the mountains to your kitchen</Tr>
           </h2>
           <p className="mt-3 text-stone-600">
-            Four simple steps keep every order fresh, honest and on time.
+            <Tr>Four simple steps keep every order fresh, honest and on time.</Tr>
           </p>
         </div>
 

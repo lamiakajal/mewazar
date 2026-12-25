@@ -6,6 +6,8 @@ import { Camera, Lock } from "lucide-react";
 import { useToast } from "@/context/ToastContext";
 import { compressImage } from "@/lib/compress-image";
 import { accountInputClass, type AccountData } from "@/components/account/types";
+import Tr from "@/components/ui/Tr";
+import { useLocale } from "@/i18n/useLocale";
 
 function Field({ label, children, hint }: { label: string; children: React.ReactNode; hint?: string }) {
   return (
@@ -19,6 +21,7 @@ function Field({ label, children, hint }: { label: string; children: React.React
 
 /** Name, phone, gender, date of birth and profile photo. */
 export default function ProfileForm({ account, onSaved }: { account: AccountData; onSaved: (a: AccountData) => void }) {
+  const { tr } = useLocale();
   const { update } = useSession();
   const toast = useToast();
   const fileRef = useRef<HTMLInputElement>(null);
@@ -75,10 +78,10 @@ export default function ProfileForm({ account, onSaved }: { account: AccountData
 
   return (
     <form onSubmit={save} className="space-y-5 rounded-2xl border border-stone-200 bg-surface p-5 shadow-soft">
-      <h2 className="font-display text-lg font-bold text-stone-900">Profile</h2>
+      <h2 className="font-display text-lg font-bold text-stone-900"><Tr>Profile</Tr></h2>
 
       <div className="flex items-center gap-4">
-        <button type="button" onClick={() => fileRef.current?.click()} disabled={uploading} aria-label="Change profile photo" className="group relative h-20 w-20 shrink-0 overflow-hidden rounded-full bg-primary text-2xl font-extrabold text-white cursor-pointer">
+        <button type="button" onClick={() => fileRef.current?.click()} disabled={uploading} aria-label={tr("Change profile photo")} className="group relative h-20 w-20 shrink-0 overflow-hidden rounded-full bg-primary text-2xl font-extrabold text-white cursor-pointer">
           {image ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img src={image} alt="" className="h-full w-full object-cover" referrerPolicy="no-referrer" />
@@ -92,10 +95,10 @@ export default function ProfileForm({ account, onSaved }: { account: AccountData
         <input ref={fileRef} type="file" accept="image/jpeg,image/png,image/webp" hidden onChange={(e) => uploadPhoto(e.target.files?.[0])} />
         <div className="text-sm text-stone-600">
           <p className="font-bold text-stone-800">{uploading ? "Uploading..." : "Profile photo"}</p>
-          <p className="text-xs">Tap the photo to choose a new one (JPG, PNG or WebP).</p>
+          <p className="text-xs"><Tr>Tap the photo to choose a new one (JPG, PNG or WebP).</Tr></p>
           {image && (
             <button type="button" onClick={() => setImage("")} className="mt-1 text-xs font-bold text-stone-500 underline cursor-pointer">
-              Remove photo
+              <Tr>Remove photo</Tr>
             </button>
           )}
         </div>
@@ -110,10 +113,10 @@ export default function ProfileForm({ account, onSaved }: { account: AccountData
         </Field>
         <Field label="Gender">
           <select value={gender} onChange={(e) => setGender(e.target.value as AccountData["gender"])} className={accountInputClass}>
-            <option value="">Prefer not to say</option>
-            <option value="male">Male</option>
-            <option value="female">Female</option>
-            <option value="other">Other</option>
+            <option value="">{tr("Prefer not to say")}</option>
+            <option value="male">{tr("Male")}</option>
+            <option value="female">{tr("Female")}</option>
+            <option value="other">{tr("Other")}</option>
           </select>
         </Field>
         <Field label="Date of birth">

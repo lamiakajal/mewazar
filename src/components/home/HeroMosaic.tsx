@@ -4,6 +4,7 @@ import React, { useCallback, useEffect, useRef, useState } from "react";
 import { Pause, Play } from "lucide-react";
 import { LogoMark } from "@/components/ui/Logo";
 import ProductImage from "@/components/ui/ProductImage";
+import { useLocale } from "@/i18n/useLocale";
 
 export interface HeroSlide {
   src: string;
@@ -32,6 +33,7 @@ interface TileState {
 }
 
 export default function HeroMosaic({ slides }: { slides: HeroSlide[] }) {
+  const { tr } = useLocale();
   const photoCount = PHOTO_CELLS.length;
   // Without more images than tiles there is nothing to rotate
   const canRotate = slides.length > photoCount;
@@ -89,7 +91,7 @@ export default function HeroMosaic({ slides }: { slides: HeroSlide[] }) {
     <div className="lg:col-span-6">
       <div
         role="group"
-        aria-label="Featured products"
+        aria-label={tr("Featured products")}
         className="relative mx-auto w-full max-w-[34rem]"
         style={{ aspectRatio: "1 / 0.962" }}
         onMouseEnter={() => setHoverPaused(true)}

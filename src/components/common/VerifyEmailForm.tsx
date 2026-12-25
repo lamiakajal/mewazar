@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import Tr from "@/components/ui/Tr";
 
 /** Button the customer presses to confirm their email (so mail scanners cannot use the link up). */
 export default function VerifyEmailForm({ token, email }: { token: string; email: string }) {
@@ -33,7 +34,7 @@ export default function VerifyEmailForm({ token, email }: { token: string; email
       <div className="rounded-2xl bg-leaf-50 p-5 text-sm font-semibold text-leaf-700">
         Your email is confirmed.{" "}
         <Link href="/login" className="underline">
-          Sign in now
+          <Tr>Sign in now</Tr>
         </Link>
         .
       </div>

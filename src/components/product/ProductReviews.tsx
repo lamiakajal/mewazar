@@ -7,6 +7,8 @@ import { CheckCircle2, ImagePlus, Star, X } from "lucide-react";
 import { useToast } from "@/context/ToastContext";
 import { compressImage } from "@/lib/compress-image";
 import type { PublicReview } from "@/lib/reviews";
+import Tr from "@/components/ui/Tr";
+import { useLocale } from "@/i18n/useLocale";
 
 const MAX_PHOTOS = 3;
 
@@ -58,6 +60,7 @@ function Summary({ reviews }: { reviews: PublicReview[] }) {
 
 /** Approved reviews for a product plus a form to add a new one (shown after approval). */
 export default function ProductReviews({ productId, reviews, canReview }: { productId: string; reviews: PublicReview[]; canReview: boolean }) {
+  const { tr } = useLocale();
   const { status } = useSession();
   const toast = useToast();
   const fileRef = useRef<HTMLInputElement>(null);
@@ -126,7 +129,7 @@ export default function ProductReviews({ productId, reviews, canReview }: { prod
   return (
     <section className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:px-8" aria-labelledby="reviews-heading">
       <h2 id="reviews-heading" className="font-display text-2xl font-extrabold text-heading sm:text-3xl">
-        Customer reviews
+        <Tr>Customer reviews</Tr>
       </h2>
 
       <div className="mt-6 grid gap-8 lg:grid-cols-[1fr_24rem]">
@@ -134,7 +137,7 @@ export default function ProductReviews({ productId, reviews, canReview }: { prod
           {reviews.length > 0 && <Summary reviews={reviews} />}
 
           {reviews.length === 0 ? (
-            <p className="rounded-2xl border border-dashed border-stone-300 bg-surface p-8 text-center text-stone-500">No reviews yet. Be the first to share your experience.</p>
+            <p className="rounded-2xl border border-dashed border-stone-300 bg-surface p-8 text-center text-stone-500"><Tr>No reviews yet. Be the first to share your experience.</Tr></p>
           ) : (
             reviews.map((r) => (
               <article key={r.id} className="rounded-2xl border border-stone-200 bg-surface p-5">
@@ -142,7 +145,7 @@ export default function ProductReviews({ productId, reviews, canReview }: { prod
                   <Stars value={r.rating} />
                   {r.verifiedBuyer && (
                     <span className="flex items-center gap-1 rounded-md bg-leaf-100 px-2 py-1 text-[11px] font-bold text-leaf-700">
-                      <CheckCircle2 className="h-3 w-3" /> Verified buyer
+                      <CheckCircle2 className="h-3 w-3" /> <Tr>Verified buyer</Tr>
                     </span>
                   )}
                 </div>
@@ -151,7 +154,7 @@ export default function ProductReviews({ productId, reviews, canReview }: { prod
                   <ul className="mt-3 flex flex-wrap gap-2">
                     {r.images.map((src) => (
                       <li key={src}>
-                        <a href={src} target="_blank" rel="noopener noreferrer" aria-label="Open photo">
+                        <a href={src} target="_blank" rel="noopener noreferrer" aria-label={tr("Open photo")}>
                           {/* eslint-disable-next-line @next/next/no-img-element */}
                           <img src={src} alt="Photo from the customer" loading="lazy" className="h-20 w-20 rounded-xl border border-stone-200 object-cover transition hover:scale-105" />
                         </a>
@@ -170,21 +173,21 @@ export default function ProductReviews({ productId, reviews, canReview }: { prod
 
         {canReview && (
           <div className="rounded-2xl border border-stone-200 bg-surface p-5 shadow-soft lg:self-start">
-            <h3 className="font-display text-lg font-bold text-stone-900">Write a review</h3>
+            <h3 className="font-display text-lg font-bold text-stone-900"><Tr>Write a review</Tr></h3>
             {done ? (
-              <p className="mt-4 rounded-xl bg-leaf-50 p-4 text-sm font-semibold text-leaf-700">Thank you! Your review will appear once our team approves it.</p>
+              <p className="mt-4 rounded-xl bg-leaf-50 p-4 text-sm font-semibold text-leaf-700"><Tr>Thank you! Your review will appear once our team approves it.</Tr></p>
             ) : (
               <form onSubmit={submit} className="mt-4 space-y-3">
-                <div role="radiogroup" aria-label="Rating" className="flex gap-1">
+                <div role="radiogroup" aria-label={tr("Rating")} className="flex gap-1">
                   {[1, 2, 3, 4, 5].map((n) => (
                     <button key={n} type="button" role="radio" aria-checked={rating === n} aria-label={`${n} star${n > 1 ? "s" : ""}`} onClick={() => setRating(n)} className="cursor-pointer transition hover:scale-110">
                       <Star className={`h-7 w-7 ${n <= rating ? "fill-gold-500 text-gold-500" : "text-stone-300"}`} />
                     </button>
                   ))}
                 </div>
-                <input required value={name} onChange={(e) => setName(e.target.value)} className={inputClass} placeholder="Your name" maxLength={60} />
-                <input value={city} onChange={(e) => setCity(e.target.value)} className={inputClass} placeholder="City (optional)" maxLength={60} />
-                <textarea required rows={4} value={comment} onChange={(e) => setComment(e.target.value)} className={inputClass} placeholder="How was the product? Taste, freshness, packing..." minLength={10} maxLength={1000} />
+                <input required value={name} onChange={(e) => setName(e.target.value)} className={inputClass} placeholder={tr("Your name")} maxLength={60} />
+                <input value={city} onChange={(e) => setCity(e.target.value)} className={inputClass} placeholder={tr("City (optional)")} maxLength={60} />
+                <textarea required rows={4} value={comment} onChange={(e) => setComment(e.target.value)} className={inputClass} placeholder={tr("How was the product? Taste, freshness, packing...")} minLength={10} maxLength={1000} />
 
                 <div>
                   {photos.length > 0 && (
@@ -193,7 +196,7 @@ export default function ProductReviews({ productId, reviews, canReview }: { prod
                         <li key={src} className="relative">
                           {/* eslint-disable-next-line @next/next/no-img-element */}
                           <img src={src} alt="Your photo" className="h-16 w-16 rounded-xl border border-stone-200 object-cover" />
-                          <button type="button" onClick={() => setPhotos((prev) => prev.filter((p) => p !== src))} aria-label="Remove photo" className="absolute -end-1.5 -top-1.5 grid h-5 w-5 place-items-center rounded-full bg-stone-800 text-white cursor-pointer">
+                          <button type="button" onClick={() => setPhotos((prev) => prev.filter((p) => p !== src))} aria-label={tr("Remove photo")} className="absolute -end-1.5 -top-1.5 grid h-5 w-5 place-items-center rounded-full bg-stone-800 text-white cursor-pointer">
                             <X className="h-3 w-3" />
                           </button>
                         </li>
@@ -211,7 +214,7 @@ export default function ProductReviews({ productId, reviews, canReview }: { prod
                   ) : (
                     <p className="text-xs text-stone-500">
                       <Link href="/login" className="font-bold text-heading underline underline-offset-2">
-                        Sign in
+                        <Tr>Sign in</Tr>
                       </Link>{" "}
                       to add photos to your review.
                     </p>

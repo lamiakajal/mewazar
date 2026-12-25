@@ -5,6 +5,7 @@ import HeroMosaic, { type HeroSlide } from "@/components/home/HeroMosaic";
 import RotatingWords from "@/components/ui/RotatingWords";
 import FloatingHexes from "@/components/ui/FloatingHexes";
 import type { HomeContent } from "@/lib/settings-types";
+import Tr from "@/components/ui/Tr";
 
 const PERKS = [
   { icon: Leaf, text: "Raw and unheated" },
@@ -37,7 +38,7 @@ export default function HeroBanner({ home, slides }: { home: HomeContent; slides
         <div className="animate-fade-up text-center lg:col-span-6 lg:text-start">
           <p className="inline-flex items-center gap-2 rounded-full border border-gold-300 bg-gold-100 px-3.5 py-1.5 text-xs font-bold text-gold-800">
             <Star className="h-3.5 w-3.5 fill-gold-500 text-gold-500" />
-            Fresh today: <RotatingWords words={home.rotatingWords} />
+            <Tr>Fresh today:</Tr> <RotatingWords words={home.rotatingWords} />
           </p>
 
           <h1 className="mt-6 font-display text-4xl font-extrabold leading-[1.05] tracking-tight text-heading sm:text-5xl lg:text-[4.1rem]">

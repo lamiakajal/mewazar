@@ -6,6 +6,7 @@ import { BRAND } from "@/data/brand";
 import { SAMPLE_REVIEWS } from "@/data/sample-reviews";
 import { getLatestReviews } from "@/lib/reviews";
 import { getSettings } from "@/lib/settings";
+import Tr from "@/components/ui/Tr";
 
 const TRUST_FEATURES = [
   {
@@ -135,7 +136,7 @@ export default async function Reviews() {
                   <figcaption className="mt-6 flex items-center gap-3 border-t border-stone-100 pt-4">
                     <Avatar name={c.name} />
                     <div className="min-w-0 flex-1">
-                      <p className="truncate font-display text-sm font-bold text-stone-900">{c.name}</p>
+                      <p className="truncate font-display text-sm font-bold text-stone-900"><Tr>{c.name}</Tr></p>
                       <p className="truncate text-xs text-stone-500">
                         {c.city} &middot; {c.product}
                       </p>
@@ -143,7 +144,7 @@ export default async function Reviews() {
                     {c.verified && (
                       <span className="flex shrink-0 items-center gap-1 rounded-md bg-leaf-100 px-2 py-1 text-[11px] font-bold text-leaf-700">
                         <CheckCircle2 className="h-3 w-3" />
-                        Verified
+                        <Tr>Verified</Tr>
                       </span>
                     )}
                   </figcaption>

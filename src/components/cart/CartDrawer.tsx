@@ -7,8 +7,11 @@ import ProductImage from "@/components/ui/ProductImage";
 import { useCart } from "@/context/CartContext";
 import { useSettings } from "@/context/SettingsContext";
 import { formatPrice } from "@/lib/format";
+import Tr from "@/components/ui/Tr";
+import { useLocale } from "@/i18n/useLocale";
 
 export default function CartDrawer() {
+  const { tr } = useLocale();
   const { shipping: shippingSettings } = useSettings();
   const { cart, isCartOpen, setIsCartOpen, removeFromCart, updateQuantity, subtotal } =
     useCart();
@@ -35,10 +38,10 @@ export default function CartDrawer() {
   const shipping = subtotal >= threshold ? 0 : shippingSettings.fee;
 
   return (
-    <div className="fixed inset-0 z-[9999]" role="dialog" aria-modal="true" aria-label="Shopping cart">
+    <div className="fixed inset-0 z-[9999]" role="dialog" aria-modal="true" aria-label={tr("Shopping cart")}>
       <button
         type="button"
-        aria-label="Close cart"
+        aria-label={tr("Close cart")}
         onClick={() => setIsCartOpen(false)}
         className="animate-fade-in absolute inset-0 bg-brand-950/60 backdrop-blur-sm cursor-default"
       />
@@ -48,7 +51,7 @@ export default function CartDrawer() {
         <div className="flex items-center justify-between border-b border-stone-200 px-5 py-4">
           <div className="flex items-center gap-2.5">
             <ShoppingBag className="h-5 w-5 text-gold-600" />
-            <h2 className="font-display text-lg font-extrabold text-stone-900">Your cart</h2>
+            <h2 className="font-display text-lg font-extrabold text-stone-900"><Tr>Your cart</Tr></h2>
             {cart.length > 0 && (
               <span className="rounded-full bg-gold-100 px-2 py-0.5 text-xs font-bold text-gold-800">
                 {cart.length}
@@ -58,7 +61,7 @@ export default function CartDrawer() {
           <button
             type="button"
             onClick={() => setIsCartOpen(false)}
-            aria-label="Close cart"
+            aria-label={tr("Close cart")}
             className="grid h-9 w-9 place-items-center rounded-full text-stone-500 transition hover:bg-stone-100 hover:text-stone-800 cursor-pointer"
           >
             <X className="h-5 w-5" />
@@ -72,10 +75,10 @@ export default function CartDrawer() {
               <Truck className="h-4 w-4 text-gold-600" />
               {remaining > 0 ? (
                 <span>
-                  Add <strong>{formatPrice(remaining)}</strong> more for free delivery
+                  <Tr>Add</Tr> <strong>{formatPrice(remaining)}</strong> <Tr>more for free delivery</Tr>
                 </span>
               ) : (
-                <span className="font-bold text-leaf-700">You unlocked free delivery</span>
+                <span className="font-bold text-leaf-700"><Tr>You unlocked free delivery</Tr></span>
               )}
             </p>
             <div className="h-2 overflow-hidden rounded-full bg-stone-200">
@@ -94,16 +97,16 @@ export default function CartDrawer() {
               <div className="grid h-20 w-20 place-items-center hex bg-gold-100 text-gold-700">
                 <ShoppingBag className="h-8 w-8" />
               </div>
-              <h3 className="font-display text-xl font-bold text-stone-800">Your cart is empty</h3>
+              <h3 className="font-display text-xl font-bold text-stone-800"><Tr>Your cart is empty</Tr></h3>
               <p className="max-w-xs text-sm text-stone-500">
-                Add raw honey, nuts, dates or saffron and they will show up here.
+                <Tr>Add raw honey, nuts, dates or saffron and they will show up here.</Tr>
               </p>
               <Link
                 href="/shop"
                 onClick={() => setIsCartOpen(false)}
                 className="mt-2 rounded-full bg-primary px-6 py-3 text-sm font-bold text-white transition hover:bg-primary-hover"
               >
-                Browse the shop
+                <Tr>Browse the shop</Tr>
               </Link>
             </div>
           ) : (
@@ -139,7 +142,7 @@ export default function CartDrawer() {
                       <button
                         type="button"
                         onClick={() => updateQuantity(item.id, -1)}
-                        aria-label="Decrease quantity"
+                        aria-label={tr("Decrease quantity")}
                         className="p-1.5 text-stone-500 transition hover:bg-stone-100 hover:text-stone-800 cursor-pointer"
                       >
                         <Minus className="h-3.5 w-3.5" />
@@ -150,7 +153,7 @@ export default function CartDrawer() {
                       <button
                         type="button"
                         onClick={() => updateQuantity(item.id, 1)}
-                        aria-label="Increase quantity"
+                        aria-label={tr("Increase quantity")}
                         className="p-1.5 text-stone-500 transition hover:bg-stone-100 hover:text-stone-800 cursor-pointer"
                       >
                         <Plus className="h-3.5 w-3.5" />
@@ -171,18 +174,18 @@ export default function CartDrawer() {
           <div className="space-y-3 border-t border-stone-200 bg-stone-50 p-5">
             <div className="space-y-1.5 text-sm">
               <div className="flex justify-between text-stone-500">
-                <span>Subtotal</span>
+                <span><Tr>Subtotal</Tr></span>
                 <span className="font-bold text-stone-800">{formatPrice(subtotal)}</span>
               </div>
               <div className="flex justify-between text-stone-500">
-                <span>Delivery</span>
+                <span><Tr>Delivery</Tr></span>
                 <span className="font-bold text-stone-800">
                   {shipping === 0 ? "Free" : formatPrice(shipping)}
                 </span>
               </div>
             </div>
             <div className="flex items-baseline justify-between border-t border-stone-200 pt-3">
-              <span className="text-sm font-bold text-stone-800">Total</span>
+              <span className="text-sm font-bold text-stone-800"><Tr>Total</Tr></span>
               <span className="text-2xl font-extrabold text-heading">
                 {formatPrice(subtotal + shipping)}
               </span>
@@ -192,7 +195,7 @@ export default function CartDrawer() {
               onClick={() => setIsCartOpen(false)}
               className="flex w-full items-center justify-center gap-2 rounded-full bg-primary py-3.5 text-sm font-bold text-white shadow-soft transition hover:bg-primary-hover"
             >
-              Go to checkout <ArrowRight className="h-4 w-4" />
+              <Tr>Go to checkout</Tr> <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
         )}

@@ -28,6 +28,8 @@ import {
 import { useCart } from "@/context/CartContext";
 import type { PaymentOption, Voucher } from "@/data/storeConfig";
 import { calculatePricing } from "@/lib/pricing";
+import Tr from "@/components/ui/Tr";
+import { useLocale } from "@/i18n/useLocale";
 
 interface CheckoutViewProps {
   payments: PaymentOption[];
@@ -56,6 +58,7 @@ const PAKISTAN_CITIES = [
 const emptySubscribe = () => () => {};
 
 export default function CheckoutView({ payments, shipping, rewards, orders }: CheckoutViewProps) {
+  const { tr } = useLocale();
   const toast = useToast();
   const { cart, subtotal, clearCart } = useCart();
 
@@ -317,43 +320,41 @@ export default function CheckoutView({ payments, shipping, rewards, orders }: Ch
 
           <div className="space-y-2">
             <span className="text-xs font-bold text-gold-700 uppercase tracking-widest">
-              Order Confirmed
+              <Tr>Order Confirmed</Tr>
             </span>
             <h1 className="text-2xl sm:text-3xl font-display font-bold text-stone-900">
-              Shukriya for your order!
+              <Tr>Shukriya for your order!</Tr>
             </h1>
             <p className="text-xs text-stone-500">
-              Your order has been recorded securely in our database. Our
-              dispatch center will verify and send tracking details to your
-              WhatsApp.
+              <Tr>Your order has been recorded securely in our database. Our dispatch center will verify and send tracking details to your WhatsApp.</Tr>
             </p>
           </div>
 
           <div className="bg-stone-50 rounded-2xl p-4 text-start space-y-2 text-xs border border-stone-100">
             <div className="flex justify-between">
-              <span className="text-stone-500 font-medium">Order Number:</span>
+              <span className="text-stone-500 font-medium"><Tr>Order Number:</Tr></span>
               <strong className="text-stone-900">{generatedOrderId}</strong>
             </div>
             <div className="flex justify-between">
-              <span className="text-stone-500 font-medium">Customer:</span>
+              <span className="text-stone-500 font-medium"><Tr>Customer:</Tr></span>
               <span className="text-stone-800 font-semibold">
                 {formData.fullName}
               </span>
             </div>
             <div className="flex justify-between">
-              <span className="text-stone-500 font-medium">WhatsApp:</span>
+              <span className="text-stone-500 font-medium"><Tr>WhatsApp:</Tr></span>
               <span className="text-stone-800 font-semibold">
                 {formData.phone}
               </span>
             </div>
             <div className="flex justify-between">
-              <span className="text-stone-500 font-medium">Destination:</span>
+              <span className="text-stone-500 font-medium"><Tr>Destination:</Tr></span>
               <span className="text-stone-800 font-semibold">
                 {formData.city}
               </span>
             </div>
             <div className="flex justify-between">
-              <span className="text-stone-500 font-medium">Payment Mode:</span>
+              <span className="text-stone-500 font-medium"><Tr>Payment Mode:</Tr></span>
               <span className="text-stone-800 font-bold">
                 {activePaymentMethod.name}
               </span>
@@ -361,7 +362,7 @@ export default function CheckoutView({ payments, shipping, rewards, orders }: Ch
             {transactionRef && (
               <div className="flex justify-between">
                 <span className="text-stone-500 font-medium">
-                  Txn / Ref ID:
+                  <Tr>Txn / Ref ID:</Tr>
                 </span>
                 <span className="text-leaf-700 font-bold">
                   {transactionRef}
@@ -370,12 +371,12 @@ export default function CheckoutView({ payments, shipping, rewards, orders }: Ch
             )}
             {totalDiscounts > 0 && (
               <div className="flex justify-between text-leaf-700 font-bold">
-                <span>Total Savings:</span>
+                <span><Tr>Total Savings:</Tr></span>
                 <span>Rs. {totalDiscounts.toLocaleString()}</span>
               </div>
             )}
             <div className="flex justify-between border-t border-stone-200 pt-2 font-bold text-stone-900 text-sm">
-              <span>Final Amount:</span>
+              <span><Tr>Final Amount:</Tr></span>
               <span className="text-heading">
                 Rs. {grandTotal.toLocaleString()}
               </span>
@@ -387,13 +388,13 @@ export default function CheckoutView({ payments, shipping, rewards, orders }: Ch
               href="/orders"
               className="w-full py-3.5 bg-primary text-white rounded-xl text-xs font-bold uppercase tracking-wider hover:bg-primary-hover transition"
             >
-              View in My Orders
+              <Tr>View in My Orders</Tr>
             </Link>
             <Link
               href="/shop"
               className="text-xs font-bold text-stone-500 hover:text-stone-800 transition"
             >
-              Continue Shopping
+              <Tr>Continue Shopping</Tr>
             </Link>
           </div>
         </div>
@@ -410,17 +411,16 @@ export default function CheckoutView({ payments, shipping, rewards, orders }: Ch
             <ShoppingBag className="w-6 h-6" />
           </div>
           <h2 className="text-xl font-display font-bold text-stone-800">
-            Your Cart is Empty
+            <Tr>Your Cart is Empty</Tr>
           </h2>
           <p className="text-xs text-stone-500">
-            Please add organic honey or fresh dry fruits to your cart before
-            proceeding.
+            <Tr>Please add organic honey or fresh dry fruits to your cart before proceeding.</Tr>
           </p>
           <Link
             href="/shop"
             className="inline-block mt-2 px-6 py-3 bg-primary text-white rounded-xl text-xs font-bold uppercase tracking-wider hover:bg-primary-hover transition"
           >
-            Explore Catalog
+            <Tr>Explore Catalog</Tr>
           </Link>
         </div>
       </div>
@@ -436,7 +436,7 @@ export default function CheckoutView({ payments, shipping, rewards, orders }: Ch
             className="inline-flex items-center gap-1.5 text-xs font-bold text-stone-500 hover:text-stone-800 transition"
           >
             <ArrowLeft className="w-4 h-4" />
-            <span>Return to Shopping</span>
+            <span><Tr>Return to Shopping</Tr></span>
           </Link>
         </div>
 
@@ -449,8 +449,7 @@ export default function CheckoutView({ payments, shipping, rewards, orders }: Ch
                   Shipping & Delivery Address
                 </h1>
                 <p className="text-xs text-stone-500 mt-1">
-                  Deliveries handled with care across all major cities of
-                  Pakistan.
+                  <Tr>Deliveries handled with care across all major cities of Pakistan.</Tr>
                 </p>
               </div>
 
@@ -470,7 +469,7 @@ export default function CheckoutView({ payments, shipping, rewards, orders }: Ch
                     htmlFor="fullName"
                     className="block text-xs font-bold text-stone-700 mb-1.5"
                   >
-                    Full Name <span className="text-red-500">*</span>
+                    <Tr>Full Name</Tr> <span className="text-red-500">*</span>
                   </label>
                   <input
                     type="text"
@@ -509,7 +508,7 @@ export default function CheckoutView({ payments, shipping, rewards, orders }: Ch
                       htmlFor="email"
                       className="block text-xs font-bold text-stone-700 mb-1.5"
                     >
-                      Email Address (Optional)
+                      <Tr>Email Address (Optional)</Tr>
                     </label>
                     <input
                       type="email"
@@ -529,7 +528,7 @@ export default function CheckoutView({ payments, shipping, rewards, orders }: Ch
                       htmlFor="city"
                       className="block text-xs font-bold text-stone-700 mb-1.5"
                     >
-                      City <span className="text-red-500">*</span>
+                      <Tr>City</Tr> <span className="text-red-500">*</span>
                     </label>
                     <select
                       id="city"
@@ -550,7 +549,7 @@ export default function CheckoutView({ payments, shipping, rewards, orders }: Ch
                       htmlFor="postalCode"
                       className="block text-xs font-bold text-stone-700 mb-1.5"
                     >
-                      Postal Code (Optional)
+                      <Tr>Postal Code (Optional)</Tr>
                     </label>
                     <input
                       type="text"
@@ -579,7 +578,7 @@ export default function CheckoutView({ payments, shipping, rewards, orders }: Ch
                     required
                     value={formData.address}
                     onChange={handleInputChange}
-                    placeholder="House number, Street, Sector / Area name..."
+                    placeholder={tr("House number, Street, Sector / Area name...")}
                     className="w-full px-4 py-2.5 bg-stone-50 border border-stone-200 rounded-xl text-xs text-stone-800 focus:outline-none focus:ring-2 focus:ring-primary focus:bg-surface"
                   />
                 </div>
@@ -589,7 +588,7 @@ export default function CheckoutView({ payments, shipping, rewards, orders }: Ch
                     htmlFor="orderNotes"
                     className="block text-xs font-bold text-stone-700 mb-1.5"
                   >
-                    Delivery Instructions (Optional)
+                    <Tr>Delivery Instructions (Optional)</Tr>
                   </label>
                   <input
                     type="text"
@@ -608,7 +607,7 @@ export default function CheckoutView({ payments, shipping, rewards, orders }: Ch
             <div className="bg-surface p-6 sm:p-8 rounded-3xl border border-stone-200/80 shadow-xs space-y-4">
               <div>
                 <h2 className="text-base font-display font-bold text-stone-900">
-                  Select Payment Method
+                  <Tr>Select Payment Method</Tr>
                 </h2>
                 <p className="text-xs text-stone-500">
                   {Math.max(0, ...payments.filter((p) => p.isActive).map((p) => p.discountPercent)) > 0
@@ -684,7 +683,7 @@ export default function CheckoutView({ payments, shipping, rewards, orders }: Ch
                             <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
                               <div className="space-y-1 text-xs text-stone-700 w-full sm:w-auto">
                                 <p className="font-bold text-heading">
-                                  Account Information:
+                                  <Tr>Account Information:</Tr>
                                 </p>
                                 <p>
                                   Title:{" "}
@@ -705,14 +704,14 @@ export default function CheckoutView({ payments, shipping, rewards, orders }: Ch
                                       )
                                     }
                                     className="p-1 text-stone-400 hover:text-stone-700 cursor-pointer"
-                                    title="Copy Number"
+                                    title={tr("Copy Number")}
                                   >
                                     <Copy className="w-3.5 h-3.5" />
                                   </button>
                                   {copiedText ===
                                     method.accountDetails.accountNumber && (
                                     <span className="text-[10px] text-leaf-600 font-bold">
-                                      Copied!
+                                      <Tr>Copied!</Tr>
                                     </span>
                                   )}
                                 </div>
@@ -803,7 +802,7 @@ export default function CheckoutView({ payments, shipping, rewards, orders }: Ch
             <div className="bg-surface p-6 sm:p-8 rounded-3xl border border-stone-200/80 shadow-xs space-y-6 sticky top-28">
               <div className="flex justify-between items-center pb-4 border-b border-stone-100">
                 <h2 className="text-lg font-display font-bold text-stone-900">
-                  Order Summary
+                  <Tr>Order Summary</Tr>
                 </h2>
                 <span className="text-xs font-semibold text-stone-500">
                   {cart.length} item{cart.length > 1 ? "s" : ""}
@@ -840,10 +839,10 @@ export default function CheckoutView({ payments, shipping, rewards, orders }: Ch
                 <label className="flex items-center justify-between text-xs font-bold text-stone-700">
                   <span className="flex items-center gap-1.5">
                     <Tag className="w-3.5 h-3.5 text-gold-600" />
-                    <span>Apply Voucher Code</span>
+                    <span><Tr>Apply Voucher Code</Tr></span>
                   </span>
                   <span className="text-[10px] text-stone-400 font-normal">
-                    Try: MEWA10 or WELCOME
+                    <Tr>Try: MEWA10 or WELCOME</Tr>
                   </span>
                 </label>
 
@@ -872,7 +871,7 @@ export default function CheckoutView({ payments, shipping, rewards, orders }: Ch
                   <form onSubmit={handleApplyVoucher} className="flex gap-2">
                     <input
                       type="text"
-                      placeholder="Enter promo coupon..."
+                      placeholder={tr("Enter promo coupon...")}
                       value={voucherInput}
                       onChange={(e) => setVoucherInput(e.target.value)}
                       className="flex-1 px-3 py-2 bg-stone-50 border border-stone-200 rounded-xl text-xs uppercase font-medium focus:outline-none focus:ring-2 focus:ring-primary"
@@ -881,7 +880,7 @@ export default function CheckoutView({ payments, shipping, rewards, orders }: Ch
                       type="submit"
                       className="px-4 py-2 bg-primary hover:bg-primary-hover text-white rounded-xl text-xs font-bold transition cursor-pointer shrink-0"
                     >
-                      Apply
+                      <Tr>Apply</Tr>
                     </button>
                   </form>
                 )}
@@ -903,10 +902,10 @@ export default function CheckoutView({ payments, shipping, rewards, orders }: Ch
                       </div>
                       <div>
                         <p className="text-xs font-bold text-stone-800">
-                          Redeem reward coins
+                          <Tr>Redeem reward coins</Tr>
                         </p>
                         <p className="text-[10px] text-stone-500">
-                          Balance: <strong>{coinBalance} coins</strong>{" "}
+                          <Tr>Balance:</Tr> <strong>{coinBalance} coins</strong>{" "}
                           (up to {rewards.maxRedeemPercent}% of the order can be paid with coins)
                         </p>
                       </div>
@@ -928,7 +927,7 @@ export default function CheckoutView({ payments, shipping, rewards, orders }: Ch
               {/* Pricing breakdown */}
               <div className="space-y-2.5 pt-4 border-t border-stone-100 text-xs text-stone-600">
                 <div className="flex justify-between">
-                  <span>Subtotal:</span>
+                  <span><Tr>Subtotal:</Tr></span>
                   <span className="font-bold text-stone-900">
                     Rs. {subtotal.toLocaleString()}
                   </span>
@@ -959,11 +958,11 @@ export default function CheckoutView({ payments, shipping, rewards, orders }: Ch
                 )}
 
                 <div className="flex justify-between items-center">
-                  <span>Nationwide Courier:</span>
+                  <span><Tr>Nationwide Courier:</Tr></span>
                   <span className="font-bold text-stone-900">
                     {shippingFee === 0 ? (
                       <span className="text-leaf-700 bg-leaf-50 px-2 py-0.5 rounded-md font-bold">
-                        FREE
+                        <Tr>FREE</Tr>
                       </span>
                     ) : (
                       `Rs. ${shippingFee}`
@@ -980,7 +979,7 @@ export default function CheckoutView({ payments, shipping, rewards, orders }: Ch
 
                 <div className="flex justify-between items-baseline pt-3 border-t border-stone-200 text-base">
                   <span className="font-bold text-stone-900">
-                    Total Payable:
+                    <Tr>Total Payable:</Tr>
                   </span>
                   <span className="text-2xl font-display font-extrabold text-heading">
                     Rs. {grandTotal.toLocaleString()}
@@ -1010,7 +1009,7 @@ export default function CheckoutView({ payments, shipping, rewards, orders }: Ch
                 {isSubmitting ? (
                   <>
                     <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
-                    <span>Placing Your Order...</span>
+                    <span><Tr>Placing Your Order...</Tr></span>
                   </>
                 ) : (
                   <>

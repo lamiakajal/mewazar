@@ -27,6 +27,7 @@ import { useWishlist } from "@/context/WishlistContext";
 import { categoryByName } from "@/data/categories";
 import { useSettings } from "@/context/SettingsContext";
 import { formatPrice } from "@/lib/format";
+import Tr from "@/components/ui/Tr";
 
 interface ProductDetailViewProps {
   product: Product;
@@ -37,6 +38,7 @@ export default function ProductDetailView({
   product,
   relatedProducts,
 }: ProductDetailViewProps) {
+  const { tr } = useLocale();
   const { locale } = useLocale();
   const shown = productText(product, locale);
   const router = useRouter();
@@ -129,11 +131,11 @@ export default function ProductDetailView({
         {/* Breadcrumb Navigation */}
         <nav className="flex items-center gap-2 text-xs font-semibold text-stone-500 mb-8">
           <Link href="/" className="hover:text-gold-700 transition">
-            Home
+            <Tr>Home</Tr>
           </Link>
           <ChevronRight className="w-3.5 h-3.5 text-stone-400" />
           <Link href="/shop" className="hover:text-gold-700 transition">
-            Shop
+            <Tr>Shop</Tr>
           </Link>
           <ChevronRight className="w-3.5 h-3.5 text-stone-400" />
           <span className="text-stone-800 line-clamp-1">{shown.name}</span>
@@ -222,12 +224,12 @@ export default function ProductDetailView({
                     </span>
                   </div>
                 ) : (
-                  <span className="text-sm text-stone-600">No reviews yet</span>
+                  <span className="text-sm text-stone-600"><Tr>No reviews yet</Tr></span>
                 )}
 
                 {outOfStock ? (
                   <span className="text-xs font-bold text-rose-600 bg-rose-100 px-2.5 py-1 rounded-full">
-                    Out of stock
+                    <Tr>Out of stock</Tr>
                   </span>
                 ) : (
                   <span className="text-xs font-bold text-leaf-700 bg-leaf-50 px-2.5 py-1 rounded-full">
@@ -272,7 +274,7 @@ export default function ProductDetailView({
               <div className="space-y-2 pt-2">
                 <div className="flex justify-between items-center text-xs">
                   <span className="font-bold uppercase tracking-wider text-stone-700">
-                    Select Packaging Size:
+                    <Tr>Select Packaging Size:</Tr>
                   </span>
                   <span className="text-gold-800 font-semibold">
                     {activeVariant.weight} selected
@@ -302,7 +304,7 @@ export default function ProductDetailView({
               {/* Quantity Selector */}
               <div className="space-y-2 pt-2">
                 <span className="text-xs font-bold uppercase tracking-wider text-stone-700 block">
-                  Quantity:
+                  <Tr>Quantity:</Tr>
                 </span>
                 <div className="flex items-center gap-4">
                   <div className="flex items-center border border-stone-300 rounded-xl bg-surface shadow-2xs">
@@ -310,7 +312,7 @@ export default function ProductDetailView({
                       type="button"
                       onClick={handleQuantityDecrease}
                       className="p-2.5 text-stone-600 hover:text-stone-900 transition cursor-pointer"
-                      aria-label="Decrease quantity"
+                      aria-label={tr("Decrease quantity")}
                     >
                       <Minus className="w-4 h-4" />
                     </button>
@@ -321,7 +323,7 @@ export default function ProductDetailView({
                       type="button"
                       onClick={handleQuantityIncrease}
                       className="p-2.5 text-stone-600 hover:text-stone-900 transition cursor-pointer"
-                      aria-label="Increase quantity"
+                      aria-label={tr("Increase quantity")}
                     >
                       <Plus className="w-4 h-4" />
                     </button>
@@ -352,12 +354,12 @@ export default function ProductDetailView({
                   {isAdded ? (
                     <>
                       <Check className="w-4 h-4" />
-                      <span>Added to Basket</span>
+                      <span><Tr>Added to Basket</Tr></span>
                     </>
                   ) : (
                     <>
                       <ShoppingBag className="w-4 h-4" />
-                      <span>Add to Cart</span>
+                      <span><Tr>Add to Cart</Tr></span>
                     </>
                   )}
                 </button>
@@ -369,7 +371,7 @@ export default function ProductDetailView({
                   className="disabled:opacity-50 disabled:cursor-not-allowed py-3.5 px-6 bg-primary hover:bg-primary-hover text-white rounded-xl font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition cursor-pointer shadow-md hover:shadow-lg"
                 >
                   <Zap className="w-4 h-4 text-gold-300" />
-                  <span>Buy now</span>
+                  <span><Tr>Buy now</Tr></span>
                 </button>
               </div>
 
@@ -386,7 +388,7 @@ export default function ProductDetailView({
                 <div className="flex flex-col items-center gap-1.5 p-2 bg-stone-50 rounded-xl">
                   <Truck className="w-4 h-4 text-heading" />
                   <span className="text-[10px] font-bold text-stone-700">
-                    Nationwide Fast COD
+                    <Tr>Nationwide Fast COD</Tr>
                   </span>
                 </div>
                 <div className="flex flex-col items-center gap-1.5 p-2 bg-stone-50 rounded-xl">
@@ -406,10 +408,10 @@ export default function ProductDetailView({
             <div className="flex justify-between items-end mb-8 border-b border-stone-200 pb-4">
               <div>
                 <span className="text-xs font-bold uppercase tracking-wider text-gold-700">
-                  Recommended for you
+                  <Tr>Recommended for you</Tr>
                 </span>
                 <h2 className="text-2xl font-display font-bold text-stone-900 mt-1">
-                  You may also like
+                  <Tr>You may also like</Tr>
                 </h2>
               </div>
               <Link

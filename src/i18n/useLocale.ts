@@ -3,6 +3,7 @@
 import { useCallback, useSyncExternalStore } from "react";
 import { DEFAULT_LOCALE, LOCALES, LOCALE_STORAGE_KEY, isLocale, type Locale } from "./config";
 import { MESSAGES, type MessageKey } from "./messages";
+import { UI_UR } from "./ui-ur";
 
 // The active locale lives on <html lang> (set before first paint by the inline script in
 // layout.tsx), the same pattern as the theme. Pages stay statically cached because the
@@ -34,5 +35,7 @@ export function applyLocale(locale: Locale) {
 export function useLocale() {
   const locale = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
   const t = useCallback((key: MessageKey) => MESSAGES[locale][key] ?? MESSAGES[DEFAULT_LOCALE][key], [locale]);
-  return { locale, dir: LOCALES[locale].dir, t, setLocale: applyLocale };
+  // Fixed interface text keyed by its English wording; anything without a translation stays English
+  const tr = useCallback((text: string) => (locale === "ur" ? UI_UR[text] ?? text : text), [locale]);
+  return { locale, dir: LOCALES[locale].dir, t, tr, setLocale: applyLocale };
 }

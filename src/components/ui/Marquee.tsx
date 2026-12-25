@@ -1,5 +1,6 @@
 import React from "react";
 import HoneyDrip from "@/components/ui/HoneyDrip";
+import Tr from "@/components/ui/Tr";
 
 
 function Hex() {
@@ -70,8 +71,7 @@ export default function Marquee({
         <Row items={rowTwo} reverse />
       </div>
       <p className="sr-only">
-        Raw honey, mountain dry fruits, dates, saffron, ghee and tea with cash
-        on delivery across Pakistan.
+        <Tr>Raw honey, mountain dry fruits, dates, saffron, ghee and tea with cash on delivery across Pakistan.</Tr>
       </p>
     </section>
   );

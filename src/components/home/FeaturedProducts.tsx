@@ -5,6 +5,7 @@ import ProductCard from "@/components/product/ProductCard";
 import Reveal from "@/components/ui/Reveal";
 import AutoCarousel from "@/components/ui/AutoCarousel";
 import type { Product } from "@/types";
+import Tr from "@/components/ui/Tr";
 
 /** Best sellers grid followed by a swipeable row of new arrivals. */
 interface FeaturedProductsProps {
@@ -23,18 +24,17 @@ export default function FeaturedProducts({ bestSellers, newArrivals }: FeaturedP
                 id="best-sellers-heading"
                 className="font-display text-3xl font-extrabold tracking-tight text-heading sm:text-5xl"
               >
-                Best sellers this season
+                <Tr>Best sellers this season</Tr>
               </h2>
               <p className="mt-3 max-w-xl text-stone-600">
-                The jars, boxes and packs our customers reorder most. Pick a
-                pack size and add it in one tap.
+                <Tr>The jars, boxes and packs our customers reorder most. Pick a pack size and add it in one tap.</Tr>
               </p>
             </div>
             <Link
               href="/shop"
               className="group inline-flex items-center gap-1.5 self-start text-sm font-bold text-heading md:self-end"
             >
-              View all products
+              <Tr>View all products</Tr>
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </Link>
           </div>
@@ -57,10 +57,10 @@ export default function FeaturedProducts({ bestSellers, newArrivals }: FeaturedP
               id="new-arrivals-heading"
               className="font-display text-3xl font-extrabold tracking-tight text-heading sm:text-5xl"
             >
-              Just arrived
+              <Tr>Just arrived</Tr>
             </h2>
             <p className="hidden text-sm font-semibold text-stone-500 sm:block">
-              Keeps moving. Swipe or use the arrows.
+              <Tr>Keeps moving. Swipe or use the arrows.</Tr>
             </p>
           </div>
         </div>

@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { useCart } from "@/context/CartContext";
+import Tr from "@/components/ui/Tr";
 
 /**
  * The basket is a drawer, not a page. Visitors who type or bookmark /cart land
@@ -19,7 +20,7 @@ export default function OpenCartRedirect() {
 
   return (
     <p className="px-4 py-24 text-center text-base text-stone-600" role="status">
-      Opening your basket…
+      <Tr>Opening your basket…</Tr>
     </p>
   );
 }

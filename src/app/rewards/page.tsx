@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useSession } from "next-auth/react";
 import { Coins } from "lucide-react";
 import { formatPrice } from "@/lib/format";
+import Tr from "@/components/ui/Tr";
 
 interface Tx {
   _id: string;
@@ -40,10 +41,10 @@ export default function RewardsPage() {
     return (
       <div className="mx-auto max-w-md px-4 py-24 text-center">
         <Coins className="mx-auto h-12 w-12 text-gold-500" />
-        <h1 className="mt-4 font-display text-3xl font-extrabold text-heading">Reward coins</h1>
-        <p className="mt-2 text-stone-600">Sign in to see your coins and use them at checkout.</p>
+        <h1 className="mt-4 font-display text-3xl font-extrabold text-heading"><Tr>Reward coins</Tr></h1>
+        <p className="mt-2 text-stone-600"><Tr>Sign in to see your coins and use them at checkout.</Tr></p>
         <Link href="/login" className="mt-6 inline-block rounded-full bg-primary px-7 py-3 text-sm font-bold text-white">
-          Sign in
+          <Tr>Sign in</Tr>
         </Link>
       </div>
     );
@@ -51,18 +52,18 @@ export default function RewardsPage() {
 
   return (
     <div className="mx-auto max-w-2xl px-4 py-14 sm:py-20">
-      <h1 className="font-display text-4xl font-extrabold tracking-tight text-heading">Reward coins</h1>
+      <h1 className="font-display text-4xl font-extrabold tracking-tight text-heading"><Tr>Reward coins</Tr></h1>
 
       {!loaded ? (
         <div className="skeleton mt-8 h-40 rounded-3xl" />
       ) : !data || !data.enabled ? (
         <p className="mt-6 rounded-2xl border border-dashed border-stone-300 bg-surface p-8 text-center text-stone-500">
-          Reward coins are not running right now.
+          <Tr>Reward coins are not running right now.</Tr>
         </p>
       ) : (
         <>
           <div className="mt-8 rounded-3xl bg-linear-to-br from-brand-800 to-brand-950 p-8 text-white shadow-lift">
-            <p className="text-sm font-semibold text-white/70">Your balance</p>
+            <p className="text-sm font-semibold text-white/70"><Tr>Your balance</Tr></p>
             <p className="mt-1 flex items-center gap-3 font-display text-5xl font-extrabold">
               <Coins className="h-10 w-10 text-gold-400" /> {data.balance}
             </p>
@@ -77,9 +78,9 @@ export default function RewardsPage() {
             <li>Coins can cover up to {data.rules.maxRedeemPercent}% of an order. Switch them on at checkout.</li>
           </ul>
 
-          <h2 className="mb-3 mt-10 font-display text-xl font-bold text-stone-900">History</h2>
+          <h2 className="mb-3 mt-10 font-display text-xl font-bold text-stone-900"><Tr>History</Tr></h2>
           {data.history.length === 0 ? (
-            <p className="text-sm text-stone-500">No coin activity yet. Your first coins arrive after a delivered order.</p>
+            <p className="text-sm text-stone-500"><Tr>No coin activity yet. Your first coins arrive after a delivered order.</Tr></p>
           ) : (
             <ul className="divide-y divide-stone-100 rounded-2xl border border-stone-200 bg-surface">
               {data.history.map((tx) => (

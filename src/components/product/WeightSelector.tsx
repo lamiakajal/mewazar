@@ -3,6 +3,7 @@
 import React from "react";
 import { ProductVariant } from "@/types";
 import { formatPrice } from "@/lib/format";
+import { useLocale } from "@/i18n/useLocale";
 
 interface WeightSelectorProps {
   variants: ProductVariant[];
@@ -12,8 +13,9 @@ interface WeightSelectorProps {
 
 /** Reusable pack-size picker (radio-style buttons). */
 export default function WeightSelector({ variants, selectedIndex, onChange }: WeightSelectorProps) {
+  const { tr } = useLocale();
   return (
-    <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="Pack size">
+    <div className="flex flex-wrap gap-2" role="radiogroup" aria-label={tr("Pack size")}>
       {variants.map((v, i) => (
         <button
           key={v.weight}

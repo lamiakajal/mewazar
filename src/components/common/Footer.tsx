@@ -4,6 +4,7 @@ import { Mail, MapPin, Phone } from "lucide-react";
 import Logo from "@/components/ui/Logo";
 import { BRAND, whatsappLink } from "@/data/brand";
 import { getSettings } from "@/lib/settings";
+import Tr from "@/components/ui/Tr";
 
 const SUPPORT_LINKS = [
   { name: "About us", href: "/about" },
@@ -28,11 +29,10 @@ export default async function Footer() {
         <div className="mb-14 flex flex-col items-start justify-between gap-6 rounded-3xl bg-linear-to-r from-gold-500 to-glow-400 p-7 text-gold-ink sm:flex-row sm:items-center sm:p-9">
           <div>
             <h2 className="font-display text-2xl font-extrabold sm:text-3xl">
-              Planning a gift or a bulk order?
+              <Tr>Planning a gift or a bulk order?</Tr>
             </h2>
             <p className="mt-1 max-w-xl text-sm font-medium text-gold-ink/80">
-              Message us on WhatsApp for hampers, wedding favours and corporate
-              orders with custom packaging.
+              <Tr>Message us on WhatsApp for hampers, wedding favours and corporate orders with custom packaging.</Tr>
             </p>
           </div>
           <a
@@ -41,7 +41,7 @@ export default async function Footer() {
             rel="noopener noreferrer"
             className="shrink-0 rounded-full bg-brand-950 px-6 py-3 text-sm font-bold text-white transition hover:-translate-y-0.5 hover:bg-brand-900"
           >
-            Chat with us
+            <Tr>Chat with us</Tr>
           </a>
         </div>
 
@@ -54,7 +54,7 @@ export default async function Footer() {
               delivered to your door.
             </p>
             <p className="text-sm font-semibold text-glow-400">
-              Cash on Delivery and direct bank transfer
+              <Tr>Cash on Delivery and direct bank transfer</Tr>
             </p>
             {socialLinks.length > 0 && (
               <ul className="flex flex-wrap gap-2 pt-1" aria-label="Social media">
@@ -75,7 +75,7 @@ export default async function Footer() {
           </div>
 
           <div>
-            <h3 className="mb-4 font-display text-base font-bold text-white">Shop</h3>
+            <h3 className="mb-4 font-display text-base font-bold text-white"><Tr>Shop</Tr></h3>
             <ul className="grid grid-cols-2 gap-x-4 gap-y-2.5 text-sm lg:grid-cols-1">
               {CATEGORIES.map((cat) => (
                 <li key={cat.slug}>
@@ -83,7 +83,7 @@ export default async function Footer() {
                     href={`/shop?cat=${cat.slug}`}
                     className="transition hover:text-glow-400"
                   >
-                    {cat.label}
+                    <Tr>{cat.label}</Tr>
                   </Link>
                 </li>
               ))}
@@ -91,12 +91,12 @@ export default async function Footer() {
           </div>
 
           <div>
-            <h3 className="mb-4 font-display text-base font-bold text-white">Support</h3>
+            <h3 className="mb-4 font-display text-base font-bold text-white"><Tr>Support</Tr></h3>
             <ul className="space-y-2.5 text-sm">
               {SUPPORT_LINKS.map((link) => (
                 <li key={link.name}>
                   <Link href={link.href} className="transition hover:text-glow-400">
-                    {link.name}
+                    <Tr>{link.name}</Tr>
                   </Link>
                 </li>
               ))}
@@ -104,7 +104,7 @@ export default async function Footer() {
           </div>
 
           <div>
-            <h3 className="mb-4 font-display text-base font-bold text-white">Get in touch</h3>
+            <h3 className="mb-4 font-display text-base font-bold text-white"><Tr>Get in touch</Tr></h3>
             <ul className="space-y-3 text-sm">
               <li className="flex items-start gap-2.5">
                 <Phone className="mt-0.5 h-4 w-4 shrink-0 text-glow-400" />
@@ -132,12 +132,12 @@ export default async function Footer() {
           </p>
           <p className="flex items-center gap-4">
             <Link href="/privacy-policy" className="transition hover:text-glow-400">
-              Privacy
+              <Tr>Privacy</Tr>
             </Link>
             <Link href="/terms" className="transition hover:text-glow-400">
-              Terms
+              <Tr>Terms</Tr>
             </Link>
-            <span>Secure checkout</span>
+            <span><Tr>Secure checkout</Tr></span>
           </p>
         </div>
       </div>

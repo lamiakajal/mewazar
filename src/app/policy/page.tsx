@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import PolicyShell from "@/components/common/PolicyShell";
 import { whatsappLink } from "@/data/brand";
 import { getSettings } from "@/lib/settings";
+import Tr from "@/components/ui/Tr";
 
 export const metadata: Metadata = {
   title: "FAQ and policies",
@@ -16,16 +17,16 @@ export default async function PolicyPage() {
   return (
     <PolicyShell title="FAQ and policies" intro="Quick answers, and links to the full policies.">
       <section>
-        <h2>Policies</h2>
+        <h2><Tr>Policies</Tr></h2>
         <ul>
-          <li><Link href="/delivery-policy" className="font-bold text-heading underline">Delivery policy</Link></li>
-          <li><Link href="/return-policy" className="font-bold text-heading underline">Return and refund policy</Link></li>
-          <li><Link href="/privacy-policy" className="font-bold text-heading underline">Privacy policy</Link></li>
-          <li><Link href="/terms" className="font-bold text-heading underline">Terms and conditions</Link></li>
+          <li><Link href="/delivery-policy" className="font-bold text-heading underline"><Tr>Delivery policy</Tr></Link></li>
+          <li><Link href="/return-policy" className="font-bold text-heading underline"><Tr>Return and refund policy</Tr></Link></li>
+          <li><Link href="/privacy-policy" className="font-bold text-heading underline"><Tr>Privacy policy</Tr></Link></li>
+          <li><Link href="/terms" className="font-bold text-heading underline"><Tr>Terms and conditions</Tr></Link></li>
         </ul>
       </section>
       <section>
-        <h2>Frequently asked questions</h2>
+        <h2><Tr>Frequently asked questions</Tr></h2>
         <div className="divide-y divide-stone-200 rounded-2xl border border-stone-200 bg-surface">
           {FAQ.map((item) => (
             <details key={item.q} className="group p-5">
@@ -41,7 +42,7 @@ export default async function PolicyPage() {
       <p>
         Still need help?{" "}
         <a href={whatsappLink(undefined, contact.whatsapp)} target="_blank" rel="noopener noreferrer" className="font-bold text-heading underline underline-offset-2">
-          Message us on WhatsApp
+          <Tr>Message us on WhatsApp</Tr>
         </a>
         .
       </p>

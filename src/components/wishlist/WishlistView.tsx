@@ -15,10 +15,13 @@ import {
 import { useCart } from "@/context/CartContext";
 import { useWishlist } from "@/context/WishlistContext";
 import { Product } from "@/types";
+import Tr from "@/components/ui/Tr";
+import { useLocale } from "@/i18n/useLocale";
 
 const emptySubscribe = () => () => {};
 
 export default function WishlistView() {
+  const { tr } = useLocale();
   const { addToCart } = useCart();
   const { wishlist, removeFromWishlist } = useWishlist();
 
@@ -66,14 +69,14 @@ export default function WishlistView() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-12">
         {/* Breadcrumb Navigation */}
         <nav
-          aria-label="Breadcrumb"
+          aria-label={tr("Breadcrumb")}
           className="flex items-center gap-2 text-xs font-semibold text-stone-500"
         >
           <Link href="/" className="hover:text-gold-700 transition-colors">
-            Home
+            <Tr>Home</Tr>
           </Link>
           <ChevronRight className="w-3.5 h-3.5 text-stone-400 shrink-0" />
-          <span className="text-stone-800">My Saved Harvest</span>
+          <span className="text-stone-800"><Tr>My Saved Harvest</Tr></span>
         </nav>
 
         {/* Temporary Notification Toast */}
@@ -89,10 +92,10 @@ export default function WishlistView() {
           <div>
             <div className="inline-flex items-center gap-1.5 text-xs font-bold text-gold-700 uppercase tracking-widest mb-1.5">
               <Sparkles className="w-3.5 h-3.5" />
-              <span>Personal Collection</span>
+              <span><Tr>Personal Collection</Tr></span>
             </div>
             <h1 className="text-2xl sm:text-4xl font-display font-extrabold text-stone-900">
-              My Saved Wishlist
+              <Tr>My Saved Wishlist</Tr>
             </h1>
           </div>
           <span className="text-xs font-bold text-stone-500">
@@ -107,18 +110,17 @@ export default function WishlistView() {
               <Heart className="w-7 h-7" />
             </div>
             <h2 className="text-xl font-display font-bold text-stone-800">
-              Your Wishlist is Empty
+              <Tr>Your Wishlist is Empty</Tr>
             </h2>
             <p className="text-xs text-stone-500 leading-relaxed">
-              Explore our fresh Gilgit dry fruits and authentic raw Sidr honey
-              to save your family favorites for later.
+              <Tr>Explore our fresh Gilgit dry fruits and authentic raw Sidr honey to save your family favorites for later.</Tr>
             </p>
             <div className="pt-2">
               <Link
                 href="/shop"
                 className="inline-flex items-center gap-2 px-6 py-3 bg-primary hover:bg-primary-hover text-white rounded-xl text-xs font-bold uppercase tracking-wider transition-colors shadow-xs"
               >
-                <span>Browse Organic Catalog</span>
+                <span><Tr>Browse Organic Catalog</Tr></span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>
@@ -151,7 +153,7 @@ export default function WishlistView() {
                       <button
                         type="button"
                         onClick={() => removeFromWishlist(product.id)}
-                        title="Remove from Wishlist"
+                        title={tr("Remove from Wishlist")}
                         className="absolute top-3 end-3 p-2 rounded-full bg-surface/90 text-stone-400 hover:text-red-500 hover:bg-surface shadow-xs transition cursor-pointer"
                       >
                         <Trash2 className="w-4 h-4" />
@@ -192,12 +194,12 @@ export default function WishlistView() {
                       className="flex-1 py-3 bg-primary hover:bg-primary-hover text-white rounded-xl text-xs font-bold uppercase tracking-wider transition flex items-center justify-center gap-2 cursor-pointer shadow-xs"
                     >
                       <ShoppingBag className="w-4 h-4" />
-                      <span>Move to Cart</span>
+                      <span><Tr>Move to Cart</Tr></span>
                     </button>
                     <Link
                       href={`/product/${product.slug || product.id}`}
                       className="p-3 bg-stone-100 hover:bg-stone-200 text-stone-700 rounded-xl transition cursor-pointer flex items-center justify-center"
-                      title="View Details"
+                      title={tr("View Details")}
                     >
                       <ArrowRight className="w-4 h-4" />
                     </Link>

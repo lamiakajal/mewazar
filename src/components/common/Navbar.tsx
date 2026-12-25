@@ -32,6 +32,7 @@ import { useSettings } from "@/context/SettingsContext";
 import { queueToast } from "@/context/ToastContext";
 import { whatsappLink } from "@/data/brand";
 import { formatPrice } from "@/lib/format";
+import Tr from "@/components/ui/Tr";
 
 interface Suggestion {
   id: string;
@@ -67,6 +68,7 @@ const NAV_LABEL_KEYS: Record<string, MessageKey> = {
 };
 
 export default function Navbar() {
+  const { tr } = useLocale();
   const { t } = useLocale();
   const label = (name: string) => (NAV_LABEL_KEYS[name] ? t(NAV_LABEL_KEYS[name]) : name);
   const router = useRouter();
@@ -188,7 +190,7 @@ export default function Navbar() {
         href="#main"
         className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-70 focus:rounded-lg focus:bg-gold-500 focus:px-4 focus:py-2 focus:font-bold focus:text-gold-ink"
       >
-        Skip to content
+        <Tr>Skip to content</Tr>
       </a>
 
       {/* Top info bar */}
@@ -206,8 +208,8 @@ export default function Navbar() {
               )
             ) : (
               <span>
-                Free delivery over <strong>{formatPrice(shipping.freeThreshold)}</strong>
-                <span className="hidden sm:inline"> with Cash on Delivery nationwide</span>
+                <Tr>Free delivery over</Tr> <strong>{formatPrice(shipping.freeThreshold)}</strong>
+                <span className="hidden sm:inline"> <Tr>with Cash on Delivery nationwide</Tr></span>
               </span>
             )}
           </p>
@@ -240,7 +242,7 @@ export default function Navbar() {
           </Link>
 
           {/* Desktop navigation */}
-          <nav className="hidden items-center gap-1 lg:flex" aria-label="Main">
+          <nav className="hidden items-center gap-1 lg:flex" aria-label={tr("Main")}>
             {NAV_LINKS.map((link) => (
               <div key={link.name} className="group relative">
                 <Link
@@ -284,10 +286,10 @@ export default function Navbar() {
                           />
                           <span className="min-w-0">
                             <span className="block text-sm font-bold text-stone-800 group-hover/item:text-heading">
-                              {cat.label}
+                              <Tr>{cat.label}</Tr>
                             </span>
                             <span className="block truncate text-[11px] text-stone-500">
-                              {cat.blurb}
+                              <Tr>{cat.blurb}</Tr>
                             </span>
                           </span>
                         </Link>
@@ -304,7 +306,7 @@ export default function Navbar() {
             <button
               type="button"
               onClick={() => setSearchOpen((v) => !v)}
-              aria-label="Search products"
+              aria-label={tr("Search products")}
               aria-expanded={searchOpen}
               className={`grid h-10 w-10 place-items-center rounded-full transition cursor-pointer ${
                 searchOpen
@@ -357,7 +359,7 @@ export default function Navbar() {
                 <button
                   type="button"
                   onClick={() => setUserMenuOpen((v) => !v)}
-                  aria-label="Account menu"
+                  aria-label={tr("Account menu")}
                   aria-expanded={userMenuOpen}
                   className="grid h-9 w-9 place-items-center overflow-hidden rounded-full bg-primary text-xs font-bold text-white ring-2 ring-transparent transition hover:ring-gold-500 cursor-pointer"
                 >
@@ -396,7 +398,7 @@ export default function Navbar() {
                       className="flex items-center gap-2.5 px-4 py-2.5 text-sm font-medium text-stone-700 transition hover:bg-stone-50"
                     >
                       <UserIcon className="h-4 w-4 text-gold-600" />
-                      My account
+                      <Tr>My account</Tr>
                     </Link>
                     {rewards.enabled && (
                       <Link
@@ -405,7 +407,7 @@ export default function Navbar() {
                         className="flex items-center gap-2.5 px-4 py-2.5 text-sm font-medium text-stone-700 transition hover:bg-stone-50"
                       >
                         <Coins className="h-4 w-4 text-gold-600" />
-                        Reward coins
+                        <Tr>Reward coins</Tr>
                       </Link>
                     )}
                     <Link
@@ -414,7 +416,7 @@ export default function Navbar() {
                       className="flex items-center gap-2.5 px-4 py-2.5 text-sm font-medium text-stone-700 transition hover:bg-stone-50"
                     >
                       <Package className="h-4 w-4 text-gold-600" />
-                      My orders
+                      <Tr>My orders</Tr>
                     </Link>
                     <button
                       type="button"
@@ -426,7 +428,7 @@ export default function Navbar() {
                       className="flex w-full items-center gap-2.5 px-4 py-2.5 text-start text-sm font-medium text-rose-600 transition hover:bg-rose-50 cursor-pointer"
                     >
                       <LogOut className="h-4 w-4" />
-                      Sign out
+                      <Tr>Sign out</Tr>
                     </button>
                   </div>
                 )}
@@ -437,14 +439,14 @@ export default function Navbar() {
                 className="ms-1 hidden items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-sm font-bold text-white transition hover:bg-primary-hover sm:inline-flex"
               >
                 <UserIcon className="h-4 w-4" />
-                Sign in
+                <Tr>Sign in</Tr>
               </Link>
             )}
 
             <button
               type="button"
               onClick={() => setMobileOpen(true)}
-              aria-label="Open menu"
+              aria-label={tr("Open menu")}
               className="grid h-10 w-10 place-items-center rounded-full text-stone-700 transition hover:bg-stone-100 lg:hidden cursor-pointer"
             >
               <Menu className="h-6 w-6" />
@@ -462,16 +464,16 @@ export default function Navbar() {
                   type="search"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
-                  placeholder="Search honey, almonds, dates, saffron, ghee..."
+                  placeholder={tr("Search honey, almonds, dates, saffron, ghee...")}
                   className="w-full rounded-2xl border border-stone-300 bg-stone-50 py-3.5 ps-12 pe-28 text-sm text-stone-800 placeholder:text-stone-400 focus:border-gold-500 focus:outline-none focus:ring-2 focus:ring-gold-500/40"
                   autoFocus
-                  aria-label="Search products"
+                  aria-label={tr("Search products")}
                 />
                 <button
                   type="submit"
                   className="absolute end-2 top-1/2 -translate-y-1/2 rounded-xl bg-primary px-4 py-2 text-sm font-bold text-white transition hover:bg-primary-hover cursor-pointer"
                 >
-                  Search
+                  <Tr>Search</Tr>
                 </button>
               </div>
 
@@ -516,7 +518,7 @@ export default function Navbar() {
                       onClick={closeAll}
                       className="rounded-full border border-stone-200 px-3 py-1.5 text-xs font-semibold text-stone-600 transition hover:border-gold-500 hover:text-heading"
                     >
-                      {cat.label}
+                      <Tr>{cat.label}</Tr>
                     </Link>
                   ))}
                 </div>
@@ -528,10 +530,10 @@ export default function Navbar() {
 
       {/* Mobile drawer */}
       {mobileOpen && (
-        <div className="fixed inset-0 z-9998 lg:hidden" role="dialog" aria-modal="true" aria-label="Menu">
+        <div className="fixed inset-0 z-9998 lg:hidden" role="dialog" aria-modal="true" aria-label={tr("Menu")}>
           <button
             type="button"
-            aria-label="Close menu"
+            aria-label={tr("Close menu")}
             onClick={() => setMobileOpen(false)}
             className="animate-fade-in absolute inset-0 bg-brand-950/60 backdrop-blur-sm cursor-pointer"
           />
@@ -541,7 +543,7 @@ export default function Navbar() {
               <button
                 type="button"
                 onClick={() => setMobileOpen(false)}
-                aria-label="Close menu"
+                aria-label={tr("Close menu")}
                 className="grid h-10 w-10 place-items-center rounded-full text-stone-600 hover:bg-stone-100 cursor-pointer"
               >
                 <X className="h-6 w-6" />
@@ -575,7 +577,7 @@ export default function Navbar() {
                 ))}
               </ul>
 
-              <p className="mb-2 mt-6 px-3 text-xs font-bold text-stone-500">Shop by category</p>
+              <p className="mb-2 mt-6 px-3 text-xs font-bold text-stone-500"><Tr>Shop by category</Tr></p>
               <ul className="grid grid-cols-2 gap-2">
                 {CATEGORIES.map((cat) => (
                   <li key={cat.slug}>
@@ -588,7 +590,7 @@ export default function Navbar() {
                         className="hex h-5 w-4.5 shrink-0"
                         style={{ background: `linear-gradient(160deg, ${cat.from}, ${cat.to})` }}
                       />
-                      <span className="truncate">{cat.label}</span>
+                      <span className="truncate"><Tr>{cat.label}</Tr></span>
                     </Link>
                   </li>
                 ))}
@@ -602,7 +604,7 @@ export default function Navbar() {
                 className="flex items-center justify-between rounded-xl px-3 py-2.5 text-sm font-semibold text-stone-700 hover:bg-stone-50"
               >
                 <span className="flex items-center gap-2">
-                  <Heart className="h-4 w-4 text-rose-500" /> Wishlist
+                  <Heart className="h-4 w-4 text-rose-500" /> <Tr>Wishlist</Tr>
                 </span>
                 {wishlistCount > 0 && (
                   <span className="rounded-full bg-rose-100 px-2 py-0.5 text-xs font-bold text-rose-600">
@@ -618,7 +620,7 @@ export default function Navbar() {
                     onClick={closeAll}
                     className="flex items-center gap-2 rounded-xl px-3 py-2.5 text-sm font-semibold text-stone-700 hover:bg-stone-50"
                   >
-                    <UserIcon className="h-4 w-4 text-gold-600" /> My account
+                    <UserIcon className="h-4 w-4 text-gold-600" /> <Tr>My account</Tr>
                   </Link>
                   {rewards.enabled && (
                     <Link
@@ -626,7 +628,7 @@ export default function Navbar() {
                       onClick={closeAll}
                       className="flex items-center gap-2 rounded-xl px-3 py-2.5 text-sm font-semibold text-stone-700 hover:bg-stone-50"
                     >
-                      <Coins className="h-4 w-4 text-gold-600" /> Reward coins
+                      <Coins className="h-4 w-4 text-gold-600" /> <Tr>Reward coins</Tr>
                     </Link>
                   )}
                   <Link
@@ -634,7 +636,7 @@ export default function Navbar() {
                     onClick={closeAll}
                     className="flex items-center gap-2 rounded-xl px-3 py-2.5 text-sm font-semibold text-stone-700 hover:bg-stone-50"
                   >
-                    <Package className="h-4 w-4 text-gold-600" /> My orders
+                    <Package className="h-4 w-4 text-gold-600" /> <Tr>My orders</Tr>
                   </Link>
                   <button
                     type="button"
@@ -645,7 +647,7 @@ export default function Navbar() {
                     }}
                     className="flex w-full items-center gap-2 rounded-xl px-3 py-2.5 text-start text-sm font-semibold text-rose-600 hover:bg-rose-50 cursor-pointer"
                   >
-                    <LogOut className="h-4 w-4" /> Sign out
+                    <LogOut className="h-4 w-4" /> <Tr>Sign out</Tr>
                   </button>
                 </>
               ) : (
@@ -654,7 +656,7 @@ export default function Navbar() {
                   onClick={closeAll}
                   className="flex items-center justify-center gap-2 rounded-xl bg-primary py-3 text-sm font-bold text-white"
                 >
-                  <UserIcon className="h-4 w-4" /> Sign in or create account
+                  <UserIcon className="h-4 w-4" /> <Tr>Sign in or create account</Tr>
                 </Link>
               )}
 
@@ -664,7 +666,7 @@ export default function Navbar() {
                 rel="noopener noreferrer"
                 className="flex items-center justify-center gap-2 rounded-xl bg-[#25D366] py-3 text-sm font-bold text-[#0b2e13]"
               >
-                Order on WhatsApp <ArrowRight className="h-4 w-4" />
+                <Tr>Order on WhatsApp</Tr> <ArrowRight className="h-4 w-4" />
               </a>
             </div>
           </div>

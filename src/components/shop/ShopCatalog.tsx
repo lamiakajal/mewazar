@@ -9,6 +9,8 @@ import { categoryBySlug } from "@/data/categories";
 import { useSettings } from "@/context/SettingsContext";
 import { formatPrice, lowestPrice } from "@/lib/format";
 import { Product } from "@/types";
+import Tr from "@/components/ui/Tr";
+import { useLocale } from "@/i18n/useLocale";
 
 type SortKey = "featured" | "price-asc" | "price-desc" | "rating";
 
@@ -42,6 +44,7 @@ function ProductGrid({ products }: { products: Product[] }) {
 }
 
 export default function ShopCatalog({ products: allProducts }: { products: Product[] }) {
+  const { tr } = useLocale();
   const searchParams = useSearchParams();
 
   // Round the slider ceiling up to the next 500 so every product is reachable.
@@ -114,7 +117,7 @@ export default function ShopCatalog({ products: allProducts }: { products: Produ
               Results for &ldquo;{searchQuery}&rdquo;
               <Link
                 href={activeCategory ? `/shop?cat=${activeCategory.slug}` : "/shop"}
-                aria-label="Clear search"
+                aria-label={tr("Clear search")}
                 className="grid h-5 w-5 place-items-center rounded-full bg-gold-200 hover:bg-gold-300"
               >
                 <X className="h-3 w-3" />
@@ -125,7 +128,7 @@ export default function ShopCatalog({ products: allProducts }: { products: Produ
 
         {/* Category chips */}
         <nav
-          aria-label="Categories"
+          aria-label={tr("Categories")}
           className="-mx-4 mb-6 flex gap-2 overflow-x-auto px-4 pb-2 sm:mx-0 sm:flex-wrap sm:px-0"
         >
           {[{ slug: "all", label: "All products" }, ...(allProducts.some((p) => p.variants.some((v) => v.comparePrice && v.comparePrice > v.price)) ? [{ slug: "sale", label: "On sale" }] : []), ...CATEGORIES].map((cat) => {
@@ -141,7 +144,7 @@ export default function ShopCatalog({ products: allProducts }: { products: Produ
                     : "border-stone-200 bg-surface text-stone-700 hover:border-gold-500 hover:text-heading"
                 }`}
               >
-                {cat.label}
+                <Tr>{cat.label}</Tr>
               </Link>
             );
           })}
@@ -150,14 +153,14 @@ export default function ShopCatalog({ products: allProducts }: { products: Produ
         {/* Toolbar */}
         <div className="mb-8 flex flex-col gap-4 rounded-2xl border border-stone-200/80 bg-surface p-4 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-sm text-stone-600">
-            Showing <strong className="text-stone-900">{filtered.length}</strong>{" "}
+            <Tr>Showing</Tr> <strong className="text-stone-900">{filtered.length}</strong>{" "}
             {filtered.length === 1 ? "product" : "products"}
           </p>
 
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6">
             <label className="flex items-center gap-3 text-sm text-stone-600">
               <span className="shrink-0 font-semibold">
-                Up to <strong className="text-heading">{formatPrice(maxPrice)}</strong>
+                <Tr>Up to</Tr> <strong className="text-heading">{formatPrice(maxPrice)}</strong>
               </span>
               <input
                 type="range"
@@ -166,23 +169,23 @@ export default function ShopCatalog({ products: allProducts }: { products: Produ
                 step={250}
                 value={maxPrice}
                 onChange={(e) => setMaxPrice(Number(e.target.value))}
-                aria-label="Maximum starting price"
+                aria-label={tr("Maximum starting price")}
                 className="w-full min-w-40 accent-primary cursor-pointer sm:w-48"
               />
             </label>
 
             <label className="flex items-center gap-2 text-sm text-stone-600">
               <ArrowUpDown className="h-4 w-4 text-stone-400" />
-              <span className="sr-only sm:not-sr-only">Sort</span>
+              <span className="sr-only sm:not-sr-only"><Tr>Sort</Tr></span>
               <select
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value as SortKey)}
                 className="rounded-xl border border-stone-200 bg-stone-50 px-3 py-2 text-sm font-semibold text-stone-800 focus:border-gold-500 focus:outline-none focus:ring-2 focus:ring-gold-500/40 cursor-pointer"
               >
-                <option value="featured">Featured</option>
-                <option value="price-asc">Price: low to high</option>
-                <option value="price-desc">Price: high to low</option>
-                <option value="rating">Highest rated</option>
+                <option value="featured">{tr("Featured")}</option>
+                <option value="price-asc">{tr("Price: low to high")}</option>
+                <option value="price-desc">{tr("Price: high to low")}</option>
+                <option value="rating">{tr("Highest rated")}</option>
               </select>
             </label>
           </div>
@@ -193,10 +196,10 @@ export default function ShopCatalog({ products: allProducts }: { products: Produ
           <div className="rounded-3xl border border-dashed border-stone-300 bg-surface px-6 py-16 text-center">
             <PackageSearch className="mx-auto h-12 w-12 text-stone-400" />
             <h2 className="mt-4 font-display text-xl font-bold text-stone-800">
-              No products match these filters
+              <Tr>No products match these filters</Tr>
             </h2>
             <p className="mx-auto mt-2 max-w-sm text-sm text-stone-500">
-              Try a higher price limit, another category, or a different search word.
+              <Tr>Try a higher price limit, another category, or a different search word.</Tr>
             </p>
             <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
               <button
@@ -204,13 +207,13 @@ export default function ShopCatalog({ products: allProducts }: { products: Produ
                 onClick={() => setMaxPrice(null)}
                 className="rounded-full border border-stone-300 px-5 py-2.5 text-sm font-bold text-stone-700 hover:border-gold-500 cursor-pointer"
               >
-                Reset price
+                <Tr>Reset price</Tr>
               </button>
               <Link
                 href="/shop"
                 className="rounded-full bg-primary px-5 py-2.5 text-sm font-bold text-white hover:bg-primary-hover"
               >
-                Show all products
+                <Tr>Show all products</Tr>
               </Link>
             </div>
           </div>

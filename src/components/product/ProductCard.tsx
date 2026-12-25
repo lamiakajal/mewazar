@@ -13,6 +13,7 @@ import { formatPrice } from "@/lib/format";
 import { Product } from "@/types";
 import { useLocale } from "@/i18n/useLocale";
 import { productText } from "@/i18n/localize";
+import Tr from "@/components/ui/Tr";
 
 interface ProductCardProps {
   product: Product;
@@ -23,6 +24,7 @@ interface ProductCardProps {
 const emptySubscribe = () => () => {};
 
 export default function ProductCard({ product, priority = false }: ProductCardProps) {
+  const { tr } = useLocale();
   const { locale } = useLocale();
   const shown = productText(product, locale);
   const [variantIndex, setVariantIndex] = useState(0);
@@ -97,7 +99,7 @@ export default function ProductCard({ product, priority = false }: ProductCardPr
           )}
           {product.isNew && (
             <span className="rounded-full bg-leaf-500 px-2.5 py-1 text-[11px] font-bold text-white">
-              New
+              <Tr>New</Tr>
             </span>
           )}
         </div>
@@ -122,7 +124,7 @@ export default function ProductCard({ product, priority = false }: ProductCardPr
 
         {outOfStock && (
           <div className="absolute inset-0 grid place-items-center bg-stone-900/50 text-sm font-bold text-white">
-            Out of stock
+            <Tr>Out of stock</Tr>
           </div>
         )}
       </div>
@@ -150,7 +152,7 @@ export default function ProductCard({ product, priority = false }: ProductCardPr
           </h3>
         </Link>
 
-        <div className="flex flex-wrap gap-1.5" role="group" aria-label="Pack size">
+        <div className="flex flex-wrap gap-1.5" role="group" aria-label={tr("Pack size")}>
           {product.variants.map((v, i) => (
             <button
               key={v.weight}
@@ -190,11 +192,11 @@ export default function ProductCard({ product, priority = false }: ProductCardPr
           >
             {isAdded ? (
               <>
-                <Check className="h-4 w-4" /> Added
+                <Check className="h-4 w-4" /> <Tr>Added</Tr>
               </>
             ) : (
               <>
-                <ShoppingBag className="h-4 w-4" /> Add
+                <ShoppingBag className="h-4 w-4" /> <Tr>Add</Tr>
               </>
             )}
           </button>

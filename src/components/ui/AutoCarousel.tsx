@@ -2,6 +2,7 @@
 
 import React, { useCallback, useEffect, useRef } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import { useLocale } from "@/i18n/useLocale";
 
 interface AutoCarouselProps {
   children: React.ReactNode;
@@ -24,6 +25,7 @@ interface AutoCarouselProps {
  * It stays swipeable and keyboard friendly, and stands still for people who prefer reduced motion.
  */
 export default function AutoCarousel({ children, intervalMs = 2500, className = "", label, loop = false, pauseOnHover = true }: AutoCarouselProps) {
+  const { tr } = useLocale();
   const rowRef = useRef<HTMLDivElement>(null);
   const paused = useRef(false);
   const resumeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -123,10 +125,10 @@ export default function AutoCarousel({ children, intervalMs = 2500, className = 
           ))}
       </div>
 
-      <button type="button" onClick={() => step(-1)} aria-label="Previous" className={`${arrow} start-2`}>
+      <button type="button" onClick={() => step(-1)} aria-label={tr("Previous")} className={`${arrow} start-2`}>
         <ChevronLeft className="h-5 w-5" />
       </button>
-      <button type="button" onClick={() => step(1)} aria-label="Next" className={`${arrow} end-2`}>
+      <button type="button" onClick={() => step(1)} aria-label={tr("Next")} className={`${arrow} end-2`}>
         <ChevronRight className="h-5 w-5" />
       </button>
     </div>

@@ -5,6 +5,7 @@ import GiftBoxOpening from "@/components/ui/GiftBoxOpening";
 import FloatingHexes from "@/components/ui/FloatingHexes";
 import { getSettings } from "@/lib/settings";
 import { formatPrice } from "@/lib/format";
+import Tr from "@/components/ui/Tr";
 
 /** Promo banner. The text and the featured coupon are edited in /admin/settings. */
 export default async function PromoBanner() {
@@ -52,7 +53,7 @@ export default async function PromoBanner() {
               href="/shop?cat=gift-boxes"
               className="group inline-flex items-center gap-2 rounded-full bg-gold-500 px-7 py-3.5 text-sm font-bold text-gold-ink transition hover:-translate-y-0.5 hover:bg-gold-400"
             >
-              Shop gift boxes
+              <Tr>Shop gift boxes</Tr>
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </Link>
           </div>
