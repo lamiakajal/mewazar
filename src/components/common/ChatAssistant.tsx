@@ -4,6 +4,7 @@ import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { MessageCircle, Send, X } from "lucide-react";
 import { useLocale } from "@/i18n/useLocale";
+import Tr from "@/components/ui/Tr";
 
 interface Msg {
   role: "user" | "model";
@@ -140,7 +141,7 @@ export default function ChatAssistant() {
             {busy && <p className="text-stone-600">{t("chat.thinking")}</p>}
             {error && (
               <p role="alert" className="text-red-600">
-                {error}
+                <Tr>{error}</Tr>
               </p>
             )}
             <div ref={endRef} />

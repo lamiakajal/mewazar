@@ -154,7 +154,7 @@ export default function ProductDetailView({
                 sizes="(max-width: 1024px) 100vw, 50vw"
               />
               <span className="absolute top-4 start-4 bg-surface/95 backdrop-blur-xs text-heading text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider shadow-xs">
-                {product.category}
+                <Tr>{product.category}</Tr>
               </span>
 
               {/* Wishlist Button */}

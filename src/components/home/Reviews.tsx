@@ -88,8 +88,8 @@ export default async function Reviews() {
                 <Icon className="h-6 w-6" />
               </span>
               <div>
-                <h3 className="font-display text-base font-bold text-stone-900">{title}</h3>
-                <p className="mt-1 text-sm leading-relaxed text-stone-600">{description}</p>
+                <h3 className="font-display text-base font-bold text-stone-900"><Tr>{title}</Tr></h3>
+                <p className="mt-1 text-sm leading-relaxed text-stone-600"><Tr>{description}</Tr></p>
               </div>
             </div>
           ))}

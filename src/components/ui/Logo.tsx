@@ -1,5 +1,6 @@
 import React from "react";
 import { BRAND } from "@/data/brand";
+import Tr from "@/components/ui/Tr";
 
 interface LogoMarkProps {
   className?: string;
@@ -93,7 +94,7 @@ export default function Logo({
               inverted ? "text-white/60" : "text-stone-500"
             }`}
           >
-            {tagline}
+            <Tr>{tagline}</Tr>
           </span>
         )}
       </span>

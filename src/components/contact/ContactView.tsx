@@ -331,7 +331,7 @@ export default function ContactView() {
                 <input tabIndex={-1} autoComplete="off" aria-hidden="true" name="website" value={honeypot} onChange={(e) => setHoneypot(e.target.value)} className="hidden" />
                 {submitError && (
                   <p role="alert" className="rounded-xl bg-rose-50 px-4 py-3 text-xs font-semibold text-rose-700">
-                    {submitError}
+                    <Tr>{submitError}</Tr>
                   </p>
                 )}
               </form>

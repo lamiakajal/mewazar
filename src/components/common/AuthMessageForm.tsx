@@ -71,7 +71,7 @@ export default function AuthMessageForm({
       {mode === "reset" && (
         <input type="password" required minLength={6} value={password} onChange={(e) => setPassword(e.target.value)} className={inputClass} placeholder={tr("New password (at least 6 characters)")} autoComplete="new-password" />
       )}
-      {error && <p role="alert" className="text-sm font-semibold text-rose-600">{error}</p>}
+      {error && <p role="alert" className="text-sm font-semibold text-rose-600"><Tr>{error}</Tr></p>}
       <button type="submit" disabled={busy} className="w-full rounded-full bg-primary py-3.5 text-sm font-bold text-white transition hover:bg-primary-hover disabled:opacity-60 cursor-pointer">
         {busy ? "Please wait..." : mode === "forgot" ? "Send reset link" : "Change password"}
       </button>

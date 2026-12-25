@@ -90,7 +90,7 @@ export default function ProductCard({ product, priority = false }: ProductCardPr
 
         <div className="pointer-events-none absolute start-3 top-3 flex flex-col items-start gap-1.5">
           <span className="rounded-full bg-surface/90 px-2.5 py-1 text-[11px] font-bold text-heading shadow-xs backdrop-blur">
-            {product.category}
+            <Tr>{product.category}</Tr>
           </span>
           {onSale && (
             <span className="rounded-full bg-rose-500 px-2.5 py-1 text-[11px] font-bold text-white">

@@ -50,8 +50,8 @@ export default function HowItWorks() {
                 <span className="hex relative z-10 grid h-16 w-[3.6rem] place-items-center bg-linear-to-br from-gold-300 to-gold-500 font-display text-2xl font-extrabold text-gold-ink">
                   {i + 1}
                 </span>
-                <h3 className="mt-5 font-display text-lg font-bold text-stone-900">{step.title}</h3>
-                <p className="mt-2 max-w-[16rem] text-sm leading-relaxed text-stone-600">{step.text}</p>
+                <h3 className="mt-5 font-display text-lg font-bold text-stone-900"><Tr>{step.title}</Tr></h3>
+                <p className="mt-2 max-w-[16rem] text-sm leading-relaxed text-stone-600"><Tr>{step.text}</Tr></p>
               </Reveal>
             </li>
           ))}

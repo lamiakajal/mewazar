@@ -116,7 +116,7 @@ export default function LoginPage() {
           )}
           {errorMsg && (
           <div className="p-3 bg-red-50 border border-red-200 text-red-600 rounded-xl text-xs font-semibold">
-            {errorMsg}
+            <Tr>{errorMsg}</Tr>
           </div>
         )}
 

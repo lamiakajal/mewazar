@@ -493,7 +493,7 @@ export default function Navbar() {
                           <span className="min-w-0">
                             <span className="block truncate text-sm font-bold text-stone-800">{p.name}</span>
                             <span className="text-sm text-stone-600">
-                              {p.category}
+                              <Tr>{p.category}</Tr>
                               {!p.inStock && " · Out of stock"}
                             </span>
                           </span>

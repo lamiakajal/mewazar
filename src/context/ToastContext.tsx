@@ -2,6 +2,7 @@
 
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { CheckCircle2, Info, TriangleAlert, X } from "lucide-react";
+import Tr from "@/components/ui/Tr";
 
 export type ToastType = "success" | "info" | "error";
 
@@ -60,8 +61,8 @@ function ToastCard({ toast, onClose }: { toast: ToastItem; onClose: () => void }
           <Icon className="h-5 w-5" />
         </span>
         <div className="min-w-0">
-          <p className={`text-sm font-extrabold ${s.title}`}>{toast.title}</p>
-          {toast.message && <p className="mt-0.5 break-words text-xs font-medium text-stone-600">{toast.message}</p>}
+          <p className={`text-sm font-extrabold ${s.title}`}><Tr>{toast.title}</Tr></p>
+          {toast.message && <p className="mt-0.5 break-words text-xs font-medium text-stone-600"><Tr>{toast.message}</Tr></p>}
           {toast.action && (
             <button
               type="button"

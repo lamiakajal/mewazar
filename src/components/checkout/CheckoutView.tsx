@@ -455,7 +455,7 @@ export default function CheckoutView({ payments, shipping, rewards, orders }: Ch
 
               {orderError && (
                 <div className="p-3 bg-red-50 border border-red-200 text-red-600 rounded-xl text-xs font-semibold">
-                  {orderError}
+                  <Tr>{orderError}</Tr>
                 </div>
               )}
 
@@ -887,7 +887,7 @@ export default function CheckoutView({ payments, shipping, rewards, orders }: Ch
 
                 {voucherError && (
                   <p className="text-[11px] text-red-500 font-medium">
-                    {voucherError}
+                    <Tr>{voucherError}</Tr>
                   </p>
                 )}
               </div>

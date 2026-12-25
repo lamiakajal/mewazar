@@ -222,7 +222,7 @@ export default function ProductReviews({ productId, reviews, canReview }: { prod
                 </div>
 
                 <input tabIndex={-1} autoComplete="off" value={website} onChange={(e) => setWebsite(e.target.value)} className="hidden" aria-hidden="true" name="website" />
-                {error && <p role="alert" className="text-sm font-semibold text-rose-600">{error}</p>}
+                {error && <p role="alert" className="text-sm font-semibold text-rose-600"><Tr>{error}</Tr></p>}
                 <button type="submit" disabled={busy || uploading} className="w-full rounded-full bg-primary py-3 text-sm font-bold text-white transition hover:bg-primary-hover disabled:opacity-60 cursor-pointer">
                   {busy ? "Sending..." : "Submit review"}
                 </button>

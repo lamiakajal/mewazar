@@ -73,7 +73,7 @@ export default function HeroBanner({ home, slides }: { home: HomeContent; slides
                 <span className="grid h-7 w-7 place-items-center rounded-full bg-gold-100 text-gold-700">
                   <Icon className="h-4 w-4" />
                 </span>
-                {text}
+                <Tr>{text}</Tr>
               </li>
             ))}
           </ul>
