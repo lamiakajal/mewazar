@@ -311,7 +311,7 @@ export default function ProductDetailView({
                     <button
                       type="button"
                       onClick={handleQuantityDecrease}
-                      className="p-2.5 text-stone-600 hover:text-stone-900 transition cursor-pointer"
+                      className="grid h-11 w-11 place-items-center text-stone-600 hover:text-stone-900 transition cursor-pointer"
                       aria-label={tr("Decrease quantity")}
                     >
                       <Minus className="w-4 h-4" />
@@ -322,7 +322,7 @@ export default function ProductDetailView({
                     <button
                       type="button"
                       onClick={handleQuantityIncrease}
-                      className="p-2.5 text-stone-600 hover:text-stone-900 transition cursor-pointer"
+                      className="grid h-11 w-11 place-items-center text-stone-600 hover:text-stone-900 transition cursor-pointer"
                       aria-label={tr("Increase quantity")}
                     >
                       <Plus className="w-4 h-4" />

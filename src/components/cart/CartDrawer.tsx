@@ -62,7 +62,7 @@ export default function CartDrawer() {
             type="button"
             onClick={() => setIsCartOpen(false)}
             aria-label={tr("Close cart")}
-            className="grid h-9 w-9 place-items-center rounded-full text-stone-500 transition hover:bg-stone-100 hover:text-stone-800 cursor-pointer"
+            className="grid h-11 w-11 place-items-center rounded-full text-stone-500 transition hover:bg-stone-100 hover:text-stone-800 cursor-pointer"
           >
             <X className="h-5 w-5" />
           </button>
@@ -143,7 +143,7 @@ export default function CartDrawer() {
                         type="button"
                         onClick={() => updateQuantity(item.id, -1)}
                         aria-label={tr("Decrease quantity")}
-                        className="p-1.5 text-stone-500 transition hover:bg-stone-100 hover:text-stone-800 cursor-pointer"
+                        className="grid h-11 w-11 place-items-center text-stone-500 transition hover:bg-stone-100 hover:text-stone-800 cursor-pointer"
                       >
                         <Minus className="h-3.5 w-3.5" />
                       </button>
@@ -154,7 +154,7 @@ export default function CartDrawer() {
                         type="button"
                         onClick={() => updateQuantity(item.id, 1)}
                         aria-label={tr("Increase quantity")}
-                        className="p-1.5 text-stone-500 transition hover:bg-stone-100 hover:text-stone-800 cursor-pointer"
+                        className="grid h-11 w-11 place-items-center text-stone-500 transition hover:bg-stone-100 hover:text-stone-800 cursor-pointer"
                       >
                         <Plus className="h-3.5 w-3.5" />
                       </button>

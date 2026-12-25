@@ -109,7 +109,7 @@ export default function ProductCard({ product, priority = false }: ProductCardPr
           onClick={() => toggleWishlist(product)}
           aria-label={isSaved ? "Remove from wishlist" : "Add to wishlist"}
           aria-pressed={isSaved}
-          className="absolute end-3 top-3 grid h-9 w-9 place-items-center rounded-full bg-surface/90 shadow-xs backdrop-blur transition active:scale-90 hover:scale-110 cursor-pointer"
+          className="absolute end-3 top-3 grid h-11 w-11 place-items-center rounded-full bg-surface/90 shadow-xs backdrop-blur transition active:scale-90 hover:scale-110 cursor-pointer"
         >
           <Heart
             className={`h-4 w-4 transition-colors ${

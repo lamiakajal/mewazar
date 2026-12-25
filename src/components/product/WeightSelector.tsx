@@ -24,7 +24,7 @@ export default function WeightSelector({ variants, selectedIndex, onChange }: We
           aria-checked={selectedIndex === i}
           disabled={v.stock <= 0}
           onClick={() => onChange(i)}
-          className={`rounded-xl border px-4 py-2.5 text-sm font-bold transition disabled:cursor-not-allowed disabled:opacity-40 cursor-pointer ${
+          className={`min-h-11 rounded-xl border px-4 py-2.5 text-sm font-bold transition disabled:cursor-not-allowed disabled:opacity-40 cursor-pointer ${
             selectedIndex === i
               ? "border-primary bg-primary text-white"
               : "border-stone-200 bg-surface text-stone-700 hover:border-gold-500"

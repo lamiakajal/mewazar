@@ -139,7 +139,7 @@ export default function ShopCatalog({ products: allProducts }: { products: Produ
                 key={cat.slug}
                 href={cat.slug === "all" ? "/shop" : `/shop?cat=${cat.slug}`}
                 aria-current={isActive ? "page" : undefined}
-                className={`shrink-0 rounded-full border px-4 py-2 text-sm font-semibold transition ${
+                className={`min-h-11 shrink-0 rounded-full border px-4 py-2 text-sm font-semibold transition ${
                   isActive
                     ? "border-primary bg-primary text-white shadow-soft"
                     : "border-stone-200 bg-surface text-stone-700 hover:border-gold-500 hover:text-heading"
