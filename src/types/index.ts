@@ -19,6 +19,10 @@ export interface Product {
   description: string;
   /** Optional Urdu text entered in the admin. */
   nameUr?: string;
+  seoTitle?: string;
+  seoDescription?: string;
+  /** Alt text per image URL, written in the admin */
+  imageAlts?: Record<string, string>;
   descriptionUr?: string;
   rating: number;
   reviewsCount: number;

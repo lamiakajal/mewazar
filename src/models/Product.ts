@@ -9,6 +9,9 @@ export interface IProduct {
   description: string;
   /** Optional Urdu text, shown when a visitor picks Urdu. Empty means "show English". */
   nameUr?: string;
+  seoTitle?: string;
+  seoDescription?: string;
+  imageAlts?: { src: string; alt: string }[];
   descriptionUr?: string;
   rating: number;
   reviewsCount: number;
@@ -38,6 +41,9 @@ const ProductSchema = new Schema<IProduct>(
     images: { type: [String], default: [] },
     description: { type: String, default: "" },
     nameUr: { type: String, default: "", trim: true },
+    seoTitle: { type: String, default: "", trim: true },
+    seoDescription: { type: String, default: "", trim: true },
+    imageAlts: { type: [{ _id: false, src: String, alt: String }], default: [] },
     descriptionUr: { type: String, default: "" },
     rating: { type: Number, default: 4.5, min: 0, max: 5 },
     reviewsCount: { type: Number, default: 0, min: 0 },

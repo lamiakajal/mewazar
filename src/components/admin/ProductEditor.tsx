@@ -14,6 +14,9 @@ export interface ProductFormData {
   category: string;
   description: string;
   nameUr: string;
+  seoTitle: string;
+  seoDescription: string;
+  imageAlts: Record<string, string>;
   descriptionUr: string;
   images: string[];
   rating: number;
@@ -30,6 +33,9 @@ const EMPTY: ProductFormData = {
   category: "",
   description: "",
   nameUr: "",
+  seoTitle: "",
+  seoDescription: "",
+  imageAlts: {},
   descriptionUr: "",
   images: [],
   rating: 4.5,
@@ -244,8 +250,20 @@ export default function ProductEditor({ id, initial }: { id?: string; initial?: 
         <ImageManager
           images={form.images}
           onChange={(images) => set("images", images)}
+          alts={form.imageAlts}
+          onAltsChange={(alts) => set("imageAlts", alts)}
           fallbackSlug={categorySlug}
         />
+        <p className="text-sm text-stone-600">Write a short description of each photo (for screen readers and Google). Use the arrows to reorder and the star to choose the main image.</p>
+        <div className="space-y-4 rounded-xl border border-dashed border-stone-300 p-4">
+          <p className="text-sm text-stone-600">Search engines (optional). Leave empty to use the product name and description.</p>
+          <Field label="SEO title (up to 70 characters)">
+            <input value={form.seoTitle} maxLength={70} onChange={(e) => set("seoTitle", e.target.value)} className={inputClass} />
+          </Field>
+          <Field label="SEO description (up to 160 characters)">
+            <textarea rows={2} value={form.seoDescription} maxLength={160} onChange={(e) => set("seoDescription", e.target.value)} className={inputClass} />
+          </Field>
+        </div>
         <p className="text-sm text-stone-600">Star rating and review count are calculated from approved customer reviews. They cannot be typed in.</p>
       </section>
 

@@ -20,6 +20,9 @@ type ProductDoc = {
   description: string;
   nameUr?: string;
   descriptionUr?: string;
+  seoTitle?: string;
+  seoDescription?: string;
+  imageAlts?: { src: string; alt: string }[];
   rating: number;
   reviewsCount: number;
   variants: { weight: string; price: number; comparePrice?: number; stock: number }[];
@@ -35,6 +38,9 @@ function toProduct(doc: ProductDoc): Product {
     category: doc.category as ProductCategory,
     images: doc.images?.length ? doc.images : ["art:honey:honey"],
     description: doc.description,
+    ...(doc.seoTitle ? { seoTitle: doc.seoTitle } : {}),
+    ...(doc.seoDescription ? { seoDescription: doc.seoDescription } : {}),
+    ...(doc.imageAlts?.length ? { imageAlts: Object.fromEntries(doc.imageAlts.map((a) => [a.src, a.alt])) } : {}),
     ...(doc.nameUr ? { nameUr: doc.nameUr } : {}),
     ...(doc.descriptionUr ? { descriptionUr: doc.descriptionUr } : {}),
     rating: doc.rating,

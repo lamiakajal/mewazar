@@ -148,7 +148,7 @@ export default function ProductDetailView({
             <div className="relative aspect-square w-full rounded-2xl overflow-hidden bg-stone-100 border border-stone-100 shadow-inner">
               <ProductImage
                 src={product.images[selectedImage] || product.images[0]}
-                alt={product.name}
+                alt={product.imageAlts?.[product.images[selectedImage] || product.images[0]] || shown.name}
                 fallbackSlug={categorySlug}
                 priority
                 sizes="(max-width: 1024px) 100vw, 50vw"
@@ -189,7 +189,7 @@ export default function ProductDetailView({
                   >
                     <ProductImage
                       src={img}
-                      alt={`${product.name} thumbnail ${index + 1}`}
+                      alt={product.imageAlts?.[img] || `${shown.name} thumbnail ${index + 1}`}
                       fallbackSlug={categorySlug}
                       sizes="80px"
                     />
