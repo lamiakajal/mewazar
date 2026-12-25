@@ -6,6 +6,8 @@ import { connectToDatabase } from "@/lib/mongodb";
 import { parseProductInput } from "@/lib/product-input";
 import { getSettings } from "@/lib/settings";
 import ProductModel from "@/models/Product";
+import OrderModel from "@/models/Order";
+import ReviewModel from "@/models/Review";
 import { deleteUnusedUploads } from "@/lib/image-cleanup";
 
 type Ctx = { params: Promise<{ id: string }> };
@@ -41,6 +43,19 @@ export async function DELETE(_req: Request, { params }: Ctx) {
   const { id } = await params;
 
   await connectToDatabase();
+  // Products that appear in orders or reviews are kept (history must stay readable): hide them instead
+  const [orders, reviews] = await Promise.all([
+    OrderModel.countDocuments({ "items.productId": id }),
+    ReviewModel.countDocuments({ productId: id }),
+  ]);
+  if (orders > 0 || reviews > 0) {
+    return NextResponse.json(
+      {
+        error: `This product is part of ${orders} order(s) and ${reviews} review(s), so it can't be deleted. Set it to Hidden instead; past orders and reviews stay intact.`,
+      },
+      { status: 409 },
+    );
+  }
   const previous = await ProductModel.findOne({ id }).select("images").lean();
   const result = await ProductModel.deleteOne({ id });
   if (result.deletedCount !== 1) {
