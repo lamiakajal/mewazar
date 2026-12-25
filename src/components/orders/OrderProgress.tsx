@@ -43,7 +43,7 @@ export default function OrderProgress({ status, courier, trackingId, trackingUrl
               )}
               <span
                 className={`relative z-10 grid h-7 w-7 place-items-center rounded-full text-xs font-bold ${
-                  done ? "bg-leaf-500 text-white" : "bg-stone-200 text-stone-500"
+                  done ? "bg-[#2f6b2a] text-white" : "bg-stone-200 text-stone-500"
                 }`}
               >
                 {done ? <Check className="h-4 w-4" /> : i + 1}

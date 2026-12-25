@@ -119,7 +119,7 @@ export default async function Reviews() {
                   className="flex w-[85%] shrink-0 snap-start flex-col justify-between rounded-3xl border border-stone-200/80 bg-surface p-7 transition-shadow hover:shadow-lift sm:w-[calc((100%-1.25rem)/2)] lg:w-[calc((100%-2.5rem)/3)]"
                 >
                   <div>
-                    <div className="mb-4 flex gap-0.5 text-gold-500" aria-label={`${c.rating} out of 5 stars`}>
+                    <div className="mb-4 flex gap-0.5 text-gold-500" role="img" aria-label={`${c.rating} out of 5 stars`}>
                       {[1, 2, 3, 4, 5].map((n) => (
                         <Star key={n} className={`h-4 w-4 ${n <= c.rating ? "fill-current" : "text-stone-300"}`} />
                       ))}

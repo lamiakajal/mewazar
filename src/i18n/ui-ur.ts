@@ -363,4 +363,5 @@ export const UI_UR: Record<string, string> = {
   "Delivered to your door": "آپ کے دروازے تک ڈیلیوری",
   "Pay by Cash on Delivery or bank transfer. Not happy with freshness? Ask for a replacement within 7 days.": "کیش آن ڈیلیوری یا بینک ٹرانسفر سے ادائیگی کریں۔ تازگی سے مطمئن نہیں؟ 7 دن کے اندر تبدیلی مانگیں۔",
   "Honey, nuts & dry fruits": "شہد، میوہ جات اور خشک میوے",
+  "Products": "مصنوعات",
 };

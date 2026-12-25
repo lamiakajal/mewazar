@@ -410,9 +410,9 @@ export default function CheckoutView({ payments, shipping, rewards, orders }: Ch
           <div className="w-14 h-14 bg-gold-50 text-gold-700 rounded-full flex items-center justify-center mx-auto">
             <ShoppingBag className="w-6 h-6" />
           </div>
-          <h2 className="text-xl font-display font-bold text-stone-800">
+          <h1 className="text-xl font-display font-bold text-stone-800">
             <Tr>Your Cart is Empty</Tr>
-          </h2>
+          </h1>
           <p className="text-xs text-stone-500">
             <Tr>Please add organic honey or fresh dry fruits to your cart before proceeding.</Tr>
           </p>

@@ -22,6 +22,7 @@ function ProductGrid({ products }: { products: Product[] }) {
 
   return (
     <>
+      <h2 className="sr-only"><Tr>Products</Tr></h2>
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         {products.slice(0, visible).map((product, i) => (
           <ProductCard key={product.id} product={product} priority={i < 4} />

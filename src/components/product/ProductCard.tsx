@@ -98,7 +98,7 @@ export default function ProductCard({ product, priority = false }: ProductCardPr
             </span>
           )}
           {product.isNew && (
-            <span className="rounded-full bg-leaf-500 px-2.5 py-1 text-xs font-bold text-white">
+            <span className="rounded-full bg-[#2f6b2a] px-2.5 py-1 text-xs font-bold text-white">
               <Tr>New</Tr>
             </span>
           )}
@@ -186,7 +186,7 @@ export default function ProductCard({ product, priority = false }: ProductCardPr
             disabled={outOfStock}
             className={`btn-shine flex items-center gap-1.5 rounded-full px-4 py-2.5 text-sm font-bold transition-all active:scale-95 disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer ${
               isAdded
-                ? "bg-leaf-500 text-white"
+                ? "bg-[#2f6b2a] text-white"
                 : "bg-gold-500 text-gold-ink hover:bg-gold-400 hover:shadow-md"
             }`}
           >

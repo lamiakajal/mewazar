@@ -99,9 +99,9 @@ export default function LoginPage() {
             <ArrowLeft className="w-3.5 h-3.5" />
             <span><Tr>Back to Store</Tr></span>
           </Link>
-          <h2 className="text-2xl sm:text-3xl font-display font-extrabold text-heading">
+          <h1 className="text-2xl sm:text-3xl font-display font-extrabold text-heading">
             {isRegister ? "Create Account" : "Welcome Back"}
-          </h2>
+          </h1>
           <p className="text-xs text-stone-500 mt-1">
             {isRegister
               ? "Join Mewazar to track your harvests & save favorite picks."

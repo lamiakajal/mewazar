@@ -17,7 +17,7 @@ const inputClass =
 
 function Stars({ value, className = "h-4 w-4" }: { value: number; className?: string }) {
   return (
-    <div className="flex gap-0.5 text-gold-500" aria-label={`${value} out of 5 stars`}>
+    <div className="flex gap-0.5 text-gold-500" role="img" aria-label={`${value} out of 5 stars`}>
       {[1, 2, 3, 4, 5].map((n) => (
         <Star key={n} className={`${className} ${n <= Math.round(value) ? "fill-current" : "text-stone-300"}`} />
       ))}
