@@ -2,6 +2,8 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import Tr from "@/components/ui/Tr";
+import { useLocale } from "@/i18n/useLocale";
 
 const inputClass =
   "w-full rounded-xl border border-stone-300 bg-stone-50 px-4 py-3 text-sm text-stone-800 focus:border-gold-500 focus:outline-none focus:ring-2 focus:ring-gold-500/40";
@@ -16,6 +18,7 @@ export default function AuthMessageForm({
   token?: string;
   email?: string;
 }) {
+  const { tr } = useLocale();
   const [emailInput, setEmailInput] = useState(email);
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
@@ -51,7 +54,7 @@ export default function AuthMessageForm({
           <>
             Your password has been changed.{" "}
             <Link href="/login" className="underline">
-              Sign in now
+              <Tr>Sign in now</Tr>
             </Link>
             .
           </>
@@ -63,12 +66,12 @@ export default function AuthMessageForm({
   return (
     <form onSubmit={submit} className="space-y-4">
       {(mode === "forgot" || !email) && (
-        <input type="email" required value={emailInput} onChange={(e) => setEmailInput(e.target.value)} className={inputClass} placeholder="Your email" autoComplete="email" />
+        <input type="email" required value={emailInput} onChange={(e) => setEmailInput(e.target.value)} className={inputClass} placeholder={tr("Your email")} autoComplete="email" />
       )}
       {mode === "reset" && (
-        <input type="password" required minLength={6} value={password} onChange={(e) => setPassword(e.target.value)} className={inputClass} placeholder="New password (at least 6 characters)" autoComplete="new-password" />
+        <input type="password" required minLength={6} value={password} onChange={(e) => setPassword(e.target.value)} className={inputClass} placeholder={tr("New password (at least 6 characters)")} autoComplete="new-password" />
       )}
-      {error && <p role="alert" className="text-sm font-semibold text-rose-600">{error}</p>}
+      {error && <p role="alert" className="text-sm font-semibold text-rose-600"><Tr>{error}</Tr></p>}
       <button type="submit" disabled={busy} className="w-full rounded-full bg-primary py-3.5 text-sm font-bold text-white transition hover:bg-primary-hover disabled:opacity-60 cursor-pointer">
         {busy ? "Please wait..." : mode === "forgot" ? "Send reset link" : "Change password"}
       </button>

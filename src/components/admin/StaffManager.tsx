@@ -70,7 +70,7 @@ function ModeratorCard({ member, onDone }: { member: StaffMember; onDone: () => 
           <p className="font-bold text-stone-900">{member.name}</p>
           <p className="text-xs text-stone-500">{member.email}</p>
         </div>
-        <button type="button" onClick={() => call("DELETE")} disabled={busy} aria-label={`Remove ${member.email}`} className="rounded-full p-2 text-stone-400 hover:bg-rose-50 hover:text-rose-600 disabled:opacity-50 cursor-pointer">
+        <button type="button" onClick={() => call("DELETE")} disabled={busy} aria-label={`Remove ${member.email}`} className="rounded-full p-2 text-stone-500 hover:bg-rose-50 hover:text-rose-600 disabled:opacity-50 cursor-pointer">
           <Trash2 className="h-4 w-4" />
         </button>
       </div>
@@ -158,7 +158,7 @@ export default function StaffManager({ staff }: { staff: StaffMember[] }) {
               <Crown className="h-4 w-4 text-gold-600" />
               <span className="font-bold text-stone-800">{o.name}</span>
               <span className="text-xs text-stone-500">{o.email}</span>
-              <span className="ml-auto text-xs text-stone-400">set by ADMIN_EMAILS</span>
+              <span className="ml-auto text-xs text-stone-500">set by ADMIN_EMAILS</span>
             </li>
           ))}
         </ul>

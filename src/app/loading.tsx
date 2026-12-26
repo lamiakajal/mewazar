@@ -1,4 +1,5 @@
 import React from "react";
+import Tr from "@/components/ui/Tr";
 
 /** Shown instantly while a route segment loads. */
 export default function Loading() {
@@ -9,7 +10,7 @@ export default function Loading() {
         <div className="hex absolute inset-[6px] bg-canvas" />
         <div className="hex animate-float absolute inset-[16px] bg-gold-500" />
       </div>
-      <span className="sr-only">Loading</span>
+      <span className="sr-only"><Tr>Loading</Tr></span>
     </div>
   );
 }

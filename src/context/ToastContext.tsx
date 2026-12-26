@@ -2,6 +2,7 @@
 
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { CheckCircle2, Info, TriangleAlert, X } from "lucide-react";
+import Tr from "@/components/ui/Tr";
 
 export type ToastType = "success" | "info" | "error";
 
@@ -55,13 +56,13 @@ function ToastCard({ toast, onClose }: { toast: ToastItem; onClose: () => void }
       role={toast.type === "error" ? "alert" : "status"}
       className={`toast-in pointer-events-auto relative overflow-hidden rounded-2xl border bg-surface shadow-lift ${s.ring}`}
     >
-      <div className="flex items-start gap-3 p-4 pr-10">
+      <div className="flex items-start gap-3 p-4 pe-10">
         <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-full ${s.iconBox}`}>
           <Icon className="h-5 w-5" />
         </span>
         <div className="min-w-0">
-          <p className={`text-sm font-extrabold ${s.title}`}>{toast.title}</p>
-          {toast.message && <p className="mt-0.5 break-words text-xs font-medium text-stone-600">{toast.message}</p>}
+          <p className={`text-sm font-extrabold ${s.title}`}><Tr>{toast.title}</Tr></p>
+          {toast.message && <p className="mt-0.5 break-words text-xs font-medium text-stone-600"><Tr>{toast.message}</Tr></p>}
           {toast.action && (
             <button
               type="button"
@@ -76,7 +77,7 @@ function ToastCard({ toast, onClose }: { toast: ToastItem; onClose: () => void }
           )}
         </div>
       </div>
-      <button type="button" onClick={onClose} aria-label="Dismiss" className="absolute right-2 top-2 rounded-md p-1 text-stone-400 transition hover:text-stone-700 cursor-pointer">
+      <button type="button" onClick={onClose} aria-label="Dismiss" className="absolute end-2 top-2 rounded-md p-1 text-stone-500 transition hover:text-stone-700 cursor-pointer">
         <X className="h-4 w-4" />
       </button>
       <span className={`toast-bar absolute inset-x-0 bottom-0 h-1 origin-left ${s.bar}`} style={{ animationDuration: `${DURATION[toast.type]}ms` }} aria-hidden="true" />
@@ -141,7 +142,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
   return (
     <ToastContext.Provider value={value}>
       {children}
-      <div className="pointer-events-none fixed inset-x-4 bottom-28 z-[9500] flex flex-col gap-3 sm:inset-x-auto sm:bottom-44 sm:right-6 sm:w-96" aria-live="polite">
+      <div className="pointer-events-none fixed inset-x-4 bottom-28 z-[9500] flex flex-col gap-3 sm:inset-x-auto sm:bottom-44 sm:end-6 sm:w-96" aria-live="polite">
         {toasts.map((t) => (
           <ToastCard key={t.id} toast={t} onClose={() => dismiss(t.id)} />
         ))}

@@ -83,7 +83,7 @@ export default function CategoriesManager({
 
             <div className="grid gap-3 sm:grid-cols-2">
               <label className="text-xs font-bold text-stone-600">
-                Category name {isExisting && <span className="font-normal text-stone-400">(fixed, products use it)</span>}
+                Category name {isExisting && <span className="font-normal text-stone-500">(fixed, products use it)</span>}
                 <input
                   value={c.name}
                   disabled={isExisting}
@@ -174,7 +174,7 @@ export default function CategoriesManager({
                 disabled={count > 0 || items.length === 1}
                 aria-label="Remove category"
                 title={count > 0 ? "Move or delete its products first" : "Remove"}
-                className="rounded-lg p-2 text-stone-400 hover:bg-rose-50 hover:text-rose-600 disabled:opacity-30 cursor-pointer"
+                className="rounded-lg p-2 text-stone-500 hover:bg-rose-50 hover:text-rose-600 disabled:opacity-30 cursor-pointer"
               >
                 <Trash2 className="h-4 w-4" />
               </button>

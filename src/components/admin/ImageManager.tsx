@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useRef, useState } from "react";
-import { ImagePlus, Link2, Star, Trash2, Upload } from "lucide-react";
+import { ArrowLeft, ArrowRight, ImagePlus, Link2, Star, Trash2, Upload } from "lucide-react";
 import ProductImage from "@/components/ui/ProductImage";
 import { compressImage } from "@/lib/compress-image";
 
@@ -11,11 +11,14 @@ const MAX_SIDE = 1200;
 interface ImageManagerProps {
   images: string[];
   onChange: (images: string[]) => void;
+  /** Alt text per image URL, shown to screen readers and search engines. */
+  alts?: Record<string, string>;
+  onAltsChange?: (alts: Record<string, string>) => void;
   fallbackSlug?: string;
 }
 
 /** Add product images by uploading from the computer/phone gallery or by pasting a link. */
-export default function ImageManager({ images, onChange, fallbackSlug }: ImageManagerProps) {
+export default function ImageManager({ images, onChange, fallbackSlug, alts = {}, onAltsChange }: ImageManagerProps) {
   const fileRef = useRef<HTMLInputElement>(null);
   const [linkInput, setLinkInput] = useState("");
   const [busy, setBusy] = useState(false);
@@ -68,6 +71,13 @@ export default function ImageManager({ images, onChange, fallbackSlug }: ImageMa
     setLinkInput("");
   };
 
+  const move = (index: number, to: number) => {
+    if (to < 0 || to >= images.length) return;
+    const next = [...images];
+    [next[index], next[to]] = [next[to], next[index]];
+    onChange(next);
+  };
+
   const makeMain = (index: number) =>
     onChange([images[index], ...images.filter((_, i) => i !== index)]);
 
@@ -76,20 +86,33 @@ export default function ImageManager({ images, onChange, fallbackSlug }: ImageMa
       {images.length > 0 ? (
         <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           {images.map((src, i) => (
-            <li key={`${src}-${i}`} className="group relative aspect-square overflow-hidden rounded-xl border border-stone-200 bg-stone-100">
-              <ProductImage src={src} alt={`Product image ${i + 1}`} fallbackSlug={fallbackSlug} sizes="160px" />
+            <li key={`${src}-${i}`} className="space-y-2">
+              <div className="group relative aspect-square overflow-hidden rounded-xl border border-stone-200 bg-stone-100">
+              <ProductImage src={src} alt={alts[src] || `Product image ${i + 1}`} fallbackSlug={fallbackSlug} sizes="160px" />
               {i === 0 && (
                 <span className="absolute left-2 top-2 rounded-full bg-gold-500 px-2 py-0.5 text-[10px] font-bold text-gold-ink">
                   Main
                 </span>
               )}
               <div className="absolute inset-x-0 bottom-0 flex justify-end gap-1 bg-linear-to-t from-black/60 to-transparent p-2">
+                {i > 0 && (
+                  <button type="button" onClick={() => move(i, i - 1)} aria-label="Move image earlier"
+                    className="grid h-8 w-8 place-items-center rounded-full bg-white/90 text-[#473f47] hover:text-gold-700 cursor-pointer">
+                    <ArrowLeft className="h-4 w-4" />
+                  </button>
+                )}
+                {i < images.length - 1 && (
+                  <button type="button" onClick={() => move(i, i + 1)} aria-label="Move image later"
+                    className="grid h-8 w-8 place-items-center rounded-full bg-white/90 text-[#473f47] hover:text-gold-700 cursor-pointer">
+                    <ArrowRight className="h-4 w-4" />
+                  </button>
+                )}
                 {i !== 0 && (
                   <button
                     type="button"
                     onClick={() => makeMain(i)}
                     aria-label="Make main image"
-                    className="grid h-8 w-8 place-items-center rounded-full bg-white/90 text-stone-700 hover:text-gold-700 cursor-pointer"
+                    className="grid h-8 w-8 place-items-center rounded-full bg-white/90 text-[#473f47] hover:text-gold-700 cursor-pointer"
                   >
                     <Star className="h-4 w-4" />
                   </button>
@@ -98,17 +121,28 @@ export default function ImageManager({ images, onChange, fallbackSlug }: ImageMa
                   type="button"
                   onClick={() => onChange(images.filter((_, j) => j !== i))}
                   aria-label="Remove image"
-                  className="grid h-8 w-8 place-items-center rounded-full bg-white/90 text-stone-700 hover:text-rose-600 cursor-pointer"
+                  className="grid h-8 w-8 place-items-center rounded-full bg-white/90 text-[#473f47] hover:text-rose-600 cursor-pointer"
                 >
                   <Trash2 className="h-4 w-4" />
                 </button>
               </div>
+              </div>
+              {onAltsChange && (
+                <input
+                  type="text"
+                  value={alts[src] ?? ""}
+                  onChange={(e) => onAltsChange({ ...alts, [src]: e.target.value.slice(0, 140) })}
+                  aria-label={`Alt text for image ${i + 1}`}
+                  placeholder="Describe this photo"
+                  className="w-full rounded-lg border border-stone-300 bg-surface px-2.5 py-2 text-sm text-stone-800 placeholder:text-stone-500"
+                />
+              )}
             </li>
           ))}
         </ul>
       ) : (
         <div className="grid place-items-center rounded-xl border border-dashed border-stone-300 bg-stone-50 px-4 py-8 text-center text-sm text-stone-500">
-          <ImagePlus className="mb-2 h-8 w-8 text-stone-400" />
+          <ImagePlus className="mb-2 h-8 w-8 text-stone-500" />
           No images yet. The store will show an illustration until you add one.
         </div>
       )}
@@ -134,7 +168,7 @@ export default function ImageManager({ images, onChange, fallbackSlug }: ImageMa
 
         <div className="flex flex-1 gap-2">
           <div className="relative flex-1">
-            <Link2 className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-stone-400" />
+            <Link2 className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-stone-500" />
             <input
               value={linkInput}
               onChange={(e) => setLinkInput(e.target.value)}

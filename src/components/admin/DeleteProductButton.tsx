@@ -13,10 +13,13 @@ export default function DeleteProductButton({ id, name }: { id: string; name: st
     setBusy(true);
     try {
       const res = await fetch(`/api/admin/products/${id}`, { method: "DELETE" });
-      if (!res.ok) throw new Error();
+      if (!res.ok) {
+        const data = await res.json().catch(() => null);
+        throw new Error(data?.error || "Could not delete the product.");
+      }
       router.refresh();
-    } catch {
-      window.alert("Could not delete the product.");
+    } catch (e) {
+      window.alert(e instanceof Error ? e.message : "Could not delete the product.");
     } finally {
       setBusy(false);
     }
@@ -28,7 +31,7 @@ export default function DeleteProductButton({ id, name }: { id: string; name: st
       onClick={remove}
       disabled={busy}
       aria-label={`Delete ${name}`}
-      className="rounded-lg p-2 text-stone-400 transition hover:bg-rose-50 hover:text-rose-600 disabled:opacity-50 cursor-pointer"
+      className="rounded-lg p-2 text-stone-500 transition hover:bg-rose-50 hover:text-rose-600 disabled:opacity-50 cursor-pointer"
     >
       <Trash2 className="h-4 w-4" />
     </button>

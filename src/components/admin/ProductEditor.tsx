@@ -13,6 +13,11 @@ export interface ProductFormData {
   slug: string;
   category: string;
   description: string;
+  nameUr: string;
+  seoTitle: string;
+  seoDescription: string;
+  imageAlts: Record<string, string>;
+  descriptionUr: string;
   images: string[];
   rating: number;
   reviewsCount: number;
@@ -27,6 +32,11 @@ const EMPTY: ProductFormData = {
   slug: "",
   category: "",
   description: "",
+  nameUr: "",
+  seoTitle: "",
+  seoDescription: "",
+  imageAlts: {},
+  descriptionUr: "",
   images: [],
   rating: 4.5,
   reviewsCount: 0,
@@ -153,13 +163,22 @@ export default function ProductEditor({ id, initial }: { id?: string; initial?: 
             />
           </Field>
         </div>
+        <div className="sm:col-span-2 space-y-4 rounded-xl border border-dashed border-stone-300 p-4">
+          <p className="text-sm text-stone-600">Urdu text (optional). Shown only when a visitor chooses Urdu. Leave empty to show the English text.</p>
+          <Field label="Name (Urdu)">
+            <input dir="rtl" lang="ur" value={form.nameUr} onChange={(e) => set("nameUr", e.target.value)} className={inputClass} />
+          </Field>
+          <Field label="Description (Urdu)">
+            <textarea dir="rtl" lang="ur" rows={4} value={form.descriptionUr} onChange={(e) => set("descriptionUr", e.target.value)} className={inputClass} />
+          </Field>
+        </div>
       </section>
 
       <section className="space-y-4 rounded-2xl border border-stone-200 bg-surface p-5 shadow-soft">
         <div className="flex items-center justify-between">
           <div>
             <h2 className="font-display text-lg font-bold text-stone-900">Pack sizes, prices and stock</h2>
-            <p className="text-xs text-stone-500">To run a sale, type the old (higher) price in "Old price". It shows crossed out with a % badge. Clear it to end the sale.</p>
+            <p className="text-xs text-stone-500">To run a sale, type the old (higher) price in &quot;Old price&quot;. It shows crossed out with a % badge. Clear it to end the sale.</p>
           </div>
           <button
             type="button"
@@ -218,7 +237,7 @@ export default function ProductEditor({ id, initial }: { id?: string; initial?: 
               onClick={() => set("variants", form.variants.filter((_, j) => j !== i))}
               disabled={form.variants.length === 1}
               aria-label="Remove size"
-              className="mb-1 rounded-lg p-2.5 text-stone-400 transition hover:bg-rose-50 hover:text-rose-600 disabled:opacity-30 cursor-pointer"
+              className="mb-1 rounded-lg p-2.5 text-stone-500 transition hover:bg-rose-50 hover:text-rose-600 disabled:opacity-30 cursor-pointer"
             >
               <Trash2 className="h-4 w-4" />
             </button>
@@ -231,16 +250,21 @@ export default function ProductEditor({ id, initial }: { id?: string; initial?: 
         <ImageManager
           images={form.images}
           onChange={(images) => set("images", images)}
+          alts={form.imageAlts}
+          onAltsChange={(alts) => set("imageAlts", alts)}
           fallbackSlug={categorySlug}
         />
-        <div className="grid gap-5 sm:grid-cols-2">
-          <Field label="Rating (0 to 5)">
-            <input type="number" min={0} max={5} step={0.1} value={form.rating} onChange={(e) => set("rating", Number(e.target.value))} className={inputClass} />
+        <p className="text-sm text-stone-600">Write a short description of each photo (for screen readers and Google). Use the arrows to reorder and the star to choose the main image.</p>
+        <div className="space-y-4 rounded-xl border border-dashed border-stone-300 p-4">
+          <p className="text-sm text-stone-600">Search engines (optional). Leave empty to use the product name and description.</p>
+          <Field label="SEO title (up to 70 characters)">
+            <input value={form.seoTitle} maxLength={70} onChange={(e) => set("seoTitle", e.target.value)} className={inputClass} />
           </Field>
-          <Field label="Number of reviews">
-            <input type="number" min={0} step={1} value={form.reviewsCount} onChange={(e) => set("reviewsCount", Number(e.target.value))} className={inputClass} />
+          <Field label="SEO description (up to 160 characters)">
+            <textarea rows={2} value={form.seoDescription} maxLength={160} onChange={(e) => set("seoDescription", e.target.value)} className={inputClass} />
           </Field>
         </div>
+        <p className="text-sm text-stone-600">Star rating and review count are calculated from approved customer reviews. They cannot be typed in.</p>
       </section>
 
       {error && (

@@ -1,4 +1,5 @@
 import React from "react";
+import Tr from "@/components/ui/Tr";
 
 /** Instant skeleton while the shop page loads. */
 export default function ShopLoading() {
@@ -16,7 +17,7 @@ export default function ShopLoading() {
           <div key={i} className="skeleton h-96 rounded-3xl" />
         ))}
       </div>
-      <span className="sr-only">Loading products</span>
+      <span className="sr-only"><Tr>Loading products</Tr></span>
     </div>
   );
 }

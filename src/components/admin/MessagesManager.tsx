@@ -60,7 +60,7 @@ export default function MessagesManager({ messages }: { messages: AdminMessage[]
           <p className="mt-2 text-xs text-stone-500">{[m.phone, m.email].filter(Boolean).join(" · ")}</p>
           <div className="mt-3 flex flex-wrap items-center gap-2">
             {m.phone && (
-              <a href={`https://wa.me/${waDigits(m.phone)}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 rounded-full bg-[#25D366] px-3.5 py-1.5 text-xs font-bold text-white">
+              <a href={`https://wa.me/${waDigits(m.phone)}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 rounded-full bg-[#25D366] px-3.5 py-1.5 text-sm font-bold text-[#0b2e13]">
                 <MessageCircle className="h-3.5 w-3.5" /> Reply on WhatsApp
               </a>
             )}
@@ -72,7 +72,7 @@ export default function MessagesManager({ messages }: { messages: AdminMessage[]
             <button type="button" disabled={busy === m._id} onClick={() => call(m._id, "PATCH", !m.read)} className="rounded-full border border-stone-300 px-3.5 py-1.5 text-xs font-bold text-stone-700 hover:border-gold-500 disabled:opacity-50 cursor-pointer">
               {m.read ? "Mark as new" : "Mark as read"}
             </button>
-            <button type="button" disabled={busy === m._id} onClick={() => call(m._id, "DELETE")} aria-label="Delete message" className="ml-auto rounded-full p-2 text-stone-400 hover:bg-rose-50 hover:text-rose-600 disabled:opacity-50 cursor-pointer">
+            <button type="button" disabled={busy === m._id} onClick={() => call(m._id, "DELETE")} aria-label="Delete message" className="ml-auto rounded-full p-2 text-stone-500 hover:bg-rose-50 hover:text-rose-600 disabled:opacity-50 cursor-pointer">
               <Trash2 className="h-4 w-4" />
             </button>
           </div>

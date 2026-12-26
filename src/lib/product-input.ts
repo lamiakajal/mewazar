@@ -9,6 +9,11 @@ export interface ProductInput {
   slug: string;
   category: string;
   description: string;
+  nameUr: string;
+  seoTitle: string;
+  seoDescription: string;
+  imageAlts: { src: string; alt: string }[];
+  descriptionUr: string;
   images: string[];
   rating: number;
   reviewsCount: number;
@@ -88,6 +93,13 @@ export function parseProductInput(
       slug,
       category,
       description: String(b.description ?? "").trim().slice(0, 3000),
+      nameUr: String(b.nameUr ?? "").trim().slice(0, 140),
+      seoTitle: String(b.seoTitle ?? "").trim().slice(0, 70),
+      seoDescription: String(b.seoDescription ?? "").trim().slice(0, 160),
+      imageAlts: (Array.isArray(b.imageAlts) ? b.imageAlts : [])
+        .map((a: { src?: unknown; alt?: unknown }) => ({ src: String(a?.src ?? "").trim(), alt: String(a?.alt ?? "").trim().slice(0, 140) }))
+        .filter((a: { src: string; alt: string }) => a.alt && images.includes(a.src)),
+      descriptionUr: String(b.descriptionUr ?? "").trim().slice(0, 3000),
       images: images.length ? images : [`art:${CATEGORIES.find((c) => c.name === category)?.slug}:honey`],
       rating: Math.min(5, Math.max(0, num(b.rating, 4.5))),
       reviewsCount: Math.max(0, Math.floor(num(b.reviewsCount, 0))),

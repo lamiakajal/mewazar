@@ -127,13 +127,8 @@ export const authOptions: NextAuthOptions = {
             name: user.name || "Customer",
             email: userEmail,
             image: user.image || "",
-            provider: account.provider as
-              | "credentials"
-              | "google"
-              | "github"
-              | "facebook",
-            role:
-              emailIsVerified && isAdminEmail(userEmail) ? "admin" : "customer",
+            provider: account.provider as "google" | "github" | "facebook",
+            role: emailIsVerified && isAdminEmail(userEmail) ? "admin" : "customer",
           });
         } else if (
           emailIsVerified &&

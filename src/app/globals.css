@@ -8,6 +8,9 @@
    Palette: Fig (deep plum) + Honey gold + Leaf green on a soft paper base
 ------------------------------------------------------------------- */
 @theme {
+  /* Smallest text step: 13px (Tailwind default is 12px) so labels, badges and captions stay readable */
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.25rem;
   --font-sans: var(--font-body), ui-sans-serif, system-ui, -apple-system,
     "Segoe UI", Roboto, sans-serif;
   --font-display: var(--font-heading), ui-serif, Georgia, "Times New Roman",
@@ -19,7 +22,7 @@
   --color-stone-200: #e3dedc;
   --color-stone-300: #cfc8c6;
   --color-stone-400: #a79ea0;
-  --color-stone-500: #7e7479;
+  --color-stone-500: #766c71;
   --color-stone-600: #5f565d;
   --color-stone-700: #473f47;
   --color-stone-800: #2e2630;
@@ -89,24 +92,24 @@
 }
 
 .dark {
-  --canvas: #150c16;
-  --surface: #1f1421;
+  --canvas: #1c1120;
+  --surface: #2a1a2e;
   --primary: #8c3f7e;
   --primary-hover: #a04c90;
-  --heading: #f2d9ee;
-  --header-bg: rgb(21 12 22 / 0.85);
+  --heading: #f6e9dc;
+  --header-bg: rgb(28 17 32 / 0.85);
   color-scheme: dark;
 
-  --color-stone-50: #1b121c;
-  --color-stone-100: #241a26;
-  --color-stone-200: #33283a;
-  --color-stone-300: #4a3d52;
-  --color-stone-400: #7c6f84;
-  --color-stone-500: #a094a6;
-  --color-stone-600: #bfb4c4;
-  --color-stone-700: #d6cdda;
-  --color-stone-800: #e9e3ec;
-  --color-stone-900: #f6f2f7;
+  --color-stone-50: #241629;
+  --color-stone-100: #33243a;
+  --color-stone-200: #44354a;
+  --color-stone-300: #5a4863;
+  --color-stone-400: #9a8da1;
+  --color-stone-500: #a99cb0;
+  --color-stone-600: #bcb0b8;
+  --color-stone-700: #d3c8cb;
+  --color-stone-800: #e8dfdb;
+  --color-stone-900: #f4ece4;
   --color-stone-950: #ffffff;
 
   --color-gold-50: #2e2108;
@@ -388,6 +391,7 @@ html {
 .animate-float-slow { animation: float-y 9s ease-in-out infinite; }
 .animate-hex-rise { animation: hex-rise 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
 .animate-fade-up { animation: fade-up 0.6s ease-out both; }
+.hero-slide-in { animation: fade-in 0.9s ease-in-out both; }
 .animate-fade-in { animation: fade-in 0.25s ease-out both; }
 .animate-slide-in-right { animation: slide-in-right 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
 .animate-pop { animation: pop 0.35s ease-out both; }
@@ -422,3 +426,41 @@ html.no-loader .site-loader { display: none; }
   }
   .animate-marquee, .animate-marquee-reverse { animation: none !important; }
 }
+
+/* While the mobile sticky Add to Cart bar is visible, lift the floating buttons above it */
+@media (max-width: 1023px) {
+  /* translate (not bottom) so the move is a compositor effect and does not count as layout shift */
+  body:has([data-sticky-atc]) [data-float] { translate: 0 -4.25rem; transition: translate 0.2s ease; }
+}
+
+/* Checkout on phones: keep floating buttons off the form and payment controls */
+@media (max-width: 639px) {
+  body:has([data-checkout]) [data-float] { display: none !important; }
+}
+/* ------------------------------------------------------------------
+   Urdu / RTL
+   <html lang="ur" dir="rtl"> is set before first paint by the inline script in layout.tsx.
+------------------------------------------------------------------- */
+html[lang="ur"] body {
+  font-family: var(--font-urdu);
+  line-height: 1.9; /* Nastaliq/Naskh need more vertical room than Latin text */
+}
+html[lang="ur"] h1, html[lang="ur"] h2, html[lang="ur"] h3, html[lang="ur"] h4 {
+  font-family: var(--font-urdu);
+  letter-spacing: 0; /* tracking breaks Arabic-script letter joining */
+}
+html[lang="ur"] .uppercase { text-transform: none; letter-spacing: 0; }
+/* Prices, SKUs and product codes stay left-to-right so they read correctly inside Urdu text */
+[dir="rtl"] .price, [dir="rtl"] [data-ltr] { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+/* Directional icons flip with the reading direction */
+[dir="rtl"] .rtl-flip { transform: scaleX(-1); }
+
+/* RTL: the mobile drawer enters from the left, and the admin (English only) keeps its own fonts */
+@keyframes slide-in-left {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(0); }
+}
+[dir="rtl"] .animate-slide-in-right { animation-name: slide-in-left; }
+html[lang="ur"] [data-admin-root] { font-family: var(--font-sans); line-height: 1.5; }
+html[lang="ur"] [data-admin-root] :is(h1, h2, h3, h4) { font-family: var(--font-display); }
+html[lang="ur"] [data-admin-root] .uppercase { text-transform: uppercase; letter-spacing: revert; }

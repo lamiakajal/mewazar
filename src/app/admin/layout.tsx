@@ -38,7 +38,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   }
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+    <div dir="ltr" lang="en" data-admin-root className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
       <div className="grid gap-6 lg:grid-cols-[14rem_1fr]">
         <AdminNav access={staff} />
         <div className="min-w-0">{children}</div>

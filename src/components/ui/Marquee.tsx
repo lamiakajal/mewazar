@@ -1,5 +1,6 @@
 import React from "react";
 import HoneyDrip from "@/components/ui/HoneyDrip";
+import Tr from "@/components/ui/Tr";
 
 
 function Hex() {
@@ -24,7 +25,7 @@ function Row({
   return (
     <div className="flex overflow-hidden" aria-hidden="true">
       <div
-        className={`flex min-w-max shrink-0 items-center gap-8 pr-8 ${
+        className={`flex min-w-max shrink-0 items-center gap-8 pe-8 ${
           reverse ? "animate-marquee-reverse" : "animate-marquee"
         }`}
       >
@@ -70,8 +71,7 @@ export default function Marquee({
         <Row items={rowTwo} reverse />
       </div>
       <p className="sr-only">
-        Raw honey, mountain dry fruits, dates, saffron, ghee and tea with cash
-        on delivery across Pakistan.
+        <Tr>Raw honey, mountain dry fruits, dates, saffron, ghee and tea with cash on delivery across Pakistan.</Tr>
       </p>
     </section>
   );

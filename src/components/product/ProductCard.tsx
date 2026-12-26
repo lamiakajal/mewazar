@@ -11,6 +11,9 @@ import { useSettings } from "@/context/SettingsContext";
 import { categoryByName } from "@/data/categories";
 import { formatPrice } from "@/lib/format";
 import { Product } from "@/types";
+import { useLocale } from "@/i18n/useLocale";
+import { productText } from "@/i18n/localize";
+import Tr from "@/components/ui/Tr";
 
 interface ProductCardProps {
   product: Product;
@@ -21,6 +24,9 @@ interface ProductCardProps {
 const emptySubscribe = () => () => {};
 
 export default function ProductCard({ product, priority = false }: ProductCardProps) {
+  const { tr } = useLocale();
+  const { locale } = useLocale();
+  const shown = productText(product, locale);
   const [variantIndex, setVariantIndex] = useState(0);
   const [isAdded, setIsAdded] = useState(false);
   const addedTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -82,18 +88,18 @@ export default function ProductCard({ product, priority = false }: ProductCardPr
           />
         </Link>
 
-        <div className="pointer-events-none absolute left-3 top-3 flex flex-col items-start gap-1.5">
-          <span className="rounded-full bg-surface/90 px-2.5 py-1 text-[11px] font-bold text-heading shadow-xs backdrop-blur">
-            {product.category}
+        <div className="pointer-events-none absolute start-3 top-3 flex flex-col items-start gap-1.5">
+          <span className="rounded-full bg-surface/90 px-2.5 py-1 text-xs font-bold text-heading shadow-xs backdrop-blur">
+            <Tr>{product.category}</Tr>
           </span>
           {onSale && (
-            <span className="rounded-full bg-rose-500 px-2.5 py-1 text-[11px] font-bold text-white">
+            <span className="rounded-full bg-rose-600 px-2.5 py-1 text-xs font-bold text-white">
               -{percentOff}%
             </span>
           )}
           {product.isNew && (
-            <span className="rounded-full bg-leaf-500 px-2.5 py-1 text-[11px] font-bold text-white">
-              New
+            <span className="rounded-full bg-[#2f6b2a] px-2.5 py-1 text-xs font-bold text-white">
+              <Tr>New</Tr>
             </span>
           )}
         </div>
@@ -103,7 +109,7 @@ export default function ProductCard({ product, priority = false }: ProductCardPr
           onClick={() => toggleWishlist(product)}
           aria-label={isSaved ? "Remove from wishlist" : "Add to wishlist"}
           aria-pressed={isSaved}
-          className="absolute right-3 top-3 grid h-9 w-9 place-items-center rounded-full bg-surface/90 shadow-xs backdrop-blur transition active:scale-90 hover:scale-110 cursor-pointer"
+          className="absolute end-3 top-3 grid h-11 w-11 place-items-center rounded-full bg-surface/90 shadow-xs backdrop-blur transition active:scale-90 hover:scale-110 cursor-pointer"
         >
           <Heart
             className={`h-4 w-4 transition-colors ${
@@ -112,13 +118,13 @@ export default function ProductCard({ product, priority = false }: ProductCardPr
           />
         </button>
 
-        <div className="absolute right-3 top-14">
+        <div className="absolute end-3 top-14">
           <AskOnWhatsApp productName={product.name} slug={product.slug} pack={variant.weight} variant="icon" />
         </div>
 
         {outOfStock && (
           <div className="absolute inset-0 grid place-items-center bg-stone-900/50 text-sm font-bold text-white">
-            Out of stock
+            <Tr>Out of stock</Tr>
           </div>
         )}
       </div>
@@ -126,11 +132,15 @@ export default function ProductCard({ product, priority = false }: ProductCardPr
       {/* Details */}
       <div className="flex flex-1 flex-col gap-3 p-5">
         <div className="flex items-center gap-1.5 text-xs">
-          <Star className="h-3.5 w-3.5 fill-gold-500 text-gold-500" />
-          <span className="font-bold text-stone-800">{product.rating.toFixed(1)}</span>
-          <span className="text-stone-400">({product.reviewsCount})</span>
+          {product.reviewsCount > 0 && (
+            <>
+              <Star className="h-3.5 w-3.5 fill-gold-500 text-gold-500" />
+              <span className="font-bold text-stone-800">{product.rating.toFixed(1)}</span>
+              <span className="text-stone-600">({product.reviewsCount})</span>
+            </>
+          )}
           {lowStock && (
-            <span className="ml-auto rounded-full bg-rose-100 px-2 py-0.5 text-[10px] font-bold text-rose-600">
+            <span className="ms-auto rounded-full bg-rose-100 px-2 py-0.5 text-xs font-bold text-rose-600">
               Only {variant.stock} left
             </span>
           )}
@@ -138,11 +148,11 @@ export default function ProductCard({ product, priority = false }: ProductCardPr
 
         <Link href={`/product/${product.slug}`} className="block">
           <h3 className="line-clamp-2 min-h-[2.8rem] font-display text-[1.05rem] font-bold leading-snug text-stone-900 transition-colors group-hover:text-heading">
-            {product.name}
+            {shown.name}
           </h3>
         </Link>
 
-        <div className="flex flex-wrap gap-1.5" role="group" aria-label="Pack size">
+        <div className="flex flex-wrap gap-1.5" role="group" aria-label={tr("Pack size")}>
           {product.variants.map((v, i) => (
             <button
               key={v.weight}
@@ -164,7 +174,7 @@ export default function ProductCard({ product, priority = false }: ProductCardPr
           <p className="text-xl font-extrabold tracking-tight text-stone-900">
             {formatPrice(variant.price)}
             {onSale && (
-              <s className="ml-2 text-sm font-semibold text-stone-400">
+              <s className="ms-2 text-sm font-semibold text-stone-500">
                 {formatPrice(variant.comparePrice as number)}
               </s>
             )}
@@ -176,17 +186,17 @@ export default function ProductCard({ product, priority = false }: ProductCardPr
             disabled={outOfStock}
             className={`btn-shine flex items-center gap-1.5 rounded-full px-4 py-2.5 text-sm font-bold transition-all active:scale-95 disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer ${
               isAdded
-                ? "bg-leaf-500 text-white"
+                ? "bg-[#2f6b2a] text-white"
                 : "bg-gold-500 text-gold-ink hover:bg-gold-400 hover:shadow-md"
             }`}
           >
             {isAdded ? (
               <>
-                <Check className="h-4 w-4" /> Added
+                <Check className="h-4 w-4" /> <Tr>Added</Tr>
               </>
             ) : (
               <>
-                <ShoppingBag className="h-4 w-4" /> Add
+                <ShoppingBag className="h-4 w-4" /> <Tr>Add</Tr>
               </>
             )}
           </button>

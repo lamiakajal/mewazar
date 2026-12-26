@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { ArrowLeft, Search } from "lucide-react";
 import { getSettings } from "@/lib/settings";
 import FloatingHexes from "@/components/ui/FloatingHexes";
+import Tr from "@/components/ui/Tr";
 
 export const metadata: Metadata = {
   title: "Page not found",
@@ -27,11 +28,10 @@ export default async function NotFound() {
         </div>
 
         <h1 className="mt-6 font-display text-3xl font-extrabold text-stone-900 sm:text-4xl">
-          This page is not on the shelf
+          <Tr>This page is not on the shelf</Tr>
         </h1>
         <p className="mx-auto mt-3 max-w-md text-stone-600">
-          The link may be old or mistyped. Head back to the shop or jump into a
-          category below.
+          <Tr>The link may be old or mistyped. Head back to the shop or jump into a category below.</Tr>
         </p>
 
         <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
@@ -39,13 +39,13 @@ export default async function NotFound() {
             href="/"
             className="inline-flex items-center gap-2 rounded-full bg-primary px-7 py-3.5 text-sm font-bold text-white transition hover:bg-primary-hover"
           >
-            <ArrowLeft className="h-4 w-4" /> Back to home
+            <ArrowLeft className="h-4 w-4" /> <Tr>Back to home</Tr>
           </Link>
           <Link
             href="/shop"
             className="rounded-full border-2 border-stone-300 px-7 py-3 text-sm font-bold text-stone-800 transition hover:border-gold-500"
           >
-            Browse all products
+            <Tr>Browse all products</Tr>
           </Link>
         </div>
 
@@ -56,7 +56,7 @@ export default async function NotFound() {
                 href={`/shop?cat=${cat.slug}`}
                 className="rounded-full bg-gold-100 px-4 py-2 text-xs font-bold text-gold-800 transition hover:bg-gold-200"
               >
-                {cat.label}
+                <Tr>{cat.label}</Tr>
               </Link>
             </li>
           ))}

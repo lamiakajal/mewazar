@@ -1,5 +1,6 @@
 import React from "react";
 import Reveal from "@/components/ui/Reveal";
+import Tr from "@/components/ui/Tr";
 
 // This content really is a sequence, so numbered steps are appropriate.
 const STEPS = [
@@ -30,17 +31,17 @@ export default function HowItWorks() {
             id="how-heading"
             className="font-display text-3xl font-extrabold tracking-tight text-heading sm:text-5xl"
           >
-            From the mountains to your kitchen
+            <Tr>From the mountains to your kitchen</Tr>
           </h2>
           <p className="mt-3 text-stone-600">
-            Four simple steps keep every order fresh, honest and on time.
+            <Tr>Four simple steps keep every order fresh, honest and on time.</Tr>
           </p>
         </div>
 
         <ol className="relative grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
           {/* Dashed connector on large screens */}
           <div
-            className="absolute left-[12%] right-[12%] top-8 hidden border-t-2 border-dashed border-gold-400/60 lg:block"
+            className="absolute start-[12%] end-[12%] top-8 hidden border-t-2 border-dashed border-gold-400/60 lg:block"
             aria-hidden="true"
           />
           {STEPS.map((step, i) => (
@@ -49,8 +50,8 @@ export default function HowItWorks() {
                 <span className="hex relative z-10 grid h-16 w-[3.6rem] place-items-center bg-linear-to-br from-gold-300 to-gold-500 font-display text-2xl font-extrabold text-gold-ink">
                   {i + 1}
                 </span>
-                <h3 className="mt-5 font-display text-lg font-bold text-stone-900">{step.title}</h3>
-                <p className="mt-2 max-w-[16rem] text-sm leading-relaxed text-stone-600">{step.text}</p>
+                <h3 className="mt-5 font-display text-lg font-bold text-stone-900"><Tr>{step.title}</Tr></h3>
+                <p className="mt-2 max-w-[16rem] text-sm leading-relaxed text-stone-600"><Tr>{step.text}</Tr></p>
               </Reveal>
             </li>
           ))}

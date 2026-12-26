@@ -6,6 +6,7 @@ import { BRAND } from "@/data/brand";
 import { SAMPLE_REVIEWS } from "@/data/sample-reviews";
 import { getLatestReviews } from "@/lib/reviews";
 import { getSettings } from "@/lib/settings";
+import Tr from "@/components/ui/Tr";
 
 const TRUST_FEATURES = [
   {
@@ -87,8 +88,8 @@ export default async function Reviews() {
                 <Icon className="h-6 w-6" />
               </span>
               <div>
-                <h3 className="font-display text-base font-bold text-stone-900">{title}</h3>
-                <p className="mt-1 text-sm leading-relaxed text-stone-600">{description}</p>
+                <h3 className="font-display text-base font-bold text-stone-900"><Tr>{title}</Tr></h3>
+                <p className="mt-1 text-sm leading-relaxed text-stone-600"><Tr>{description}</Tr></p>
               </div>
             </div>
           ))}
@@ -118,7 +119,7 @@ export default async function Reviews() {
                   className="flex w-[85%] shrink-0 snap-start flex-col justify-between rounded-3xl border border-stone-200/80 bg-surface p-7 transition-shadow hover:shadow-lift sm:w-[calc((100%-1.25rem)/2)] lg:w-[calc((100%-2.5rem)/3)]"
                 >
                   <div>
-                    <div className="mb-4 flex gap-0.5 text-gold-500" aria-label={`${c.rating} out of 5 stars`}>
+                    <div className="mb-4 flex gap-0.5 text-gold-500" role="img" aria-label={`${c.rating} out of 5 stars`}>
                       {[1, 2, 3, 4, 5].map((n) => (
                         <Star key={n} className={`h-4 w-4 ${n <= c.rating ? "fill-current" : "text-stone-300"}`} />
                       ))}
@@ -135,15 +136,15 @@ export default async function Reviews() {
                   <figcaption className="mt-6 flex items-center gap-3 border-t border-stone-100 pt-4">
                     <Avatar name={c.name} />
                     <div className="min-w-0 flex-1">
-                      <p className="truncate font-display text-sm font-bold text-stone-900">{c.name}</p>
+                      <p className="truncate font-display text-sm font-bold text-stone-900"><Tr>{c.name}</Tr></p>
                       <p className="truncate text-xs text-stone-500">
                         {c.city} &middot; {c.product}
                       </p>
                     </div>
                     {c.verified && (
-                      <span className="flex shrink-0 items-center gap-1 rounded-md bg-leaf-100 px-2 py-1 text-[11px] font-bold text-leaf-700">
+                      <span className="flex shrink-0 items-center gap-1 rounded-md bg-leaf-100 px-2 py-1 text-xs font-bold text-leaf-700">
                         <CheckCircle2 className="h-3 w-3" />
-                        Verified
+                        <Tr>Verified</Tr>
                       </span>
                     )}
                   </figcaption>

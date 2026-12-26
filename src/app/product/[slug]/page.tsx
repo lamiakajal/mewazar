@@ -30,15 +30,18 @@ export async function generateMetadata({
     };
   }
 
+  const seoTitle = product.seoTitle || product.name;
+  const seoDescription = product.seoDescription || product.description;
+
   return {
-    title: product.name,
-    description: product.description,
+    title: seoTitle,
+    description: seoDescription,
     // One address per product, so Google does not treat variations as duplicates
     alternates: { canonical: `/product/${product.slug}` },
     openGraph: {
       type: "website",
-      title: product.name,
-      description: product.description,
+      title: seoTitle,
+      description: seoDescription,
       url: `/product/${product.slug}`,
       // Real photos make the share card; illustrations fall back to the site image
       images: realPhotos(product.images).slice(0, 1),

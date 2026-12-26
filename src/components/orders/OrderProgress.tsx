@@ -1,5 +1,6 @@
 import React from "react";
 import { Check, ExternalLink, Truck, XCircle } from "lucide-react";
+import Tr from "@/components/ui/Tr";
 
 const STEPS = [
   { key: "placed", label: "Order placed" },
@@ -20,7 +21,7 @@ export default function OrderProgress({ status, courier, trackingId, trackingUrl
   if (status === "cancelled") {
     return (
       <p className="flex items-center gap-2 rounded-xl bg-rose-50 px-4 py-3 text-sm font-semibold text-rose-700">
-        <XCircle className="h-4 w-4" /> This order was cancelled.
+        <XCircle className="h-4 w-4" /> <Tr>This order was cancelled.</Tr>
       </p>
     );
   }
@@ -36,18 +37,18 @@ export default function OrderProgress({ status, courier, trackingId, trackingUrl
             <li key={step.key} className="relative flex flex-1 flex-col items-center text-center">
               {i > 0 && (
                 <span
-                  className={`absolute right-1/2 top-3.5 h-0.5 w-full ${i <= current ? "bg-leaf-500" : "bg-stone-200"}`}
+                  className={`absolute end-1/2 top-3.5 h-0.5 w-full ${i <= current ? "bg-leaf-500" : "bg-stone-200"}`}
                   aria-hidden="true"
                 />
               )}
               <span
                 className={`relative z-10 grid h-7 w-7 place-items-center rounded-full text-xs font-bold ${
-                  done ? "bg-leaf-500 text-white" : "bg-stone-200 text-stone-500"
+                  done ? "bg-[#2f6b2a] text-white" : "bg-stone-200 text-stone-500"
                 }`}
               >
                 {done ? <Check className="h-4 w-4" /> : i + 1}
               </span>
-              <span className={`mt-1.5 text-[11px] font-semibold ${done ? "text-stone-800" : "text-stone-400"}`}>
+              <span className={`mt-1.5 text-xs font-semibold ${done ? "text-stone-800" : "text-stone-500"}`}>
                 {step.label}
               </span>
             </li>
@@ -68,7 +69,7 @@ export default function OrderProgress({ status, courier, trackingId, trackingUrl
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1 font-bold text-heading underline underline-offset-2"
             >
-              Track parcel <ExternalLink className="h-3.5 w-3.5" />
+              <Tr>Track parcel</Tr> <ExternalLink className="h-3.5 w-3.5" />
             </a>
           )}
         </p>

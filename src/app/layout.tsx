@@ -9,6 +9,7 @@ import Navbar from "@/components/common/Navbar";
 import Footer from "@/components/common/Footer";
 import CartDrawer from "@/components/cart/CartDrawer";
 import WhatsAppButton from "@/components/common/WhatsAppButton";
+import ChatAssistant from "@/components/common/ChatAssistant";
 import AuthProvider from "@/components/common/AuthProvider";
 import Loader from "@/components/ui/Loader";
 import StructuredData from "@/components/common/StructuredData";
@@ -83,7 +84,7 @@ export const viewport: Viewport = {
 // Runs before first paint. The store always opens in light mode, whatever the device's
 // own setting is. Dark mode is used only when the visitor switched it on with the toggle
 // (saved in this browser). It also marks repeat visits so the splash screen is skipped.
-const bootScript = `(function(){try{var d=document.documentElement;if(localStorage.getItem('mewazar-theme')==='dark')d.classList.add('dark');if(sessionStorage.getItem('mewazar-visited'))d.classList.add('no-loader');else sessionStorage.setItem('mewazar-visited','1');}catch(e){}})();`;
+const bootScript = `(function(){try{var d=document.documentElement;if(localStorage.getItem('mewazar-theme')==='dark')d.classList.add('dark');var l=localStorage.getItem('mewazar-locale');if(l==='ur'){d.lang='ur';d.dir='rtl';}if(sessionStorage.getItem('mewazar-visited'))d.classList.add('no-loader');else sessionStorage.setItem('mewazar-visited','1');}catch(e){}})();`;
 
 // Pages re-read the catalog and settings at most once a minute (saving in /admin refreshes sooner)
 export const revalidate = 60;
@@ -134,6 +135,7 @@ export default async function RootLayout({
                 <CartDrawer />
                 <AuthToastWatcher />
                 <WhatsAppButton />
+                <ChatAssistant />
                 <BackToTop />
               </WishlistProvider>
             </CartProvider>

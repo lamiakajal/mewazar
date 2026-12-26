@@ -6,6 +6,7 @@ import ProductImage from "@/components/ui/ProductImage";
 import Reveal from "@/components/ui/Reveal";
 import type { CategoryMeta } from "@/data/categories";
 import type { Product } from "@/types";
+import Tr from "@/components/ui/Tr";
 
 export default function CategoryGrid({ products, categories }: { products: Product[]; categories: CategoryMeta[] }) {
   const countFor = (name: string) => products.filter((p) => p.category === name).length;
@@ -28,18 +29,17 @@ export default function CategoryGrid({ products, categories }: { products: Produ
               id="categories-heading"
               className="font-display text-3xl font-extrabold tracking-tight text-heading sm:text-5xl"
             >
-              Everything for a fuller pantry
+              <Tr>Everything for a fuller pantry</Tr>
             </h2>
             <p className="mt-3 max-w-xl text-stone-600">
-              From wild honey to desi ghee, choose a category and see what is
-              fresh this season.
+              <Tr>From wild honey to desi ghee, choose a category and see what is fresh this season.</Tr>
             </p>
           </div>
           <Link
             href="/shop"
             className="group inline-flex items-center gap-1.5 self-start text-sm font-bold text-heading md:self-end"
           >
-            Shop everything
+            <Tr>Shop everything</Tr>
             <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
           </Link>
         </div>
@@ -85,14 +85,14 @@ export default function CategoryGrid({ products, categories }: { products: Produ
                     )}
                   </div>
                   {cat.badge && (
-                    <span className="absolute right-2.5 top-2.5 rounded-full bg-rose-500 px-2 py-0.5 text-[10px] font-bold text-white">
+                    <span className="absolute end-2.5 top-2.5 rounded-full bg-rose-600 px-2 py-0.5 text-xs font-bold text-white">
                       {cat.badge}
                     </span>
                   )}
                 </div>
                 <div className="flex items-center justify-between gap-2 p-4">
                   <div className="min-w-0">
-                    <h3 className="truncate font-display text-base font-bold text-stone-900">{cat.label}</h3>
+                    <h3 className="truncate font-display text-base font-bold text-stone-900"><Tr>{cat.label}</Tr></h3>
                     <p className="text-xs text-stone-500">{countFor(cat.name)} products</p>
                   </div>
                   <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-gold-100 text-gold-800 transition-colors group-hover:bg-primary group-hover:text-white">
