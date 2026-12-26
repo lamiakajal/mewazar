@@ -3,7 +3,7 @@ import { getAllProducts } from "@/lib/catalog";
 import { getSettings } from "@/lib/settings";
 import { clientIp, rateLimit, tooManyRequests } from "@/lib/rate-limit";
 import { askGemini, type ChatTurn } from "@/lib/assistant/gemini";
-import { buildGrounding, buildSystemPrompt, catalogFallback, looksSensitive } from "@/lib/assistant/context";
+import { buildCards, buildGrounding, buildSystemPrompt, catalogFallback, looksSensitive, parseAssistantOutput } from "@/lib/assistant/context";
 
 // Versioned JSON endpoint so the website and a future mobile app can share it.
 // Nothing is stored: the conversation lives in the browser and is re-sent with each request.
@@ -53,7 +53,10 @@ export async function POST(req: Request) {
   const [settings, products] = await Promise.all([getSettings(), getAllProducts()]);
   const result = await askGemini(buildSystemPrompt(buildGrounding(settings, products), locale), turns);
 
-  if (result.ok) return NextResponse.json({ reply: result.text, source: "ai" });
+  if (result.ok) {
+    const parsed = parseAssistantOutput(result.text);
+    return NextResponse.json({ reply: parsed.reply, source: "ai", products: buildCards(parsed.slugs, products, locale) });
+  }
 
   // Gemini failed (quota, timeout, outage, not configured): say so and offer real catalog matches only.
   const fallback = catalogFallback(last, products, settings.faq);
@@ -62,7 +65,7 @@ export async function POST(req: Request) {
       reply: result.kind === "not_configured" ? NOTICE[locale].off : NOTICE[locale].busy,
       source: "fallback",
       reason: result.kind,
-      products: fallback.products,
+      products: buildCards(fallback.products.map((p) => p.slug), products, locale),
       faq: fallback.faq,
     },
     { status: result.kind === "not_configured" ? 503 : 200 },

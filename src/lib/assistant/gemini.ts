@@ -31,7 +31,7 @@ export async function askGemini(system: string, turns: ChatTurn[]): Promise<Gemi
         body: JSON.stringify({
           systemInstruction: { parts: [{ text: system }] },
           contents: turns.map((t) => ({ role: t.role, parts: [{ text: t.text }] })),
-          generationConfig: { temperature: 0.3, maxOutputTokens: 700 },
+          generationConfig: { temperature: 0.3, maxOutputTokens: 900, responseMimeType: "application/json" },
         }),
         signal: controller.signal,
         cache: "no-store",
