@@ -3,6 +3,7 @@ import SettingsModel from "@/models/Settings";
 import { defaultSettings } from "@/lib/settings-defaults";
 import type { PublicSettings, StoreSettings } from "@/lib/settings-types";
 import type { PaymentOption } from "@/data/storeConfig";
+import { getGateway } from "@/lib/payments/registry";
 
 /** QR code image for a wallet/bank account (generated, so it always matches the saved number). */
 function qrFor(method: PaymentOption): string | undefined {
@@ -29,7 +30,12 @@ export function mergeSettings(stored: Partial<StoreSettings> | undefined): Store
     shipping: { ...d.shipping, ...s.shipping },
     announcement: { ...d.announcement, ...s.announcement },
     sale: { ...d.sale, ...s.sale },
-    payments: payments.map((p) => ({ ...p, qrCodeUrl: qrFor(p) })),
+    payments: payments.map((p) => {
+      // The two online-only methods always use their own provider; "ready" means its credentials exist on the server
+      const gateway = p.id === "stripe" || p.id === "sslcommerz" ? p.id : p.gateway;
+      const provider = getGateway(gateway);
+      return { ...p, gateway, gatewayReady: provider ? provider.isConfigured() : undefined, qrCodeUrl: qrFor(p) };
+    }),
     vouchers: Array.isArray(s.vouchers) ? s.vouchers : d.vouchers,
     couriers: Array.isArray(s.couriers) ? s.couriers : d.couriers,
     rewards: { ...d.rewards, ...s.rewards },

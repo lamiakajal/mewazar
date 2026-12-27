@@ -22,7 +22,7 @@ export interface IOrder extends Document {
     city: string;
     postalCode?: string;
   };
-  paymentMethod: "cod" | "jazzcash" | "easypaisa" | "sadapay" | "meezan";
+  paymentMethod: "cod" | "jazzcash" | "easypaisa" | "sadapay" | "meezan" | "stripe" | "sslcommerz";
   paymentStatus: "pending" | "verified" | "failed" | "refunded";
   transactionId?: string;
   voucherCode?: string;
@@ -104,7 +104,7 @@ const OrderSchema = new Schema<IOrder>(
     },
     paymentMethod: {
       type: String,
-      enum: ["cod", "jazzcash", "easypaisa", "sadapay", "meezan"],
+      enum: ["cod", "jazzcash", "easypaisa", "sadapay", "meezan", "stripe", "sslcommerz"],
       required: true,
     },
     paymentStatus: {

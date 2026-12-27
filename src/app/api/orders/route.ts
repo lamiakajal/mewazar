@@ -16,7 +16,7 @@ import { getGateway } from "@/lib/payments/registry";
 import Order from "@/models/Order";
 
 // Payment methods the Order model accepts
-const ORDER_PAYMENT_METHODS = ["cod", "jazzcash", "easypaisa", "sadapay", "meezan"] as const;
+const ORDER_PAYMENT_METHODS = ["cod", "jazzcash", "easypaisa", "sadapay", "meezan", "stripe", "sslcommerz"] as const;
 type OrderPaymentMethod = (typeof ORDER_PAYMENT_METHODS)[number];
 const isOrderPaymentMethod = (id: string): id is OrderPaymentMethod =>
   (ORDER_PAYMENT_METHODS as readonly string[]).includes(id);
@@ -168,6 +168,11 @@ export async function POST(req: Request) {
     // Online payment provider for this method (only counts when it is installed and configured)
     const gateway = getGateway(method.gateway);
     const gatewayReady = !!gateway && gateway.isConfigured();
+
+    // Online-only methods cannot be used unless their provider is installed and configured on the server
+    if ((methodId === "stripe" || methodId === "sslcommerz") && !gatewayReady) {
+      return NextResponse.json({ error: "This payment method is not available right now. Please choose another." }, { status: 400 });
+    }
 
     // Without an online provider, wallet and bank orders must carry the transaction ID the
     // customer got after sending the money, so the shop can match it with its own account.
@@ -345,6 +350,9 @@ export async function POST(req: Request) {
           customerName: shippingAddress.fullName,
           customerEmail: shippingAddress.email,
           customerPhone: shippingAddress.phone,
+          addressLine: shippingAddress.address,
+          city: shippingAddress.city,
+          postalCode: shippingAddress.postalCode,
           returnUrl: `${BRAND.siteUrl}/api/payments/callback/${gateway.id}`,
           webhookUrl: `${BRAND.siteUrl}/api/payments/webhook/${gateway.id}`,
         });

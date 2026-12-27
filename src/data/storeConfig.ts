@@ -11,7 +11,7 @@ export interface Voucher {
 }
 
 export interface PaymentOption {
-  id: "cod" | "jazzcash" | "easypaisa" | "sadapay" | "nayapay" | "meezan";
+  id: "cod" | "jazzcash" | "easypaisa" | "sadapay" | "nayapay" | "meezan" | "stripe" | "sslcommerz";
   name: string;
   subtitle: string;
   discountPercent: number;
@@ -21,6 +21,8 @@ export interface PaymentOption {
   qrCodeUrl?: string;
   /** Online payment provider id (see lib/payments). Empty = manual payment with a transaction ID. */
   gateway?: string;
+  /** Set by the server: false when this method needs an online provider whose credentials are missing. Never saved. */
+  gatewayReady?: boolean;
   accountDetails: {
     title: string;
     accountNumber: string;
@@ -108,6 +110,24 @@ export const initialStoreConfig: StoreOffersConfig = {
         iban: "PK54MEZN0001020304050607",
         raastId: "03001234567",
       },
+    },
+    {
+      id: "stripe",
+      name: "Card payment (Stripe)",
+      subtitle: "Pay securely by Visa or Mastercard on Stripe's payment page",
+      discountPercent: 0,
+      isActive: false,
+      gateway: "stripe",
+      accountDetails: { title: "Online card payment", accountNumber: "N/A" },
+    },
+    {
+      id: "sslcommerz",
+      name: "Cards & mobile wallets (SSLCommerz)",
+      subtitle: "Pay on SSLCommerz's secure page with the methods your account supports",
+      discountPercent: 0,
+      isActive: false,
+      gateway: "sslcommerz",
+      accountDetails: { title: "Online payment", accountNumber: "N/A" },
     },
   ],
   vouchers: [
