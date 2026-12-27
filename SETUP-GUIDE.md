@@ -126,3 +126,22 @@ stored on a CDN, delivered as WebP/AVIF automatically, and load faster on phones
 How it stays safe: the admin page asks your server for a one-time signature (staff only), then sends the photo straight to Cloudinary.
 The secret never reaches the browser. Only JPG, PNG and WebP are accepted. Removing a photo in the admin does not delete it from Cloudinary;
 you can clean unused files in the Cloudinary Media Library.
+
+## Demo accounts (optional, for a separate demo site only)
+Demo accounts let visitors look around as a buyer, a seller (moderator) or an admin without being able to change anything.
+
+**Important:** the demo password is public. The Demo Admin can read every order, customer and message in the database
+it signs in to, so use demo accounts **only on a separate demo or staging site that has its own demo database**, never on the live shop.
+
+1. Create a second MongoDB database whose name contains `demo` (for example `mewazar-demo`) and point a separate deployment at it.
+2. In that deployment set `ENABLE_DEMO_ACCOUNTS=true` (plus the usual variables).
+3. From your computer, with the demo database in `MONGODB_URI`:
+   ```bash
+   npm run seed:demo -- --dry-run   # shows what would happen
+   npm run seed:demo                # creates buyer@, seller@ and admin@ demo.mewazar.test
+   ```
+   The script refuses to run on a database whose name does not contain demo, staging, test or dev, and never changes real accounts.
+4. Open `/login`: the **Demo credentials** card appears with one-click fill buttons.
+
+Read-only is enforced on the server (`src/proxy.ts`): every request that would change data is refused for demo accounts, whatever the page shows.
+Turn `ENABLE_DEMO_ACCOUNTS` off and the demo accounts stop working immediately.
