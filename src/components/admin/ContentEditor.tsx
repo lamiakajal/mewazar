@@ -6,6 +6,7 @@ import { Plus, RotateCcw, Trash2, Upload } from "lucide-react";
 import { LogoMark } from "@/components/ui/Logo";
 import { PAGE_DEFAULTS } from "@/lib/page-defaults";
 import type { PageKey, StoreSettings } from "@/lib/settings-types";
+import { uploadImage } from "@/lib/upload-client";
 
 const inputClass =
   "w-full rounded-xl border border-stone-300 bg-stone-50 px-3.5 py-2.5 text-sm text-stone-800 focus:border-gold-500 focus:outline-none focus:ring-2 focus:ring-gold-500/40";
@@ -67,12 +68,7 @@ export default function ContentEditor({ initial }: { initial: Sections }) {
     setUploading(true);
     setMessage(null);
     try {
-      const body = new FormData();
-      body.append("file", file);
-      const res = await fetch("/api/admin/upload", { method: "POST", body });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(data.error || "Upload failed");
-      patchBrand({ logoUrl: data.url });
+      patchBrand({ logoUrl: await uploadImage(file, "content") });
     } catch (e) {
       setMessage({ text: e instanceof Error ? e.message : "Upload failed", ok: false });
     } finally {
