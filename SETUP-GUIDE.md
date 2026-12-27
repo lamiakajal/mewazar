@@ -109,3 +109,20 @@ After the site is live, follow [docs/SEO-GUIDE.md](docs/SEO-GUIDE.md): verify th
 - **Admin page says "Admin access only"**: the signed-in email must be listed in `ADMIN_EMAILS`, and you must sign in with Google/GitHub (not a password). Sign out and in again after changing it.
 - **Emails are not arriving**: check `RESEND_API_KEY`, the verified domain and the spam folder.
 - **Images from other websites do not show**: use the Upload button instead.
+
+## Cloudinary photo uploads (optional)
+Without Cloudinary, photos you upload in the admin are stored in the database (fine for a small catalog). With Cloudinary they are
+stored on a CDN, delivered as WebP/AVIF automatically, and load faster on phones.
+
+1. Create a free account at https://cloudinary.com and open the **Console**.
+2. Copy the **Cloud name**, **API Key** and **API Secret** (Console, Settings, API Keys).
+3. In your hosting provider (for example Vercel, Project, Settings, Environment Variables) add:
+   `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET`. For local work put them in `.env.local`.
+   Never put the API secret in code, in a `NEXT_PUBLIC_` variable, or in a chat.
+4. Redeploy. In **Admin, Products** the uploader now sends photos to Cloudinary (folders `mewazar/products`, `mewazar/categories`, `mewazar/content`).
+   You can drag photos in, see progress, reorder, set the main photo, replace or remove them.
+5. Photos you uploaded before stay where they are and keep working.
+
+How it stays safe: the admin page asks your server for a one-time signature (staff only), then sends the photo straight to Cloudinary.
+The secret never reaches the browser. Only JPG, PNG and WebP are accepted. Removing a photo in the admin does not delete it from Cloudinary;
+you can clean unused files in the Cloudinary Media Library.
