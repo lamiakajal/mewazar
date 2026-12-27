@@ -145,3 +145,39 @@ it signs in to, so use demo accounts **only on a separate demo or staging site t
 
 Read-only is enforced on the server (`src/proxy.ts`): every request that would change data is refused for demo accounts, whatever the page shows.
 Turn `ENABLE_DEMO_ACCOUNTS` off and the demo accounts stop working immediately.
+
+## Online payments: Stripe and SSLCommerz (optional)
+Cash on Delivery and the manual wallet/bank options keep working exactly as before. Stripe and SSLCommerz are extra methods.
+A method appears at checkout only when (1) its keys are set on the server and (2) you switched it on in **Admin, Settings, Payment methods**.
+Secret keys live only in your hosting settings, never in the admin form, code or chat. Customers pay on the provider's own page, so card details never reach your server.
+
+**Before you start, check two business facts with each provider** (I could not verify them for you):
+- Can *your business* open a merchant account with them? Stripe and SSLCommerz only onboard businesses in the countries they support.
+- Can your account charge in the shop's currency (PKR)? The shop sends order totals in PKR and never converts them.
+  SSLCommerz is a Bangladesh-based provider; its bKash, Nagad and Rocket wallets are Bangladeshi. If your store ID cannot settle PKR, SSLCommerz refuses
+  the payment and checkout shows "online payment is not available right now" (nothing is charged). You can set `SSLCZ_CURRENCY` only if SSLCommerz confirms
+  that currency for your store; the amount is not converted, so do not set a different currency just to make it pass.
+
+### Stripe
+1. Create a Stripe account and stay in **Test mode** first.
+2. Developers, API keys: copy the **Secret key** into `STRIPE_SECRET_KEY`.
+3. Developers, Webhooks, Add endpoint: URL `https://YOUR-DOMAIN/api/payments/webhook/stripe`, events
+   `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `checkout.session.async_payment_failed`, `checkout.session.expired`.
+   Copy the endpoint's **Signing secret** (`whsec_...`) into `STRIPE_WEBHOOK_SECRET`.
+4. Redeploy, then in Admin, Settings, switch **Card payment (Stripe)** on and save.
+5. Test with Stripe's test card `4242 4242 4242 4242` (any future date, any CVC). The order becomes "paid" only when Stripe's signed webhook arrives.
+6. Local testing: `stripe listen --forward-to localhost:3000/api/payments/webhook/stripe` (Stripe CLI) prints a temporary `whsec_...`.
+
+### SSLCommerz
+1. Register a sandbox account at https://developer.sslcommerz.com/registration/ ; they email your Store ID and Store Password.
+2. Set `SSLCZ_STORE_ID` and `SSLCZ_STORE_PASSWORD`. Leave `SSLCZ_IS_LIVE` empty for the sandbox.
+3. Ask SSLCommerz to allow your IPN URL `https://YOUR-DOMAIN/api/payments/webhook/sslcommerz` (set in their merchant panel under IPN settings).
+   Customer return URLs are created automatically (`/api/payments/callback/sslcommerz`).
+4. Redeploy, then in Admin, Settings, switch **Cards & mobile wallets (SSLCommerz)** on and save.
+5. Test in the sandbox with their test cards. Every payment is re-checked with SSLCommerz's Order Validation API against your order number, amount and currency before it counts.
+6. For live payments set `SSLCZ_IS_LIVE=true` with your live Store ID/Password. SSLCommerz may require your server's outgoing IP to be registered for live validation.
+
+### How safe-by-design this is
+- The amount charged is always your order total from the database, never a value from the browser.
+- A payment is only marked paid after Stripe's signature check, or SSLCommerz's own validation, matches the order. Duplicate notifications are ignored.
+- Stock is reserved when the order is placed (as before). Reward coins are still awarded when the order is delivered (as before).
