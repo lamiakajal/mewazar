@@ -41,7 +41,14 @@ export default async function AdminLayout({ children }: { children: React.ReactN
     <div dir="ltr" lang="en" data-admin-root className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
       <div className="grid gap-6 lg:grid-cols-[14rem_1fr]">
         <AdminNav access={staff} />
-        <div className="min-w-0">{children}</div>
+        <div className="min-w-0">
+          {staff.isDemo && (
+            <p role="status" className="mb-4 rounded-xl border border-gold-400 bg-gold-100 px-4 py-3 text-sm font-semibold text-gold-ink">
+              You are using a read-only demo account. You can look around, but changes are disabled to protect store data.
+            </p>
+          )}
+          {children}
+        </div>
       </div>
     </div>
   );
