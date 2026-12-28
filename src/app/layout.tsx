@@ -24,6 +24,7 @@ import { SettingsProvider } from "@/context/SettingsContext";
 import { getSettings, toPublicSettings } from "@/lib/settings";
 import { getAllProducts } from "@/lib/catalog";
 import { BRAND } from "@/data/brand";
+import { ConfirmProvider } from "@/context/ConfirmContext";
 
 // Font CSS variables must not share a name with the Tailwind theme variables
 // (--font-sans / --font-display), otherwise they reference themselves.
@@ -126,6 +127,7 @@ export default async function RootLayout({
         <AuthProvider>
           <SettingsProvider value={toPublicSettings(settings, saleCount)}>
             <ToastProvider>
+            <ConfirmProvider>
             <CartProvider>
               <WishlistProvider>
                 <Navbar />
@@ -141,6 +143,7 @@ export default async function RootLayout({
                 <BackToTop />
               </WishlistProvider>
             </CartProvider>
+            </ConfirmProvider>
             </ToastProvider>
           </SettingsProvider>
         </AuthProvider>
