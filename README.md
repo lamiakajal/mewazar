@@ -47,12 +47,24 @@ light and a dark theme, and works in English and Urdu (right-to-left).
 - Light theme and a redesigned dark theme (aubergine surfaces, warm off-white text, gold accents) with contrast-checked token pairs
 - English (default) and Urdu with an automatic `lang`/`dir` switch and a remembered choice; fixed storefront text (navigation, cart, checkout, forms, messages, footer) is translated, layouts mirror for right-to-left, and owner-written content (product text, policies, settings) shows as entered. Product name and description can be entered in Urdu from the admin
 
-**Shopping assistant (optional)**
+**Mewazar Concierge, the shopping assistant (optional)**
 - Chat widget backed by Google Gemini, called only from the server at `POST /api/v1/assistant/chat`
+- Quick-reply question chips, a reset button, a typing indicator, and inline product cards (photo, price, stock, View Product, Add to Cart). Cards are built from real catalog records only; a product the model invents is dropped
 - Answers are grounded in the live catalog, delivery fee and thresholds, FAQ and owner-written delivery and returns policies
 - It cannot place orders, take payments or change accounts, and messages that look like card numbers, OTPs or passwords are never sent to Gemini
 - When Gemini is unavailable, over quota or not configured, it says so and lists matching catalog items instead of inventing an answer
 - Conversations are kept in the browser tab only; nothing is stored on the server
+
+**Online payments (optional)**
+- Cash on Delivery and the manual wallet/bank methods work as before. Stripe (cards) and SSLCommerz can be added: each appears at checkout only when its keys are set on the server and the owner switches it on in Admin, Settings
+- Amounts always come from the order in the database. A payment counts only after Stripe's signed webhook, or SSLCommerz's own validation, matches the order; duplicates are ignored
+- Check with each provider that your business and currency are supported (see [SETUP-GUIDE.md](SETUP-GUIDE.md))
+
+**Photos**
+- Admin uploads go straight to Cloudinary with a one-time server signature when configured (WebP/AVIF delivery), otherwise they are stored in the database as before
+
+**Demo accounts (off by default, for a separate demo site)**
+- Optional Demo Buyer, Demo Seller and Demo Admin logins on `/login`. They are read-only, enforced on the server in `src/proxy.ts`. Never enable them on a site with real customer data
 
 **Admin panel (`/admin`)**
 
@@ -94,6 +106,8 @@ Captured from the running app with the starter demo catalog. No real orders, cus
 | Database | MongoDB with Mongoose |
 | Auth | NextAuth (Google, GitHub, credentials), bcrypt |
 | AI assistant | Google Gemini REST API (server-side, optional) |
+| Photos | Cloudinary (optional, signed direct uploads) |
+| Payments | Stripe Checkout and SSLCommerz (optional), plus manual methods |
 | Email | Resend HTTP API |
 | Rate limiting | In-memory, or Upstash Redis when configured |
 | Hosting | Vercel (any Node 20+ host works) |
@@ -145,6 +159,10 @@ Names only. Never commit values; set them in `.env.local` locally and in your ho
 | `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` | no | Shared rate limiting across server instances |
 | `GEMINI_API_KEY` | no | Enables the shopping assistant. Server-side only, never `NEXT_PUBLIC_` |
 | `GEMINI_MODEL` | no | Gemini model name; defaults to `gemini-3.5-flash-lite`. Confirm your key can use it on the free tier |
+| `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` | no | Cloudinary photo uploads (secret stays on the server) |
+| `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY` | no | Stripe payments (the publishable key is not used by hosted Checkout) |
+| `SSLCZ_STORE_ID`, `SSLCZ_STORE_PASSWORD`, `SSLCZ_IS_LIVE`, `SSLCZ_CURRENCY` | no | SSLCommerz payments (sandbox unless `SSLCZ_IS_LIVE=true`) |
+| `ENABLE_DEMO_ACCOUNTS` | no | `true` switches on the demo logins, for a separate demo site only |
 
 ## Scripts and checks
 | Command | Description |
