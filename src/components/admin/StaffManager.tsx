@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Crown, Trash2, UserPlus } from "lucide-react";
 import { DEFAULT_MODERATOR_PERMISSIONS, PERMISSIONS, type PermissionKey } from "@/lib/permissions";
+import { useConfirm } from "@/context/ConfirmContext";
 
 export interface StaffMember {
   _id: string;
@@ -39,9 +40,10 @@ function ModeratorCard({ member, onDone }: { member: StaffMember; onDone: () => 
   const [permissions, setPermissions] = useState<PermissionKey[]>(member.permissions);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
+  const confirm = useConfirm();
 
   const call = async (method: "PATCH" | "DELETE") => {
-    if (method === "DELETE" && !window.confirm(`Remove ${member.email} from the team?`)) return;
+    if (method === "DELETE" && !(await confirm({ title: `Remove ${member.email} from the team?`, confirmLabel: "Remove", danger: true }))) return;
     setBusy(true);
     setMessage("");
     try {

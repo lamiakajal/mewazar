@@ -6,11 +6,13 @@ import { useToast } from "@/context/ToastContext";
 import { accountInputClass, type AccountData, type SavedAddress } from "@/components/account/types";
 import Tr from "@/components/ui/Tr";
 import { useLocale } from "@/i18n/useLocale";
+import { useConfirm } from "@/context/ConfirmContext";
 
 const EMPTY: SavedAddress = { label: "Home", fullName: "", phone: "", address: "", city: "", postalCode: "", isDefault: false };
 
 /** Up to five saved delivery addresses; the default one fills the checkout form. */
 export default function AddressBook({ account, onSaved }: { account: AccountData; onSaved: (a: AccountData) => void }) {
+  const confirm = useConfirm();
   const { tr } = useLocale();
   const toast = useToast();
   const [list, setList] = useState<SavedAddress[]>(account.addresses);
@@ -51,8 +53,8 @@ export default function AddressBook({ account, onSaved }: { account: AccountData
   };
 
   const setDefault = (index: number) => persist(list.map((a, i) => ({ ...a, isDefault: i === index })));
-  const remove = (index: number) => {
-    if (window.confirm("Delete this address?")) persist(list.filter((_, i) => i !== index));
+  const remove = async (index: number) => {
+    if (await confirm({ title: "Delete this address?", confirmLabel: "Delete", danger: true })) persist(list.filter((_, i) => i !== index));
   };
 
   const patchDraft = (p: Partial<SavedAddress>) => editing && setEditing({ ...editing, draft: { ...editing.draft, ...p } });

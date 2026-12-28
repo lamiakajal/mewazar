@@ -377,4 +377,6 @@ export const UI_UR: Record<string, string> = {
   "Sign In": "سائن اِن",
   "Already have an account? Sign In": "پہلے سے اکاؤنٹ ہے؟ سائن اِن کریں",
   "Don't have an account? Sign Up": "اکاؤنٹ نہیں ہے؟ سائن اپ کریں",
+  "Delete this address?": "کیا یہ پتہ حذف کریں؟",
+  "Confirm": "تصدیق کریں",
 };
