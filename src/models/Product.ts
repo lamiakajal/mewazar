@@ -19,6 +19,8 @@ export interface IProduct {
   isFeatured: boolean;
   isNewArrival: boolean;
   active: boolean;
+  /** Retired from the shop but kept so past orders and reviews stay readable. */
+  archived?: boolean;
   sortOrder: number;
 }
 
@@ -52,6 +54,7 @@ const ProductSchema = new Schema<IProduct>(
     // Not called "isNew": Mongoose reserves that name
     isNewArrival: { type: Boolean, default: false },
     active: { type: Boolean, default: true },
+    archived: { type: Boolean, default: false },
     sortOrder: { type: Number, default: 0 },
   },
   { timestamps: true },

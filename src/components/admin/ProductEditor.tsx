@@ -25,6 +25,7 @@ export interface ProductFormData {
   isFeatured: boolean;
   isNew: boolean;
   active: boolean;
+  archived: boolean;
 }
 
 const EMPTY: ProductFormData = {
@@ -44,6 +45,7 @@ const EMPTY: ProductFormData = {
   isFeatured: false,
   isNew: true,
   active: true,
+  archived: false,
 };
 
 const inputClass =
@@ -146,12 +148,25 @@ export default function ProductEditor({ id, initial }: { id?: string; initial?: 
               <input
                 type="checkbox"
                 checked={form[key]}
-                onChange={(e) => set(key, e.target.checked)}
+                onChange={(e) =>
+                  key === "active" && e.target.checked
+                    ? setForm((f) => ({ ...f, active: true, archived: false }))
+                    : set(key, e.target.checked)
+                }
                 className="h-4 w-4 accent-primary"
               />
               {label}
             </label>
           ))}
+          <label className="flex cursor-pointer items-center gap-2 text-sm font-semibold text-stone-700">
+            <input
+              type="checkbox"
+              checked={form.archived}
+              onChange={(e) => setForm((f) => ({ ...f, archived: e.target.checked, active: e.target.checked ? false : f.active }))}
+              className="h-4 w-4 accent-primary"
+            />
+            Archived (retired, kept for order history)
+          </label>
         </div>
         <div className="sm:col-span-2">
           <Field label="Description">

@@ -121,7 +121,8 @@ stored on a CDN, delivered as WebP/AVIF automatically, and load faster on phones
    Never put the API secret in code, in a `NEXT_PUBLIC_` variable, or in a chat.
 4. Redeploy. In **Admin, Products** the uploader now sends photos to Cloudinary (folders `mewazar/products`, `mewazar/categories`, `mewazar/content`).
    You can drag photos in, see progress, reorder, set the main photo, replace or remove them.
-5. Photos you uploaded before stay where they are and keep working.
+5. Customers' review photos and profile pictures also go to Cloudinary (folders `mewazar/reviews`, `mewazar/avatars`). Our server still checks them first (signed in, real image type, size, hourly limit).
+6. Photos you uploaded before stay where they are and keep working.
 
 How it stays safe: the admin page asks your server for a one-time signature (staff only), then sends the photo straight to Cloudinary.
 The secret never reaches the browser. Only JPG, PNG and WebP are accepted. Removing a photo in the admin does not delete it from Cloudinary;

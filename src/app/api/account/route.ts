@@ -59,16 +59,18 @@ export async function PATCH(req: Request) {
     user.addresses = parsed.data;
   }
 
+  let previousImage = "";
   if (body.image !== undefined) {
     const next = String(body.image);
     if (next && !UPLOADED_IMAGE.test(next)) {
       return NextResponse.json({ error: "Please upload the photo again" }, { status: 400 });
     }
-    // The previous uploaded photo is no longer needed
-    await deleteUnusedUploads([user.image ?? ""], [next]);
+    previousImage = user.image ?? "";
     user.image = next;
   }
 
   await user.save();
+  // The previous uploaded photo is no longer needed (checked after saving so it is no longer referenced)
+  if (previousImage) await deleteUnusedUploads([previousImage], [user.image ?? ""]);
   return NextResponse.json({ account: toPublic(user) });
 }

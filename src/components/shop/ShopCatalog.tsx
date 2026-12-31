@@ -155,7 +155,7 @@ export default function ShopCatalog({ products: allProducts }: { products: Produ
         <div className="mb-8 flex flex-col gap-4 rounded-2xl border border-stone-200/80 bg-surface p-4 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-sm text-stone-600">
             <Tr>Showing</Tr> <strong className="text-stone-900">{filtered.length}</strong>{" "}
-            {filtered.length === 1 ? "product" : "products"}
+            <Tr>{filtered.length === 1 ? "product" : "products"}</Tr>
           </p>
 
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6">

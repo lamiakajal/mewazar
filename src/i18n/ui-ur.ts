@@ -379,4 +379,11 @@ export const UI_UR: Record<string, string> = {
   "Don't have an account? Sign Up": "اکاؤنٹ نہیں ہے؟ سائن اپ کریں",
   "Delete this address?": "کیا یہ پتہ حذف کریں؟",
   "Confirm": "تصدیق کریں",
+  "Free delivery over": "مفت ڈیلیوری:",
+  "with Cash on Delivery nationwide": "اس سے زیادہ کے آرڈر پر، ملک بھر میں کیش آن ڈیلیوری کے ساتھ",
+  "more for free delivery": "مزید، مفت ڈیلیوری کے لیے",
+  "Showing": "دکھائی جا رہی ہیں",
+  "product": "پروڈکٹ",
+  "products": "مصنوعات",
+  "Up to": "زیادہ سے زیادہ",
 };

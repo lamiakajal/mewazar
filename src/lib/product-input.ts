@@ -21,6 +21,7 @@ export interface ProductInput {
   isFeatured: boolean;
   isNewArrival: boolean;
   active: boolean;
+  archived: boolean;
 }
 
 export const slugify = (value: string): string =>
@@ -106,7 +107,9 @@ export function parseProductInput(
       variants,
       isFeatured: !!b.isFeatured,
       isNewArrival: !!b.isNew,
-      active: b.active === undefined ? true : !!b.active,
+      // An archived product is never visible in the shop
+      active: !b.archived && (b.active === undefined ? true : !!b.active),
+      archived: !!b.archived,
     },
   };
 }

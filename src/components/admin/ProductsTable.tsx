@@ -14,10 +14,11 @@ export interface ProductRow {
   image: string;
   fallbackSlug?: string;
   active: boolean;
+  archived?: boolean;
   variants: { weight: string; price: number; stock: number }[];
 }
 
-type Status = "all" | "live" | "hidden" | "low" | "out";
+type Status = "all" | "live" | "hidden" | "archived" | "low" | "out";
 
 /** Admin product list with search and filters, so a long catalog stays easy to manage. */
 export default function ProductsTable({ rows, categories }: { rows: ProductRow[]; categories: string[] }) {
@@ -31,6 +32,9 @@ export default function ProductsTable({ rows, categories }: { rows: ProductRow[]
       if (q && !`${p.name} ${p.category} ${p.variants.map((v) => v.weight).join(" ")}`.toLowerCase().includes(q)) return false;
       if (category !== "all" && p.category !== category) return false;
       const stock = p.variants.map((v) => v.stock);
+      if (status === "archived") return !!p.archived;
+      // Archived products are kept out of every other view so the working list stays tidy
+      if (status !== "all" && p.archived) return false;
       if (status === "live") return p.active;
       if (status === "hidden") return !p.active;
       if (status === "out") return stock.some((n) => n === 0);
@@ -70,6 +74,7 @@ export default function ProductsTable({ rows, categories }: { rows: ProductRow[]
             <option value="all">All statuses</option>
             <option value="live">Live</option>
             <option value="hidden">Hidden</option>
+            <option value="archived">Archived</option>
             <option value="low">Low stock (5 or fewer)</option>
             <option value="out">Out of stock</option>
           </select>
@@ -123,8 +128,8 @@ export default function ProductsTable({ rows, categories }: { rows: ProductRow[]
                   </ul>
                 </td>
                 <td className="px-4 py-3">
-                  <span className={`rounded-full px-2.5 py-1 text-sm font-bold ${p.active ? "bg-leaf-100 text-leaf-700" : "bg-stone-200 text-stone-700"}`}>
-                    {p.active ? "Live" : "Hidden"}
+                  <span className={`rounded-full px-2.5 py-1 text-sm font-bold ${p.archived ? "bg-rose-100 text-rose-700" : p.active ? "bg-leaf-100 text-leaf-700" : "bg-stone-200 text-stone-700"}`}>
+                    {p.archived ? "Archived" : p.active ? "Live" : "Hidden"}
                   </span>
                 </td>
                 <td className="px-4 py-3">

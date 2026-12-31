@@ -57,7 +57,8 @@ export default async function AdminProducts() {
             category: p.category,
             image: p.images[0] ?? "",
             fallbackSlug: categoryByName(p.category, categories)?.slug,
-            active: p.active !== false,
+            active: p.active !== false && p.archived !== true,
+            archived: p.archived === true,
             variants: p.variants.map((v) => ({ weight: v.weight, price: v.price, stock: v.stock })),
           }))}
         />
