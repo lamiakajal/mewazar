@@ -3,12 +3,15 @@ import { authOptions } from "@/lib/auth";
 import { connectToDatabase } from "@/lib/mongodb";
 import User from "@/models/User";
 import { PERMISSION_KEYS, type PermissionKey } from "@/lib/permissions";
+import { demoAccountsEnabled } from "@/lib/demo";
 
 export interface StaffAccess {
   email: string;
   name: string;
   role: "admin" | "moderator";
   permissions: PermissionKey[];
+  /** Public read-only demo account. */
+  isDemo: boolean;
 }
 
 /**
@@ -23,21 +26,25 @@ export async function getStaff(): Promise<StaffAccess | null> {
   if (!email) return null;
 
   const provider = (session?.user as { provider?: string } | undefined)?.provider;
-  // Only Google and GitHub confirm the email address, so staff cannot use a password or Facebook
-  if (provider === "credentials" || provider === "facebook") return null;
+  // Only Google and GitHub confirm the email address, so staff cannot use a password or Facebook.
+  // The one exception is a demo account while the owner has demo mode switched on (it is read-only, see proxy.ts).
+  if (provider === "facebook") return null;
+  if (provider === "credentials" && !demoAccountsEnabled()) return null;
 
   try {
     await connectToDatabase();
     const user = await User.findOne({ email, role: { $in: ["admin", "moderator"] } })
-      .select("name role permissions")
-      .lean<{ name: string; role: "admin" | "moderator"; permissions?: string[] }>();
+      .select("name role permissions isDemo")
+      .lean<{ name: string; role: "admin" | "moderator"; permissions?: string[]; isDemo?: boolean }>();
     if (!user) return null;
+    // A password sign-in is only valid for staff when it is a demo account
+    if (provider === "credentials" && !user.isDemo) return null;
 
     const permissions =
       user.role === "admin"
         ? PERMISSION_KEYS
         : PERMISSION_KEYS.filter((key) => user.permissions?.includes(key));
-    return { email, name: user.name, role: user.role, permissions };
+    return { email, name: user.name, role: user.role, permissions, isDemo: !!user.isDemo };
   } catch {
     return null;
   }

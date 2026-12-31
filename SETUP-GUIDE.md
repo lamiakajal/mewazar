@@ -109,3 +109,75 @@ After the site is live, follow [docs/SEO-GUIDE.md](docs/SEO-GUIDE.md): verify th
 - **Admin page says "Admin access only"**: the signed-in email must be listed in `ADMIN_EMAILS`, and you must sign in with Google/GitHub (not a password). Sign out and in again after changing it.
 - **Emails are not arriving**: check `RESEND_API_KEY`, the verified domain and the spam folder.
 - **Images from other websites do not show**: use the Upload button instead.
+
+## Cloudinary photo uploads (optional)
+Without Cloudinary, photos you upload in the admin are stored in the database (fine for a small catalog). With Cloudinary they are
+stored on a CDN, delivered as WebP/AVIF automatically, and load faster on phones.
+
+1. Create a free account at https://cloudinary.com and open the **Console**.
+2. Copy the **Cloud name**, **API Key** and **API Secret** (Console, Settings, API Keys).
+3. In your hosting provider (for example Vercel, Project, Settings, Environment Variables) add:
+   `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET`. For local work put them in `.env.local`.
+   Never put the API secret in code, in a `NEXT_PUBLIC_` variable, or in a chat.
+4. Redeploy. In **Admin, Products** the uploader now sends photos to Cloudinary (folders `mewazar/products`, `mewazar/categories`, `mewazar/content`).
+   You can drag photos in, see progress, reorder, set the main photo, replace or remove them.
+5. Photos you uploaded before stay where they are and keep working.
+
+How it stays safe: the admin page asks your server for a one-time signature (staff only), then sends the photo straight to Cloudinary.
+The secret never reaches the browser. Only JPG, PNG and WebP are accepted. Removing a photo in the admin does not delete it from Cloudinary;
+you can clean unused files in the Cloudinary Media Library.
+
+## Demo accounts (optional, for a separate demo site only)
+Demo accounts let visitors look around as a buyer, a seller (moderator) or an admin without being able to change anything.
+
+**Important:** the demo password is public. The Demo Admin can read every order, customer and message in the database
+it signs in to, so use demo accounts **only on a separate demo or staging site that has its own demo database**, never on the live shop.
+
+1. Create a second MongoDB database whose name contains `demo` (for example `mewazar-demo`) and point a separate deployment at it.
+2. In that deployment set `ENABLE_DEMO_ACCOUNTS=true` (plus the usual variables).
+3. From your computer, with the demo database in `MONGODB_URI`:
+   ```bash
+   npm run seed:demo -- --dry-run   # shows what would happen
+   npm run seed:demo                # creates buyer@, seller@ and admin@ demo.mewazar.test
+   ```
+   The script refuses to run on a database whose name does not contain demo, staging, test or dev, and never changes real accounts.
+4. Open `/login`: the **Demo credentials** card appears with one-click fill buttons.
+
+Read-only is enforced on the server (`src/proxy.ts`): every request that would change data is refused for demo accounts, whatever the page shows.
+Turn `ENABLE_DEMO_ACCOUNTS` off and the demo accounts stop working immediately.
+
+## Online payments: Stripe and SSLCommerz (optional)
+Cash on Delivery and the manual wallet/bank options keep working exactly as before. Stripe and SSLCommerz are extra methods.
+A method appears at checkout only when (1) its keys are set on the server and (2) you switched it on in **Admin, Settings, Payment methods**.
+Secret keys live only in your hosting settings, never in the admin form, code or chat. Customers pay on the provider's own page, so card details never reach your server.
+
+**Before you start, check two business facts with each provider** (I could not verify them for you):
+- Can *your business* open a merchant account with them? Stripe and SSLCommerz only onboard businesses in the countries they support.
+- Can your account charge in the shop's currency (PKR)? The shop sends order totals in PKR and never converts them.
+  SSLCommerz is a Bangladesh-based provider; its bKash, Nagad and Rocket wallets are Bangladeshi. If your store ID cannot settle PKR, SSLCommerz refuses
+  the payment and checkout shows "online payment is not available right now" (nothing is charged). You can set `SSLCZ_CURRENCY` only if SSLCommerz confirms
+  that currency for your store; the amount is not converted, so do not set a different currency just to make it pass.
+
+### Stripe
+1. Create a Stripe account and stay in **Test mode** first.
+2. Developers, API keys: copy the **Secret key** into `STRIPE_SECRET_KEY`.
+3. Developers, Webhooks, Add endpoint: URL `https://YOUR-DOMAIN/api/payments/webhook/stripe`, events
+   `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `checkout.session.async_payment_failed`, `checkout.session.expired`.
+   Copy the endpoint's **Signing secret** (`whsec_...`) into `STRIPE_WEBHOOK_SECRET`.
+4. Redeploy, then in Admin, Settings, switch **Card payment (Stripe)** on and save.
+5. Test with Stripe's test card `4242 4242 4242 4242` (any future date, any CVC). The order becomes "paid" only when Stripe's signed webhook arrives.
+6. Local testing: `stripe listen --forward-to localhost:3000/api/payments/webhook/stripe` (Stripe CLI) prints a temporary `whsec_...`.
+
+### SSLCommerz
+1. Register a sandbox account at https://developer.sslcommerz.com/registration/ ; they email your Store ID and Store Password.
+2. Set `SSLCZ_STORE_ID` and `SSLCZ_STORE_PASSWORD`. Leave `SSLCZ_IS_LIVE` empty for the sandbox.
+3. Ask SSLCommerz to allow your IPN URL `https://YOUR-DOMAIN/api/payments/webhook/sslcommerz` (set in their merchant panel under IPN settings).
+   Customer return URLs are created automatically (`/api/payments/callback/sslcommerz`).
+4. Redeploy, then in Admin, Settings, switch **Cards & mobile wallets (SSLCommerz)** on and save.
+5. Test in the sandbox with their test cards. Every payment is re-checked with SSLCommerz's Order Validation API against your order number, amount and currency before it counts.
+6. For live payments set `SSLCZ_IS_LIVE=true` with your live Store ID/Password. SSLCommerz may require your server's outgoing IP to be registered for live validation.
+
+### How safe-by-design this is
+- The amount charged is always your order total from the database, never a value from the browser.
+- A payment is only marked paid after Stripe's signature check, or SSLCommerz's own validation, matches the order. Duplicate notifications are ignored.
+- Stock is reserved when the order is placed (as before). Reward coins are still awarded when the order is delivered (as before).

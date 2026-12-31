@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import Image from "next/image";
 import ProductArt from "@/components/ui/ProductArt";
 import { useSettings } from "@/context/SettingsContext";
+import { optimizeCloudinaryUrl } from "@/lib/cloudinary-url";
 
 interface ProductImageProps {
   src: string;
@@ -47,7 +48,7 @@ export default function ProductImage({
 
   return (
     <Image
-      src={src}
+      src={isExternal ? optimizeCloudinaryUrl(src) : src}
       unoptimized={isExternal}
       alt={alt}
       fill

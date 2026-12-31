@@ -1,5 +1,6 @@
 import { NextAuthOptions } from "next-auth";
 import CredentialsProvider from "next-auth/providers/credentials";
+import { demoAccountsEnabled } from "@/lib/demo";
 import GoogleProvider from "next-auth/providers/google";
 import GitHubProvider from "next-auth/providers/github";
 import FacebookProvider from "next-auth/providers/facebook";
@@ -74,6 +75,11 @@ export const authOptions: NextAuthOptions = {
         const user = await User.findOne({
           email: credentials.email.toLowerCase(),
         }).select("+password");
+
+        // Demo accounts exist only while the owner has switched demo mode on
+        if (user?.isDemo && !demoAccountsEnabled()) {
+          throw new Error("Invalid email or password");
+        }
 
         // One generic message so nobody can find out which emails have accounts
         if (!user || !user.password) {
@@ -153,12 +159,11 @@ export const authOptions: NextAuthOptions = {
       if (!user && token.email && (trigger === "update" || refreshDue)) {
         try {
           await connectToDatabase();
-          const fresh = await User.findOne({
-            email: String(token.email).toLowerCase(),
-          })
-            .select("role name image")
-            .lean<{ role?: string; name?: string; image?: string }>();
+          const fresh = await User.findOne({ email: String(token.email).toLowerCase() })
+            .select("role name image isDemo")
+            .lean<{ role?: string; name?: string; image?: string; isDemo?: boolean }>();
           token.role = fresh?.role || "customer";
+          token.isDemo = !!fresh?.isDemo;
           if (fresh?.name) token.name = fresh.name;
           if (fresh?.image) token.picture = fresh.image;
           token.roleCheckedAt = Date.now();
@@ -171,15 +176,11 @@ export const authOptions: NextAuthOptions = {
         // Always use our own database id and role (OAuth ids belong to the provider)
         await connectToDatabase();
         const dbUser = await User.findOne({ email: user.email?.toLowerCase() })
-          .select("_id role name image")
-          .lean<{
-            _id: { toString(): string };
-            role?: string;
-            name?: string;
-            image?: string;
-          }>();
+          .select("_id role name image isDemo")
+          .lean<{ _id: { toString(): string }; role?: string; name?: string; image?: string; isDemo?: boolean }>();
         token.id = dbUser ? dbUser._id.toString() : user.id;
         token.role = dbUser?.role || "customer";
+        token.isDemo = !!dbUser?.isDemo;
         // A photo or name saved in "My account" wins over the one from Google or Facebook
         if (dbUser?.name) token.name = dbUser.name;
         if (dbUser?.image) token.picture = dbUser.image;

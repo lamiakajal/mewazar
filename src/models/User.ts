@@ -8,6 +8,8 @@ export interface IUser extends Document {
   role: "customer" | "moderator" | "admin";
   /** What a moderator may do (see lib/permissions.ts). Admins can do everything. */
   permissions?: string[];
+  /** Public sample account (see lib/demo.ts). */
+  isDemo?: boolean;
   provider: "credentials" | "google" | "github" | "facebook";
   phone?: string;
   gender?: "male" | "female" | "other" | "";
@@ -68,6 +70,8 @@ const UserSchema = new Schema<IUser>(
     resetTokenHash: { type: String, select: false },
     resetTokenExpires: { type: Date, select: false },
     permissions: { type: [String], default: [] },
+    /** Public sample account (see lib/demo.ts). Read-only, and only usable when ENABLE_DEMO_ACCOUNTS=true. */
+    isDemo: { type: Boolean, default: false },
     role: {
       type: String,
       enum: ["customer", "moderator", "admin"],

@@ -3,6 +3,8 @@
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
 import { CheckCircle2, Star, Trash2 } from "lucide-react";
+import { useConfirm } from "@/context/ConfirmContext";
+import { useToast } from "@/context/ToastContext";
 
 export interface AdminReview {
   _id: string;
@@ -19,10 +21,12 @@ export interface AdminReview {
 
 export default function ReviewsManager({ reviews }: { reviews: AdminReview[] }) {
   const router = useRouter();
+  const confirm = useConfirm();
+  const toast = useToast();
   const [busyId, setBusyId] = useState("");
 
   const act = async (id: string, method: "PATCH" | "DELETE", status?: string) => {
-    if (method === "DELETE" && !window.confirm("Delete this review permanently?")) return;
+    if (method === "DELETE" && !(await confirm({ title: "Delete this review permanently?", confirmLabel: "Delete", danger: true }))) return;
     setBusyId(id);
     try {
       const res = await fetch(`/api/admin/reviews/${id}`, {
@@ -33,7 +37,7 @@ export default function ReviewsManager({ reviews }: { reviews: AdminReview[] }) 
       if (!res.ok) throw new Error();
       router.refresh();
     } catch {
-      window.alert("Could not update the review.");
+      toast.error("Could not update the review");
     } finally {
       setBusyId("");
     }

@@ -1,4 +1,6 @@
 import type { PaymentGateway } from "@/lib/payments/types";
+import { stripeGateway } from "@/lib/payments/stripe";
+import { sslcommerzGateway } from "@/lib/payments/sslcommerz";
 
 /**
  * Online payment providers available in this store. It is empty until a provider
@@ -6,7 +8,10 @@ import type { PaymentGateway } from "@/lib/payments/types";
  * Once an adapter exists, import it here and add it to the object below, keyed by its id.
  * Steps: docs/PAYMENT-GATEWAY-GUIDE.md.
  */
-const GATEWAYS: Record<string, PaymentGateway> = {};
+const GATEWAYS: Record<string, PaymentGateway> = {
+  [stripeGateway.id]: stripeGateway,
+  [sslcommerzGateway.id]: sslcommerzGateway,
+};
 
 export const getGateway = (id?: string | null): PaymentGateway | undefined =>
   id ? GATEWAYS[id] : undefined;

@@ -1,12 +1,12 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { signIn } from "next-auth/react";
 import { useToast } from "@/context/ToastContext";
 import { markSignInPending } from "@/components/common/AuthToastWatcher";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { ArrowLeft, Lock, Mail, User, ShieldCheck } from "lucide-react";
+import { ArrowLeft, Lock, Mail, User, ShieldCheck, FlaskConical } from "lucide-react";
 import Tr from "@/components/ui/Tr";
 import { useLocale } from "@/i18n/useLocale";
 
@@ -21,6 +21,23 @@ export default function LoginPage() {
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
   const [infoMsg, setInfoMsg] = useState("");
+  const [demo, setDemo] = useState<{ password: string; accounts: { key: string; label: string; email: string; role: string }[] } | null>(null);
+
+  // The demo card only appears when the owner has switched demo accounts on (never on a normal live shop)
+  useEffect(() => {
+    fetch("/api/demo/status")
+      .then((r) => r.json())
+      .then((d) => d?.enabled && setDemo({ password: d.password, accounts: d.accounts }))
+      .catch(() => undefined);
+  }, []);
+
+  const fillDemo = (acct: { email: string }) => {
+    if (!demo) return;
+    setIsRegister(false);
+    setErrorMsg("");
+    setEmail(acct.email);
+    setPassword(demo.password);
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -100,12 +117,12 @@ export default function LoginPage() {
             <span><Tr>Back to Store</Tr></span>
           </Link>
           <h1 className="text-2xl sm:text-3xl font-display font-extrabold text-heading">
-            {isRegister ? "Create Account" : "Welcome Back"}
+            {isRegister ? tr("Create Account") : tr("Welcome Back")}
           </h1>
           <p className="text-xs text-stone-500 mt-1">
             {isRegister
-              ? "Join Mewazar to track your harvests & save favorite picks."
-              : "Sign in to access your saved wishlist and past orders."}
+              ? tr("Join Mewazar to track your harvests & save favorite picks.")
+              : tr("Sign in to access your saved wishlist and past orders.")}
           </p>
         </div>
 
@@ -247,12 +264,39 @@ export default function LoginPage() {
             className="w-full py-3 bg-primary hover:bg-primary-hover text-white rounded-xl text-xs font-bold uppercase tracking-wider transition shadow-sm cursor-pointer disabled:opacity-50"
           >
             {loading
-              ? "Processing..."
+              ? tr("Processing...")
               : isRegister
-                ? "Create Account"
-                : "Sign In"}
+                ? tr("Create Account")
+                : tr("Sign In")}
           </button>
         </form>
+
+        {demo && (
+          <div className="rounded-2xl border border-dashed border-stone-300 bg-stone-50 p-4" aria-labelledby="demo-heading">
+            <h2 id="demo-heading" className="flex items-center gap-2 text-sm font-bold text-stone-900">
+              <FlaskConical className="h-4 w-4" aria-hidden="true" />
+              <Tr>Demo credentials</Tr>
+            </h2>
+            <p className="mt-1 text-sm text-stone-600">
+              <Tr>Try the shop with a sample account. Demo accounts are read-only: changes are disabled to protect store data.</Tr>
+            </p>
+            <div className="mt-3 grid gap-2 sm:grid-cols-3">
+              {demo.accounts.map((a) => (
+                <button
+                  key={a.key}
+                  type="button"
+                  onClick={() => fillDemo(a)}
+                  className="min-h-11 cursor-pointer rounded-xl border border-stone-300 bg-surface px-3 py-2 text-sm font-bold text-stone-800 transition hover:border-primary hover:bg-primary hover:text-white"
+                >
+                  {a.label}
+                </button>
+              ))}
+            </div>
+            <p className="mt-2 text-sm text-stone-600">
+              <Tr>Then press Sign In.</Tr>
+            </p>
+          </div>
+        )}
 
         <div className="text-center pt-2">
           <button
@@ -264,8 +308,8 @@ export default function LoginPage() {
             className="text-xs font-semibold text-gold-700 hover:text-gold-800 transition cursor-pointer"
           >
             {isRegister
-              ? "Already have an account? Sign In"
-              : "Don't have an account? Sign Up"}
+              ? tr("Already have an account? Sign In")
+              : tr("Don't have an account? Sign Up")}
           </button>
         </div>
 

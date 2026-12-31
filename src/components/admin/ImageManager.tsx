@@ -1,9 +1,10 @@
 "use client";
 
 import React, { useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, ImagePlus, Link2, Star, Trash2, Upload } from "lucide-react";
+import { ArrowLeft, ArrowRight, ImagePlus, Link2, RefreshCw, Star, Trash2, Upload } from "lucide-react";
 import ProductImage from "@/components/ui/ProductImage";
 import { compressImage } from "@/lib/compress-image";
+import { uploadImage } from "@/lib/upload-client";
 
 const MAX_IMAGES = 8;
 const MAX_SIDE = 1200;
@@ -23,24 +24,35 @@ export default function ImageManager({ images, onChange, fallbackSlug, alts = {}
   const [linkInput, setLinkInput] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const [progress, setProgress] = useState<{ done: number; total: number; pct: number } | null>(null);
+  const [dragOver, setDragOver] = useState(false);
+  const replaceRef = useRef<HTMLInputElement>(null);
+  const replaceIndex = useRef<number>(-1);
 
   const room = MAX_IMAGES - images.length;
 
-  const upload = async (files: FileList | null) => {
+  const prepare = async (file: File) => {
+    if (!file.type.startsWith("image/")) throw new Error(`${file.name} is not an image`);
+    if (!/^image\/(jpeg|png|webp)$/.test(file.type)) throw new Error(`${file.name}: only JPG, PNG or WebP photos are allowed`);
+    return compressImage(file, MAX_SIDE);
+  };
+
+  const upload = async (files: FileList | File[] | null) => {
     if (!files || files.length === 0) return;
+    const list = Array.from(files).slice(0, room);
+    if (list.length === 0) {
+      setError(`You can add up to ${MAX_IMAGES} images`);
+      return;
+    }
     setBusy(true);
     setError("");
     const added: string[] = [];
     try {
-      for (const file of Array.from(files).slice(0, room)) {
-        if (!file.type.startsWith("image/")) throw new Error(`${file.name} is not an image`);
-        const blob = await compressImage(file, MAX_SIDE);
-        const body = new FormData();
-        body.append("file", blob, "upload");
-        const res = await fetch("/api/admin/upload", { method: "POST", body });
-        const data = await res.json().catch(() => ({}));
-        if (!res.ok) throw new Error(data.error || "Upload failed");
-        added.push(data.url);
+      for (let n = 0; n < list.length; n++) {
+        setProgress({ done: n, total: list.length, pct: 0 });
+        const blob = await prepare(list[n]);
+        const url = await uploadImage(blob, "products", (pct) => setProgress({ done: n, total: list.length, pct }));
+        added.push(url);
       }
     } catch (e) {
       setError(e instanceof Error ? e.message : "Upload failed");
@@ -48,7 +60,34 @@ export default function ImageManager({ images, onChange, fallbackSlug, alts = {}
       // Keep whatever uploaded successfully, even if a later file failed
       if (added.length) onChange([...images, ...added]);
       setBusy(false);
+      setProgress(null);
       if (fileRef.current) fileRef.current.value = "";
+    }
+  };
+
+  const replace = async (file: File | undefined) => {
+    const index = replaceIndex.current;
+    if (!file || index < 0) return;
+    setBusy(true);
+    setError("");
+    try {
+      setProgress({ done: 0, total: 1, pct: 0 });
+      const blob = await prepare(file);
+      const url = await uploadImage(blob, "products", (pct) => setProgress({ done: 0, total: 1, pct }));
+      const next = [...images];
+      const old = next[index];
+      next[index] = url;
+      onChange(next);
+      if (onAltsChange && alts[old]) {
+        const { [old]: carried, ...rest } = alts;
+        onAltsChange({ ...rest, [url]: carried });
+      }
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Upload failed");
+    } finally {
+      setBusy(false);
+      setProgress(null);
+      if (replaceRef.current) replaceRef.current.value = "";
     }
   };
 
@@ -119,6 +158,18 @@ export default function ImageManager({ images, onChange, fallbackSlug, alts = {}
                 )}
                 <button
                   type="button"
+                  onClick={() => {
+                    replaceIndex.current = i;
+                    replaceRef.current?.click();
+                  }}
+                  disabled={busy}
+                  aria-label="Replace image"
+                  className="grid h-8 w-8 place-items-center rounded-full bg-white/90 text-[#473f47] hover:text-gold-700 cursor-pointer disabled:opacity-50"
+                >
+                  <RefreshCw className="h-4 w-4" />
+                </button>
+                <button
+                  type="button"
                   onClick={() => onChange(images.filter((_, j) => j !== i))}
                   aria-label="Remove image"
                   className="grid h-8 w-8 place-items-center rounded-full bg-white/90 text-[#473f47] hover:text-rose-600 cursor-pointer"
@@ -147,6 +198,41 @@ export default function ImageManager({ images, onChange, fallbackSlug, alts = {}
         </div>
       )}
 
+      <input
+        ref={replaceRef}
+        type="file"
+        accept="image/jpeg,image/png,image/webp"
+        hidden
+        onChange={(e) => replace(e.target.files?.[0])}
+      />
+      <div
+        onDragOver={(e) => {
+          e.preventDefault();
+          setDragOver(true);
+        }}
+        onDragLeave={() => setDragOver(false)}
+        onDrop={(e) => {
+          e.preventDefault();
+          setDragOver(false);
+          if (!busy) upload(e.dataTransfer.files);
+        }}
+        className={`grid place-items-center gap-1 rounded-xl border-2 border-dashed px-4 py-5 text-center text-sm transition ${
+          dragOver ? "border-primary bg-primary/10 text-stone-900" : "border-stone-300 text-stone-600"
+        }`}
+      >
+        <Upload className="h-5 w-5" aria-hidden="true" />
+        <span>Drag photos here, or use the buttons below. JPG, PNG or WebP, up to {MAX_IMAGES} images.</span>
+      </div>
+      {progress && (
+        <div role="status" aria-live="polite" className="space-y-1">
+          <div className="h-2 overflow-hidden rounded-full bg-stone-200">
+            <div className="h-full rounded-full bg-primary transition-all" style={{ width: `${Math.round(((progress.done + progress.pct / 100) / progress.total) * 100)}%` }} />
+          </div>
+          <p className="text-sm text-stone-600">
+            Uploading photo {Math.min(progress.done + 1, progress.total)} of {progress.total} ({progress.pct}%)
+          </p>
+        </div>
+      )}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
         <input
           ref={fileRef}

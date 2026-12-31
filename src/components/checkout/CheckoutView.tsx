@@ -610,8 +610,8 @@ export default function CheckoutView({ payments, shipping, rewards, orders }: Ch
                   <Tr>Select Payment Method</Tr>
                 </h2>
                 <p className="text-xs text-stone-500">
-                  {Math.max(0, ...payments.filter((p) => p.isActive).map((p) => p.discountPercent)) > 0
-                    ? `Choose digital payment to get up to ${Math.max(...payments.filter((p) => p.isActive).map((p) => p.discountPercent))}% instant discount!`
+                  {Math.max(0, ...payments.filter((p) => p.isActive && p.gatewayReady !== false).map((p) => p.discountPercent)) > 0
+                    ? `Choose digital payment to get up to ${Math.max(...payments.filter((p) => p.isActive && p.gatewayReady !== false).map((p) => p.discountPercent))}% instant discount!`
                     : "Choose how you would like to pay."}
                 </p>
               </div>
@@ -657,6 +657,9 @@ export default function CheckoutView({ payments, shipping, rewards, orders }: Ch
                                 )}
                                 {method.id === "meezan" && (
                                   <Building2 className="w-4 h-4 text-heading" />
+                                )}
+                                {(method.id === "stripe" || method.id === "sslcommerz") && (
+                                  <CreditCard className="w-4 h-4 text-heading" />
                                 )}
                                 <span className="font-bold text-xs text-stone-800">
                                   {method.name}

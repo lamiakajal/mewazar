@@ -277,6 +277,11 @@ export default function SettingsEditor({
                 <p className="font-bold text-stone-800">{m.name}</p>
                 <Toggle checked={m.isActive} onChange={(v) => setPayment(i, { isActive: v })} label="Available to customers" />
               </div>
+              {m.gatewayReady === false && (
+                <p role="status" className="mb-3 rounded-lg bg-gold-100 px-3 py-2 text-sm font-semibold text-gold-ink">
+                  Not set up on the server yet, so customers will not see this method even when it is switched on. The secret keys go in your hosting settings (see SETUP-GUIDE.md), never in this form.
+                </p>
+              )}
               <div className="grid gap-3 sm:grid-cols-2">
                 <Field label="Name shown at checkout">
                   <input value={m.name} onChange={(e) => setPayment(i, { name: e.target.value })} className={inputClass} />

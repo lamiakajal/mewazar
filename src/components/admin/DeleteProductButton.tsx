@@ -3,13 +3,17 @@
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Trash2 } from "lucide-react";
+import { useConfirm } from "@/context/ConfirmContext";
+import { useToast } from "@/context/ToastContext";
 
 export default function DeleteProductButton({ id, name }: { id: string; name: string }) {
   const router = useRouter();
   const [busy, setBusy] = useState(false);
+  const confirm = useConfirm();
+  const toast = useToast();
 
   const remove = async () => {
-    if (!window.confirm(`Delete "${name}"? This cannot be undone.\n\nTip: use "Hidden" in the editor to hide a product without deleting it.`)) return;
+    if (!(await confirm({ title: `Delete "${name}"?`, message: 'This cannot be undone. Tip: use "Hidden" in the editor to hide a product without deleting it.', confirmLabel: "Delete", danger: true }))) return;
     setBusy(true);
     try {
       const res = await fetch(`/api/admin/products/${id}`, { method: "DELETE" });
@@ -19,7 +23,7 @@ export default function DeleteProductButton({ id, name }: { id: string; name: st
       }
       router.refresh();
     } catch (e) {
-      window.alert(e instanceof Error ? e.message : "Could not delete the product.");
+      toast.error("Could not delete the product", e instanceof Error ? e.message : undefined);
     } finally {
       setBusy(false);
     }

@@ -23,6 +23,9 @@ export function buildGrounding(settings: StoreSettings, products: Product[]): st
   const lines = [
     `STORE: ${settings.brand.name}`,
     `SHIPPING: delivery fee Rs. ${s.fee}; free delivery from Rs. ${s.freeThreshold}; estimated delivery: ${s.deliveryDays}; returns window: ${s.returnDays} days.`,
+    `PAYMENT METHODS AVAILABLE: ${
+      settings.payments.filter((p) => p.isActive).map((p) => `${p.name}${p.discountPercent ? ` (${p.discountPercent}% discount)` : ""}`).join(", ") || "none listed"
+    }`,
     `ORDERS: ${settings.orders.acceptingOrders ? "currently accepting orders" : `currently NOT accepting orders. ${settings.orders.closedMessage}`}`,
     "",
     "CATALOG:",
@@ -50,7 +53,10 @@ export function buildSystemPrompt(grounding: string, locale: "en" | "ur"): strin
     "If the data does not contain the answer, say you do not have that information and suggest the Contact page.",
     "You can help people discover and compare products and explain shipping and return rules from the data.",
     "You cannot place or change orders, take payments, give refunds or touch accounts. Never ask for passwords, OTPs, card or bank details; if a customer shares them, tell them not to.",
-    "Do not give medical advice. Keep answers short and friendly. Mention product pages as /product/<slug>.",
+    "Do not give medical advice or health claims; if asked about health benefits, say you can't advise on that and suggest products only by what the store data says.",
+    "Keep answers short and friendly.",
+    'OUTPUT FORMAT: reply with ONLY a JSON object: {"reply": "<your answer text>", "productSlugs": ["<slug>", ...]}.',
+    "productSlugs: up to 4 slugs copied exactly from the CATALOG (the part after /product/) for products you mention or recommend, including close alternatives when the exact item is not available. Use [] when no product is relevant. Never invent a slug.",
     language,
     "",
     "--- STORE DATA ---",
@@ -68,17 +74,86 @@ export const looksSensitive = (text: string) => SENSITIVE.test(text);
  * Honest fallback when Gemini is unavailable: plain catalog keyword matches and FAQ entries.
  * No generated text is presented as an AI answer.
  */
+// Urdu stems mapped to the English words used in product names and categories (only for the no-AI fallback)
+const URDU_KEYWORDS: [string, string][] = [
+  ["شہد", "honey"], ["بادام", "almond"], ["کھجور", "date"], ["زعفران", "saffron"], ["گھی", "ghee"], ["چائے", "tea"],
+  ["اخروٹ", "walnut"], ["کاجو", "cashew"], ["انجیر", "fig"], ["پستہ", "pistachio"], ["گفٹ", "gift"], ["مصالح", "spice"],
+  ["بیج", "seed"], ["تیل", "oil"], ["کومبو", "combo"], ["خشک", "dry"], ["میوہ", "nut"], ["میوے", "nut"],
+];
+
 export function catalogFallback(query: string, products: Product[], faq: StoreSettings["faq"]) {
-  const words = query.toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length > 2);
-  if (!words.length) return { products: [], faq: [] as StoreSettings["faq"] };
-  const score = (hay: string) => words.filter((w) => hay.toLowerCase().includes(w)).length;
+  const raw = query.toLowerCase().split(/[^\p{L}\p{N}]+/u).filter((w) => w.length > 2);
+  const words = new Set<string>();
+  for (const w of raw) {
+    words.add(w);
+    for (const [ur, en] of URDU_KEYWORDS) if (w.includes(ur)) words.add(en);
+  }
+  if (!words.size) return { products: [], faq: [] as StoreSettings["faq"] };
+  const list = Array.from(words);
+  const score = (hay: string) => list.filter((w) => hay.toLowerCase().includes(w)).length;
   return {
     products: products
-      .map((p) => ({ p, s: score(`${p.name} ${p.category}`) }))
+      .map((p) => ({ p, s: score(`${p.name} ${p.nameUr ?? ""} ${p.category}`) }))
       .filter((x) => x.s > 0)
       .sort((a, b) => b.s - a.s)
       .slice(0, 3)
       .map((x) => ({ name: x.p.name, slug: x.p.slug })),
     faq: faq.filter((f) => score(`${f.q} ${f.a}`) >= 2).slice(0, 2),
   };
+}
+
+export interface AssistantCard {
+  slug: string;
+  name: string;
+  image: string;
+  category: string;
+  priceFrom: number;
+  priceTo: number;
+  inStock: boolean;
+  /** The pack the "Add to Cart" button adds: first pack that is in stock. */
+  variant: { weight: string; price: number } | null;
+  productId: string;
+}
+
+/** Cards are built from real catalog records only; unknown slugs are dropped. */
+export function buildCards(slugs: string[], products: Product[], locale: "en" | "ur"): AssistantCard[] {
+  const bySlug = new Map(products.map((p) => [p.slug, p]));
+  const seen = new Set<string>();
+  const cards: AssistantCard[] = [];
+  for (const slug of slugs) {
+    const p = bySlug.get(String(slug).trim());
+    if (!p || seen.has(p.slug) || p.variants.length === 0) continue;
+    seen.add(p.slug);
+    const prices = p.variants.map((v) => v.price);
+    const open = p.variants.find((v) => v.stock > 0) ?? null;
+    cards.push({
+      slug: p.slug,
+      name: locale === "ur" && p.nameUr ? p.nameUr : p.name,
+      image: p.images[0] ?? "",
+      category: p.category,
+      priceFrom: Math.min(...prices),
+      priceTo: Math.max(...prices),
+      inStock: !!open,
+      variant: open ? { weight: open.weight, price: open.price } : null,
+      productId: p.id,
+    });
+    if (cards.length === 4) break;
+  }
+  return cards;
+}
+
+/** Reads Gemini's JSON answer. If it is not valid JSON, the raw text is the reply and /product/<slug> mentions become cards. */
+export function parseAssistantOutput(raw: string): { reply: string; slugs: string[] } {
+  const cleaned = raw.trim().replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/, "");
+  try {
+    const data = JSON.parse(cleaned) as { reply?: unknown; productSlugs?: unknown };
+    if (typeof data.reply === "string" && data.reply.trim()) {
+      const slugs = Array.isArray(data.productSlugs) ? data.productSlugs.filter((s): s is string => typeof s === "string") : [];
+      return { reply: data.reply.trim(), slugs };
+    }
+  } catch {
+    // fall through to plain text
+  }
+  const slugs = Array.from(raw.matchAll(/\/product\/([a-z0-9-]+)/gi)).map((m) => m[1]);
+  return { reply: raw.trim(), slugs };
 }

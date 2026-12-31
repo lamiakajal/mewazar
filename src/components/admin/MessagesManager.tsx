@@ -3,6 +3,8 @@
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
 import { MessageCircle, Trash2 } from "lucide-react";
+import { useConfirm } from "@/context/ConfirmContext";
+import { useToast } from "@/context/ToastContext";
 
 export interface AdminMessage {
   _id: string;
@@ -22,10 +24,12 @@ const waDigits = (phone: string) => {
 
 export default function MessagesManager({ messages }: { messages: AdminMessage[] }) {
   const router = useRouter();
+  const confirm = useConfirm();
+  const toast = useToast();
   const [busy, setBusy] = useState("");
 
   const call = async (id: string, method: "PATCH" | "DELETE", read?: boolean) => {
-    if (method === "DELETE" && !window.confirm("Delete this message?")) return;
+    if (method === "DELETE" && !(await confirm({ title: "Delete this message?", confirmLabel: "Delete", danger: true }))) return;
     setBusy(id);
     try {
       const res = await fetch(`/api/admin/messages/${id}`, {
@@ -36,7 +40,7 @@ export default function MessagesManager({ messages }: { messages: AdminMessage[]
       if (!res.ok) throw new Error();
       router.refresh();
     } catch {
-      window.alert("Could not update the message.");
+      toast.error("Could not update the message");
     } finally {
       setBusy("");
     }

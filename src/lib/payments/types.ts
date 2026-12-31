@@ -12,6 +12,10 @@ export interface GatewayOrder {
   customerName: string;
   customerEmail: string;
   customerPhone: string;
+  /** Delivery address, for providers that require it (SSLCommerz). */
+  addressLine?: string;
+  city?: string;
+  postalCode?: string;
   /** Where the provider sends the customer's browser after paying. */
   returnUrl: string;
   /** Where the provider sends server-to-server payment notifications. */
