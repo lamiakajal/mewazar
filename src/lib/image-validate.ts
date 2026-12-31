@@ -1,3 +1,5 @@
+import { isOwnCloudinaryUrl } from "@/lib/cloudinary";
+
 /** Identifies the real file type from its first bytes (never trust the filename or MIME type). */
 export function sniffImage(buf: Buffer): "image/jpeg" | "image/png" | "image/webp" | null {
   if (buf.length > 12 && buf[0] === 0xff && buf[1] === 0xd8 && buf[2] === 0xff) return "image/jpeg";
@@ -6,5 +8,9 @@ export function sniffImage(buf: Buffer): "image/jpeg" | "image/png" | "image/web
   return null;
 }
 
-/** Uploaded photos are served from /api/images/<24 hex characters>. */
-export const UPLOADED_IMAGE = /^\/api\/images\/[a-f0-9]{24}$/;
+const LOCAL_UPLOAD = /^\/api\/images\/[a-f0-9]{24}$/;
+
+/** Uploaded photos live at /api/images/<24 hex characters>, or in our own Cloudinary folders (see lib/cloudinary.ts). */
+export const UPLOADED_IMAGE = {
+  test: (src: string) => LOCAL_UPLOAD.test(src) || isOwnCloudinaryUrl(src),
+};

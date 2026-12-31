@@ -4,6 +4,7 @@ import React, { useCallback, useEffect, useRef, useState } from "react";
 import { Pause, Play } from "lucide-react";
 import { LogoMark } from "@/components/ui/Logo";
 import ProductImage from "@/components/ui/ProductImage";
+import { useSettings } from "@/context/SettingsContext";
 import { useLocale } from "@/i18n/useLocale";
 
 export interface HeroSlide {
@@ -33,6 +34,8 @@ interface TileState {
 }
 
 export default function HeroMosaic({ slides }: { slides: HeroSlide[] }) {
+  // The centre tile shows the same logo as the header: the one uploaded in Admin, or the built-in mark
+  const { brand } = useSettings();
   const { tr } = useLocale();
   const photoCount = PHOTO_CELLS.length;
   // Without more images than tiles there is nothing to rotate
@@ -117,7 +120,7 @@ export default function HeroMosaic({ slides }: { slides: HeroSlide[] }) {
                 >
                   {cell.kind === "logo" || !tile || slides.length === 0 ? (
                     <div className="grid h-full w-full place-items-center bg-linear-to-br from-gold-300 to-gold-500">
-                      <LogoMark className="h-[62%] w-[62%] drop-shadow" />
+                      <LogoMark className="h-[62%] w-[62%] drop-shadow" logoUrl={brand.logoUrl} title={brand.name} />
                     </div>
                   ) : (
                     <>

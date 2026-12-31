@@ -33,7 +33,8 @@ export default async function EditProductPage({ params }: { params: Promise<{ id
           variants: product.variants.map((v) => ({ weight: v.weight, price: v.price, comparePrice: v.comparePrice, stock: v.stock })),
           isFeatured: !!product.isFeatured,
           isNew: !!product.isNewArrival,
-          active: product.active !== false,
+          active: product.active !== false && product.archived !== true,
+          archived: product.archived === true,
         }}
       />
     </div>

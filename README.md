@@ -61,7 +61,7 @@ light and a dark theme, and works in English and Urdu (right-to-left).
 - Check with each provider that your business and currency are supported (see [SETUP-GUIDE.md](SETUP-GUIDE.md))
 
 **Photos**
-- Admin uploads go straight to Cloudinary with a one-time server signature when configured (WebP/AVIF delivery), otherwise they are stored in the database as before
+- Admin uploads go straight to Cloudinary with a one-time server signature when configured (WebP/AVIF delivery); customer review photos and avatars are checked by the server and then stored there too. Without Cloudinary everything is stored in the database as before
 
 **Demo accounts (off by default, for a separate demo site)**
 - Optional Demo Buyer, Demo Seller and Demo Admin logins on `/login`. They are read-only, enforced on the server in `src/proxy.ts`. Never enable them on a site with real customer data

@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { getGateway } from "@/lib/payments/registry";
 import { applyPaymentResult } from "@/lib/payments/apply";
+import { clientIp, rateLimit, tooManyRequests } from "@/lib/rate-limit";
 
 type Ctx = { params: Promise<{ gateway: string }> };
 
@@ -11,6 +12,9 @@ export async function POST(req: Request, { params }: Ctx) {
   if (!gateway || !gateway.isConfigured()) {
     return NextResponse.json({ error: "Unknown payment gateway" }, { status: 404 });
   }
+
+  // Generous (providers retry), but stops a flood of fake notifications from burning provider API calls
+  if (!(await rateLimit(`pay-webhook:${gateway.id}:${clientIp(req)}`, 120, 60 * 1000))) return tooManyRequests();
 
   try {
     const result = await gateway.parseCallback(req);

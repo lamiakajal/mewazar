@@ -159,7 +159,7 @@ export default function ProductCard({ product, priority = false }: ProductCardPr
               type="button"
               onClick={() => setVariantIndex(i)}
               aria-pressed={variantIndex === i}
-              className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition cursor-pointer ${
+              className={`min-h-11 rounded-lg px-3 py-1 text-xs font-semibold transition cursor-pointer ${
                 variantIndex === i
                   ? "bg-primary text-white shadow-xs"
                   : "bg-stone-100 text-stone-600 hover:bg-stone-200"

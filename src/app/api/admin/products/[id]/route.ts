@@ -51,7 +51,7 @@ export async function DELETE(_req: Request, { params }: Ctx) {
   if (orders > 0 || reviews > 0) {
     return NextResponse.json(
       {
-        error: `This product is part of ${orders} order(s) and ${reviews} review(s), so it can't be deleted. Set it to Hidden instead; past orders and reviews stay intact.`,
+        error: `This product is part of ${orders} order(s) and ${reviews} review(s), so it can't be deleted. Archive it instead (tick "Archived" in the editor); past orders and reviews stay intact.`,
       },
       { status: 409 },
     );

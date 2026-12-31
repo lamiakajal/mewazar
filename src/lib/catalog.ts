@@ -87,7 +87,7 @@ export async function getAllProducts(): Promise<Product[]> {
   if (!process.env.MONGODB_URI) return withRealRatings(starterProducts, false);
   try {
     await connectToDatabase();
-    const docs = await ProductModel.find({ active: { $ne: false } })
+    const docs = await ProductModel.find({ active: { $ne: false }, archived: { $ne: true } })
       .sort({ sortOrder: 1, createdAt: 1 })
       .lean<ProductDoc[]>();
     return docs.length ? withRealRatings(docs.map(toProduct), true) : withRealRatings(starterProducts, false);
